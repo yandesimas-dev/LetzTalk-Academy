@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Aulas de ingles ao vivo com acompanhamento individual: plano sob medida, correcao na hora e revisao mensal de progresso.">
 <title>LetzTalk Academy</title>
+<link rel="icon" href="img/logo-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
@@ -295,6 +296,14 @@
   .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
   .rv.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+  /* VSL */
+  .vsl{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--tint);border:1px solid var(--line);box-shadow:0 22px 46px -30px rgba(1,59,105,.55)}
+  .vsl.r916{aspect-ratio:9/16;max-width:360px}
+  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .vsl-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:1.5rem;border:2px dashed var(--line);border-radius:24px}
+  .vsl-play{width:72px;height:72px;border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(1,59,105,.6)}
+  .vsl-play::before{content:"";margin-left:6px;border-left:22px solid var(--bg);border-top:14px solid transparent;border-bottom:14px solid transparent}
 </style>
 </head>
 <body>
@@ -307,7 +316,7 @@
       <a href="#acesso">O que você recebe</a>
       <a href="#faq">Dúvidas</a>
     </nav>
-    <a class="btn" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a>
+    <a class="btn" href="quiz/" data-cta>Quero o acompanhamento</a>
   </div>
 </header>
 
@@ -321,8 +330,9 @@
       </div>
       <img class="avatar" src="img/professor-yan.webp" alt="Yan, professor da LetzTalk Academy" width="400" height="400" decoding="async">
       <h1>Tenha um <strong>acompanhamento</strong> de inglês e comece a <strong>evoluir de verdade.</strong></h1>
+      <div class="vsl" id="vsl"></div>
       <p class="sub">Você aprende com método, prática e direção clara — mesmo começando do zero.</p>
-      <a class="btn btn--lg" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a>
+      <a class="btn btn--lg" href="quiz/" data-cta>Quero o acompanhamento</a>
     </div>
   </section>
 
@@ -387,7 +397,7 @@
           <p>Revisão a cada 30 dias mostrando, preto no branco, o que já mudou.</p>
         </div>
       </div>
-      <a class="btn btn--lg" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a>
+      <a class="btn btn--lg" href="quiz/" data-cta>Quero o acompanhamento</a>
     </div>
   </section>
 
@@ -424,8 +434,8 @@
 
       <div class="bridge">
         <p class="bridge-line">A próxima mensagem pode ser a sua.</p>
-        <a class="btn btn--lg" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a>
-        <p class="small">Chame no WhatsApp · resposta em até 1 dia útil</p>
+        <a class="btn btn--lg" href="quiz/" data-cta>Quero o acompanhamento</a>
+        <p class="small">Diagnóstico gratuito · leva poucos minutos</p>
       </div>
     </div>
   </section>
@@ -509,7 +519,7 @@
           </div>
         </div>
       </div>
-      <div class="center"><a class="btn btn--lg" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a></div>
+      <div class="center"><a class="btn btn--lg" href="quiz/" data-cta>Quero o acompanhamento</a></div>
     </div>
   </section>
 
@@ -543,7 +553,7 @@
       <div class="final rv">
         <h2>Comece a falar inglês de verdade</h2>
         <p>Se você chegou até aqui, o inglês já é prioridade há tempo demais para continuar esperando o momento certo.</p>
-        <a class="btn btn--lg" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a>
+        <a class="btn btn--lg" href="quiz/" data-cta>Quero o acompanhamento</a>
       </div>
     </div>
   </section>
@@ -558,9 +568,31 @@
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn--wide" href="https://wa.me/5548991383690?text=Hey%2C%20quero%20virar%20aluno%20da%20LetzTalk%20Academy%21" target="_blank" rel="noopener">Quero o acompanhamento</a>
+  <a class="btn btn--wide" href="quiz/" data-cta>Quero o acompanhamento</a>
 </div>
 
+<script>
+  /* ==================== VSL ====================
+     tipo: "youtube" (só o ID do vídeo), "vimeo" (número do vídeo), "mp4" (link direto) ou "" (espaço reservado)
+     formato: "16:9" (horizontal) ou "9:16" (vertical, gravado no celular) */
+  var VIDEO = { tipo:"", id:"", formato:"16:9" };
+  /* ============================================== */
+  (function(){
+    var v=document.getElementById("vsl"); if(!v) return;
+    if(VIDEO.formato==="9:16") v.classList.add("r916");
+    var id=String(VIDEO.id||"").replace(/[^\w\-.:\/?=&%]/g,"");
+    if(VIDEO.tipo==="youtube"&&id) v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1" title="Vídeo LetzTalk Academy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    else if(VIDEO.tipo==="vimeo"&&id) v.innerHTML='<iframe src="https://player.vimeo.com/video/'+id+'?title=0&byline=0&portrait=0&playsinline=1" title="Vídeo LetzTalk Academy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    else if(VIDEO.tipo==="mp4"&&/^https:\/\//.test(id)) v.innerHTML='<video src="'+id+'" controls playsinline preload="metadata"></video>';
+    else v.remove(); // sem vídeo: a página fica sem o espaço da VSL
+  })();
+  // leva a origem do anúncio/bio para o diagnóstico
+  (function(){
+    var qs=location.search, has=/[?&](utm_source|origem)=/.test(qs);
+    var extra=qs?qs:"", sep=extra?"&":"?";
+    document.querySelectorAll("a[data-cta]").forEach(function(a){ a.href="quiz/"+extra+(has?"":sep+"origem=site"); });
+  })();
+</script>
 <script>
   (function(){
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

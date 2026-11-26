@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagnóstico LetzTalk Academy</title>
+<meta name="description" content="Diagnóstico gratuito de inglês e teste de nivelamento.">
+<link rel="icon" href="../img/logo-1.webp">
+<meta property="og:title" content="Diagnóstico de inglês | LetzTalk Academy">
+<meta property="og:description" content="Descubra seu perfil e seu nível de inglês em poucos minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: uma pergunta por tela, barra de progresso por fase (Diagnóstico / Teste). Identidade LetzTalk: marinho + azul da seta. */
+:root{
+  --ink:#F2F8FB; --ink-2:#FFFFFF; --line:#E3EBF1; --paper:#06253F; --muted:#5B6B7C;
+  --accent:#013B69; --accent-ink:#FFFFFF; --sky:#36A8DE; --sky-ink:#1786C8; --ok:#1F9D6B; --err:#D9603F;
+  --display:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --body:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#0C1116; --ink-2:#121A21; --line:#22303B; --paper:#EAF1F6; --muted:#9FB0BF;
+  --accent:#4FB3DE; --accent-ink:#08131A; --sky:#5CBCE8; --sky-ink:#5CBCE8; --ok:#4FC49A; --err:#F0866A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ink:#0C1116; --ink-2:#121A21; --line:#22303B; --paper:#EAF1F6; --muted:#9FB0BF;
+  --accent:#4FB3DE; --accent-ink:#08131A; --sky:#5CBCE8; --sky-ink:#5CBCE8; --ok:#4FC49A; --err:#F0866A; color-scheme:dark}
+.mark-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mark-light{display:none}:root:not([data-theme="light"]) .mark-dark{display:block}}
+:root[data-theme="dark"] .mark-light{display:none}
+:root[data-theme="dark"] .mark-dark{display:block}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-top:env(safe-area-inset-top, 0px);padding-bottom:env(safe-area-inset-bottom, 0px);}
+.wrap{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-block:20px 28px;gap:20px}
+header{display:flex;align-items:center;gap:12px}
+.back{appearance:none;border:1px solid var(--line);background:var(--ink-2);color:var(--paper);width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;flex:none}
+.back[disabled]{visibility:hidden}
+.mini-logo{width:34px;height:34px;object-fit:contain;flex:none}
+.prog{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.phase{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.phase b{color:var(--sky-ink);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--sky));border-radius:99px;transition:width .35s ease}
+
+main{flex:1;display:flex;flex-direction:column}
+.step{display:flex;flex-direction:column;gap:18px;animation:in .3s ease both}
+@keyframes in{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
+.eyebrow{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sky-ink)}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;color:var(--paper);margin:0;text-wrap:balance;font-size:clamp(26px,7vw,34px);line-height:1.1}
+h2 em{color:var(--sky);font-style:normal}
+p.sub{margin:0;color:var(--muted);font-size:16px}
+
+.opts{display:grid;gap:10px}
+.opt{appearance:none;text-align:left;display:flex;align-items:center;gap:14px;width:100%;background:var(--ink-2);color:var(--paper);border:2px solid var(--line);border-radius:16px;padding:15px 16px;font:500 17px/1.3 var(--body);cursor:pointer;transition:border-color .15s, transform .1s, background .15s}
+.opt:hover{border-color:var(--sky)}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible,.cta:focus-visible,.back:focus-visible,input:focus-visible,.link:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px var(--body);color:var(--muted)}
+.opt .t small{display:block;color:var(--muted);font-size:13.5px;font-weight:400;margin-top:2px}
+.opt.sel{border-color:var(--sky);background:color-mix(in srgb, var(--sky) 10%, var(--ink-2))}
+.opt.sel .k{background:var(--sky);border-color:var(--sky);color:#fff}
+
+.fields{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:600 13px var(--body);color:var(--muted)}
+input[type=text],input[type=tel]{width:100%;background:var(--ink-2);color:var(--paper);border:2px solid var(--line);border-radius:16px;padding:15px 18px;font:500 19px var(--body)}
+input::placeholder{color:#93A3B4}
+.sel{width:100%;background:var(--ink-2);color:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font:500 17px var(--body)}
+.telrow{display:flex;gap:8px;align-items:stretch}
+.telrow input{flex:1;min-width:0}
+.ddi{flex:none;display:grid;place-items:center;padding:0 14px;border:2px solid var(--line);border-radius:16px;background:var(--ink-2);font:600 17px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+input.bad{border-color:var(--err)}
+.hint{font-size:13.5px;color:var(--err);min-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--ink-2);color:var(--muted);border-radius:99px;padding:7px 13px;font:500 14px var(--body);cursor:pointer}
+.chip:hover{color:var(--paper);border-color:var(--sky)}
+
+.cta{appearance:none;border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:18px 24px;font:700 15px var(--body);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 24px -12px rgba(1,59,105,.6);cursor:pointer;width:100%;display:flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;transition:transform .1s, filter .15s}
+.cta:hover{filter:brightness(1.12)}
+.cta:active{transform:scale(.985)}
+.cta[disabled]{opacity:.6;cursor:default}
+.cta.wa{background:#1FA855;color:#fff}
+.link{appearance:none;background:none;border:0;color:var(--muted);font:500 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:center;padding:6px}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+.big-word{font:800 clamp(42px,12vw,62px)/1 var(--display);letter-spacing:-.03em;color:var(--sky)}
+.card{background:var(--ink-2);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 46px -30px rgba(1,59,105,.55)}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.card dt{color:var(--muted)}
+.card dd{margin:0;font-weight:600}
+.card p{margin:0}
+.badge{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--ok) 14%,var(--ink-2));color:var(--ok);font:700 13px var(--body);padding:6px 11px;border-radius:99px;align-self:flex-start;text-transform:uppercase;letter-spacing:.06em}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.steps .n{width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--sky) 16%,var(--ink-2));color:var(--sky-ink);display:grid;place-items:center;font-weight:700}
+.steps .n.done{background:var(--ok);color:#fff}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:14.5px}
+.demo{z-index:5;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#000a;color:#fff;font-size:12px;padding:5px 10px;border-radius:99px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="back" id="back" aria-label="Voltar" disabled>←</button>
+    <a href="../" aria-label="LetzTalk Academy"><img class="mini-logo mark-light" src="../img/logo-1.webp" alt="LetzTalk Academy" width="34" height="34"><img class="mini-logo mark-dark" src="../img/logo-2.webp" alt="" width="34" height="34"></a>
+    <div class="prog" aria-hidden="true"><div class="phase"><b id="phase"></b><span id="count"></span></div><div class="bar"><i id="bar"></i></div></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+<div class="demo" id="demo" hidden>modo demonstração: leads salvos só neste navegador</div>
+
+<script>
+/* ==================== CONFIGURAÇÃO ==================== */
+const CONFIG = {
+  marca: "LetzTalk Academy",
+  // URL do Web App do Google Apps Script (veja o LEIA-ME). Vazio = modo demonstração.
+  API_URL: "https://script.google.com/macros/s/AKfycbwYZJdVAgHDfzLLJIMvi3WDoxTMmQoa_tMyGFvMQp_VOo-2PYK8VITS5HhKlaafuw5n/exec",
+  // WhatsApp da escola com DDI+DDD, só números (ex.: "5511999998888"). Vazio = esconde o botão.
+  WHATSAPP_ESCOLA: "",
+  // Link do teste de nivelamento (Flexge) para quem já estudou inglês
+  TESTE_URL: "https://student.flexge.com/v2/placement/yandesimas10230"
+};
+/* ====================================================== */
+
+/* ---------- Diagnóstico ---------- */
+const QUIZ = [
+  { id:"objetivo", type:"choice", eyebrow:"Seu objetivo", title:n=>`${n}, por que você quer falar inglês?`,
+    options:[
+      {v:"viagens", l:"Viajar sem depender de ninguém", s:"Pedir, perguntar, se virar sozinho(a)"},
+      {v:"trabalho", l:"Crescer no trabalho", s:"Reuniões, entrevistas, promoção"},
+      {v:"intercambio", l:"Fazer intercâmbio ou morar fora", s:"Estudar ou viver em outro país"},
+      {v:"diferencial", l:"Ter esse diferencial", s:"No currículo e na vida"} ] },
+  { id:"ja_estudou", type:"choice", eyebrow:"Sua história", title:"Você já estudou inglês antes?",
+    options:[
+      {v:"nunca", l:"Nunca estudei", s:"Vou começar do zero"},
+      {v:"apps", l:"Só por conta própria ou por apps", s:"Duolingo, vídeos, séries…"},
+      {v:"parei", l:"Fiz curso, mas parei", s:"Comecei e não continuei"},
+      {v:"travado", l:"Estudei bastante, mas travo pra falar", s:"Entendo, mas não sai"},
+      {v:"estudando", l:"Estou estudando agora", s:"Quero acelerar"} ] },
+  { id:"idade", type:"choice", eyebrow:"Sobre você", title:"Qual a sua idade?",
+    options:[ {v:"menos18", l:"Menos de 18"}, {v:"18a24", l:"18 a 24"}, {v:"25a34", l:"25 a 34"}, {v:"35a44", l:"35 a 44"}, {v:"45mais", l:"45 ou mais"} ] },
+  { id:"profissao", type:"text", eyebrow:"Sobre você", title:"Qual é a sua profissão?", placeholder:"Ex.: enfermeira, dev, vendedor…",
+    chips:["Estudante","Empresário(a)","Área da saúde","Tecnologia","Vendas","Professor(a)"],
+    validate:v=> v.trim().length>=2 ? "" : "Conta pra gente o que você faz." },
+  { id:"disponibilidade", type:"choice", eyebrow:"Sua rotina", title:"Quanto tempo por dia você consegue dedicar ao inglês?",
+    options:[ {v:"ate15", l:"Até 15 minutos"}, {v:"15a30", l:"De 15 a 30 minutos"}, {v:"30a60", l:"De 30 minutos a 1 hora"}, {v:"mais60", l:"Mais de 1 hora"} ] },
+  { id:"investimento", type:"choice", eyebrow:"Investimento", title:"Quanto você está disposto(a) a investir no seu inglês?",
+    options:[ {v:"300a500", l:"De R$ 300 a R$ 500 por mês"}, {v:"500a800", l:"De R$ 500 a R$ 800 por mês"}, {v:"destravar", l:"Quanto for preciso", s:"Quero destravar rápido"} ] },
+  { id:"turno_call", type:"choice", eyebrow:"Último passo", title:"Qual o melhor turno pra marcarmos uma ligação e te entregar <em>seu plano e sua oferta?</em>", sub:()=> isBR()?"":"No horário do país onde você está.",
+    options:[ {v:"manha", l:"Manhã", s:"Das 8h às 12h"}, {v:"tarde", l:"Tarde", s:"Das 12h às 18h"}, {v:"noite", l:"Noite", s:"Das 18h às 21h"} ] }
+];
+
+const PERFIS = {
+  viagens:{nome:"Viajante", frase:"Inglês prático pra você se virar em qualquer lugar."},
+  trabalho:{nome:"Carreira", frase:"Inglês pra reuniões, entrevistas e crescer na profissão."},
+  intercambio:{nome:"Intercambista", frase:"Inglês pra viver e estudar fora com confiança."},
+  diferencial:{nome:"Diferencial", frase:"Inglês que te coloca na frente dos outros."}
+};
+const LABEL = {}; QUIZ.forEach(q=>q.options&&q.options.forEach(o=>LABEL[q.id+":"+o.v]=o.l));
+
+/* ---------- estado ---------- */
+// telas: contato → diagnóstico (6) → [nunca estudou: final-call] | [já estudou: final-teste (link Flexge)]
+const PAISES = [
+  ["BR","Brasil","55"],["PT","Portugal","351"],["US","Estados Unidos","1"],["CA","Canadá","1"],["GB","Reino Unido","44"],
+  ["IE","Irlanda","353"],["ES","Espanha","34"],["IT","Itália","39"],["FR","França","33"],["DE","Alemanha","49"],
+  ["CH","Suíça","41"],["NL","Holanda","31"],["BE","Bélgica","32"],["JP","Japão","81"],["AU","Austrália","61"],
+  ["NZ","Nova Zelândia","64"],["AR","Argentina","54"],["CL","Chile","56"],["UY","Uruguai","598"],["PY","Paraguai","595"],
+  ["MX","México","52"],["AO","Angola","244"],["MZ","Moçambique","258"],["OUTRO","Outro país",""]
+];
+const S = { screen:"contato", qi:0, a:{nome:"", telefone:"", pais:"BR", ddi:""} };
+const pais = ()=> PAISES.find(x=>x[0]===S.a.pais) || PAISES[0];
+const ddi = ()=> pais()[0]==="OUTRO" ? S.a.ddi.replace(/\D/g,"") : pais()[2];
+const isBR = ()=> S.a.pais==="BR";
+// número completo com código do país, só dígitos (ex.: 5531991230003)
+const telFull = ()=> ddi() + S.a.telefone.replace(/\D/g,"");
+const telShow = ()=> isBR() ? "+55 "+fmtTel(S.a.telefone) : "+"+ddi()+" "+S.a.telefone.trim();
+const $app=document.getElementById("app"), $bar=document.getElementById("bar"), $count=document.getElementById("count"), $phase=document.getElementById("phase"), $back=document.getElementById("back");
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const firstName = ()=> (S.a.nome||"").trim().split(/\s+/)[0] || "";
+const fmtTel = v=>{ const d=v.replace(/\D/g,"").slice(0,11); if(d.length<=2) return d.length?`(${d}`:""; if(d.length<=6) return `(${d.slice(0,2)}) ${d.slice(2)}`; if(d.length<=10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; };
+const params = new URLSearchParams(location.search);
+const origem = params.get("utm_source") || params.get("origem") || "bio";
+const precisaTeste = ()=> S.a.ja_estudou && S.a.ja_estudou!=="nunca";
+if(!CONFIG.API_URL) document.getElementById("demo").hidden=false;
+
+/* ---------- salvamento (lead criado no 1º passo e completado a cada etapa) ---------- */
+function score(a){
+  const inv={ "300a500":2, "500a800":4, "destravar":6 }[a.investimento]||0;
+  const disp={ ate15:0, "15a30":1, "30a60":2, mais60:3 }[a.disponibilidade]||0;
+  const obj=(a.objetivo==="trabalho"||a.objetivo==="intercambio")?1:0;
+  const s=Math.min(10, inv+disp+obj);
+  return { score:s, temperatura: s>=7?"Quente":s>=4?"Morno":"Frio" };
+}
+function payload(progresso){
+  const a=S.a, d={ nome:a.nome.trim(), telefone:telFull(), pais:pais()[1]==="Outro país"?"Outro (+"+ddi()+")":pais()[1], origem, progresso };
+  ["idade","ja_estudou","disponibilidade","investimento","objetivo","turno_call"].forEach(k=>{ if(a[k]) d[k]=LABEL[k+":"+a[k]]; });
+  if(a.profissao) d.profissao=a.profissao.trim();
+  if(a.objetivo) d.perfil=PERFIS[a.objetivo].nome;
+  if(a.ja_estudou) d.precisa_teste = precisaTeste()?"sim":"nao";
+  if(progresso!=="contato"){ Object.assign(d, score(a)); }
+  return d;
+}
+async function send(d){
+  if(!CONFIG.API_URL){
+    let list=[]; try{ list=JSON.parse(localStorage.getItem("lt_demo_leads")||"[]"); }catch(e){}
+    const now=new Date().toISOString(), P=["contato","quiz","teste_aberto"], LOG={contato:"Deixou nome e WhatsApp",quiz:"Completou o diagnóstico",teste_aberto:"Abriu o link do teste de nivelamento"};
+    let o=list.find(l=>l.telefone===d.telefone);
+    if(!o){ o={ id:"L"+Date.now().toString(36), criado_em:now, status:"novo", proximo_contato:"", ultimo_contato:"", notas:"", progresso:d.progresso, historico:[{t:now,txt:LOG[d.progresso]}] }; list.unshift(o); }
+    else if(P.indexOf(d.progresso)>P.indexOf(o.progresso)){ o.progresso=d.progresso; o.historico.push({t:now,txt:LOG[d.progresso]}); }
+    const {progresso, ...rest}=d; Object.assign(o, rest);
+    try{ localStorage.setItem("lt_demo_leads", JSON.stringify(list)); }catch(e){}
+    return;
+  }
+  const r = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"lead", data:d}), keepalive:true });
+  const j = await r.json(); if(!j.ok) throw new Error(j.error||"erro");
+}
+// envia sempre o estado mais recente; se já houver um envio em andamento, só o último fica na espera
+let pending=null, running=null, lastOk=true;
+function save(progresso){
+  pending=payload(progresso);
+  if(!running) running=(async()=>{
+    while(pending){ const d=pending; pending=null; try{ await send(d); lastOk=true; }catch(e){ lastOk=false; } }
+    running=null;
+  })();
+  return running;
+}
+// se a pessoa sair da página com algo pendente, tenta enviar mesmo assim
+addEventListener("pagehide",()=>{ if(pending&&CONFIG.API_URL){ try{ fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"lead",data:pending}),keepalive:true}); }catch(e){} } });
+
+/* ---------- progresso ---------- */
+function progress(){
+  let phase="Diagnóstico", count="", pct=100;
+  if(S.screen==="contato"){ count="1/"+(QUIZ.length+1); pct=0; }
+  else if(S.screen==="quiz"){ count=(S.qi+2)+"/"+(QUIZ.length+1); pct=(S.qi+1)/(QUIZ.length+1)*100; }
+  else phase="Diagnóstico concluído";
+  $phase.textContent=phase; $count.textContent=count; $bar.style.width=pct+"%";
+  $back.disabled = S.screen!=="quiz";
+}
+
+/* ---------- telas ---------- */
+function render(){
+  progress(); window.scrollTo({top:0});
+  ({ contato:renderContato, quiz:renderQuiz, "final-call":renderFinal, "final-teste":renderFinal })[S.screen]();
+}
+
+function renderContato(){
+  $app.innerHTML = `<section class="step">
+    <div class="eyebrow">Diagnóstico gratuito</div>
+    <h2>Primeiro, como a gente <em>fala com você?</em></h2>
+    <p class="sub">É por esse WhatsApp que você recebe o resultado e o próximo passo.</p>
+    <div class="fields">
+      <div class="field"><label for="f_nome">Nome completo</label><input id="f_nome" type="text" autocomplete="name" autocapitalize="words" placeholder="Nome e sobrenome" maxlength="80" value="${esc(S.a.nome)}"><div class="hint" id="h_nome"></div></div>
+      <div class="field"><label for="f_pais">País do seu WhatsApp</label><select id="f_pais" class="sel">${PAISES.map(x=>`<option value="${x[0]}"${S.a.pais===x[0]?" selected":""}>${x[1]}${x[2]?` (+${x[2]})`:""}</option>`).join("")}</select></div>
+      <div class="field" id="ddiBox"${S.a.pais==="OUTRO"?"":" hidden"}><label for="f_ddi">Código do país</label><input id="f_ddi" type="tel" inputmode="numeric" placeholder="Ex.: 971" maxlength="4" value="${esc(S.a.ddi)}"></div>
+      <div class="field"><label for="f_tel" id="l_tel">${isBR()?"WhatsApp com DDD":"Número do WhatsApp"}</label><div class="telrow"><span class="ddi" id="ddiTag">+${esc(ddi()||"…")}</span><input id="f_tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${isBR()?"(11) 91234-5678":"Número sem o código do país"}" maxlength="18" value="${esc(S.a.telefone)}"></div><div class="hint" id="h_tel"></div></div>
+    </div>
+    <button class="cta" id="next">Começar diagnóstico →</button>
+    <p class="fine">Seus dados são usados só pra falar com você sobre o curso.</p>
+  </section>`;
+  const n=document.getElementById("f_nome"), t=document.getElementById("f_tel");
+  const vN=()=>{ const parts=n.value.trim().split(/\s+/).filter(w=>w.length>=2); const e=!n.value.trim()?"Digite seu nome completo.":parts.length<2?"Digite nome e sobrenome.":""; n.classList.toggle("bad",!!e); document.getElementById("h_nome").textContent=e; return !e; };
+  const vT=()=>{ const d=t.value.replace(/\D/g,""); let e="";
+    if(isBR()){ if(d.length<10||d.length>11) e="Digite o número com DDD, ex.: (11) 91234-5678"; else if(+d.slice(0,2)<11) e="Esse DDD não existe. Confere pra gente?"; }
+    else { if(!ddi()) e="Digite o código do país."; else if(d.length<6||(ddi()+d).length>15) e="Confira o número. Digite sem o código do país."; }
+    t.classList.toggle("bad",!!e); document.getElementById("h_tel").textContent=e; return !e; };
+  const ps=document.getElementById("f_pais"), dd=document.getElementById("f_ddi");
+  ps.addEventListener("change",()=>{ S.a.pais=ps.value; document.getElementById("ddiBox").hidden=S.a.pais!=="OUTRO";
+    document.getElementById("ddiTag").textContent="+"+(ddi()||"…"); document.getElementById("l_tel").textContent=isBR()?"WhatsApp com DDD":"Número do WhatsApp";
+    t.placeholder=isBR()?"(11) 91234-5678":"Número sem o código do país"; t.value=isBR()?fmtTel(t.value):t.value.replace(/[^\d\s-]/g,""); S.a.telefone=t.value; if(t.classList.contains("bad")) vT(); });
+  dd.addEventListener("input",()=>{ dd.value=dd.value.replace(/\D/g,""); S.a.ddi=dd.value; document.getElementById("ddiTag").textContent="+"+(ddi()||"…"); });
+  n.addEventListener("input",()=>{ S.a.nome=n.value; if(n.classList.contains("bad")) vN(); });
+  t.addEventListener("input",()=>{ t.value=isBR()?fmtTel(t.value):t.value.replace(/[^\d\s-]/g,""); S.a.telefone=t.value; if(t.classList.contains("bad")) vT(); });
+  n.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); t.focus(); } });
+  t.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+  const go=()=>{ const ok1=vN(), ok2=vT(); if(!ok1){ n.focus(); return; } if(!ok2){ t.focus(); return; } save("contato"); S.screen="quiz"; S.qi=0; render(); };
+  document.getElementById("next").addEventListener("click",go);
+  setTimeout(()=>n.focus({preventScroll:true}),50);
+}
+
+function renderQuiz(){
+  const q=QUIZ[S.qi], title = typeof q.title==="function" ? q.title(esc(firstName())) : q.title;
+  const sub = typeof q.sub==="function" ? q.sub() : (q.sub||"");
+  let html = `<section class="step"><div class="eyebrow">${q.eyebrow}</div><h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}`;
+  if(q.type==="choice"){
+    html += `<div class="opts" role="radiogroup">` + q.options.map((o,k)=>
+      `<button class="opt${S.a[q.id]===o.v?" sel":""}" role="radio" aria-checked="${S.a[q.id]===o.v}" data-v="${o.v}"><span class="k">${String.fromCharCode(65+k)}</span><span class="t">${o.l}${o.s?`<small>${o.s}</small>`:""}</span></button>`).join("") + `</div>`;
+  } else {
+    html += `<div class="field"><input id="f_txt" type="text" placeholder="${q.placeholder}" maxlength="60" value="${esc(S.a[q.id]||"")}"><div class="hint" id="hint"></div></div>`;
+    if(q.chips) html += `<div class="chips">${q.chips.map(c=>`<button class="chip" type="button">${c}</button>`).join("")}</div>`;
+    html += `<button class="cta" id="next">Continuar →</button>`;
+  }
+  $app.innerHTML = html+`</section>`;
+  if(q.type==="choice"){
+    $app.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      S.a[q.id]=b.dataset.v;
+      $app.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-checked",x===b)});
+      setTimeout(nextQuiz, 220);
+    }));
+  } else {
+    const inp=document.getElementById("f_txt"), hint=document.getElementById("hint");
+    const check=()=>{ const e=q.validate(inp.value); inp.classList.toggle("bad",!!e); hint.textContent=e; return !e; };
+    inp.addEventListener("input",()=>{ S.a[q.id]=inp.value; if(inp.classList.contains("bad")) check(); });
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(check()) nextQuiz(); } });
+    document.getElementById("next").addEventListener("click",()=>{ if(check()) nextQuiz(); else inp.focus(); });
+    $app.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{ inp.value=c.textContent; S.a[q.id]=inp.value; check(); setTimeout(nextQuiz,150); }));
+    setTimeout(()=>inp.focus({preventScroll:true}),50);
+  }
+}
+function nextQuiz(){
+  if(S.qi < QUIZ.length-1){ save("contato"); S.qi++; return render(); }
+  save("quiz");
+  S.screen = precisaTeste() ? "final-teste" : "final-call";
+  render();
+}
+
+function renderFinal(){
+  const p=PERFIS[S.a.objetivo]||PERFIS.diferencial, n=esc(firstName()), teste=S.screen==="final-teste";
+  const waTxt = `Oi! Sou ${S.a.nome.trim()}, acabei de fazer o diagnóstico${teste?" e o teste de nivelamento":""}. Quero agendar minha call!`;
+  const wa = CONFIG.WHATSAPP_ESCOLA ? `https://wa.me/${CONFIG.WHATSAPP_ESCOLA}?text=${encodeURIComponent(waTxt)}` : "";
+  const tel = `<b style="display:inline">${esc(telShow())}</b>`;
+  $app.innerHTML = `<section class="step">
+    <div class="eyebrow">Diagnóstico concluído ✓</div>
+    <h2>${n}, seu perfil é</h2>
+    <div class="big-word">${p.nome}</div>
+    <p class="sub">${p.frase} ${teste?"Como você já estudou antes, falta só um passo: o teste de nivelamento. Ele mostra de onde você parte e deixa a call muito mais certeira.":"Como você vai começar do zero, não precisa de teste: o próximo passo já é a sua call."}</p>
+    ${teste&&CONFIG.TESTE_URL?`<a class="cta" id="teste" href="${esc(CONFIG.TESTE_URL)}" target="_blank" rel="noopener">Fazer meu teste agora →</a>`:""}
+    <div class="card">
+      <ul class="steps">
+        <li><span class="n done">✓</span><div><b>Diagnóstico</b><span>Perfil ${p.nome}</span></div></li>
+        ${teste?`<li><span class="n">2</span><div><b>Teste de nivelamento</b><span>Leva poucos minutos. Abre numa nova aba.</span></div></li>`:""}
+        <li><span class="n">${teste?"3":"→"}</span><div><b>Call com a nossa equipe</b><span>Vamos te chamar no WhatsApp ${tel} pra marcar sua ligação${S.a.turno_call?` no período da ${LABEL["turno_call:"+S.a.turno_call].toLowerCase()}`:""}.</span></div></li>
+      </ul>
+    </div>
+    ${wa?`<a class="cta wa" href="${wa}" target="_blank" rel="noopener">Agendar minha call no WhatsApp</a>`:""}
+    ${!lastOk?`<p class="fine" style="color:var(--err)">Não conseguimos salvar suas respostas agora. <button class="link" id="retry" style="padding:0;font-size:12.5px">Tentar de novo</button></p>`:""}
+  </section>`;
+  const t=document.getElementById("teste"); if(t) t.addEventListener("click",()=>save("teste_aberto"));
+  const rt=document.getElementById("retry"); if(rt) rt.onclick=async()=>{ await save("quiz"); render(); };
+}
+
+$back.addEventListener("click",()=>{
+  if(S.screen==="quiz"){ if(S.qi>0) S.qi--; else S.screen="contato"; }
+  render();
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||S.screen!=="quiz") return;
+  const k=e.key.toUpperCase().charCodeAt(0)-65; const b=$app.querySelectorAll(".opt:not(.idk)")[k];
+  if(e.key.length===1&&b) b.click();
+});
+render();
+</script>
+</body>
+</html>
