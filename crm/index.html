@@ -161,18 +161,100 @@ textarea{min-height:90px;resize:vertical}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:40px 20px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--fg);font:600 22px var(--display);margin-bottom:6px}
 @media (max-width:640px){.top .lbl{display:none}.col{max-height:none}}
+
+/* Abas do CRM */
+.apptabs{display:flex;gap:4px;margin-left:6px}
+.apptabs button{border:0;background:transparent;color:#F4F6FCbb;padding:7px 12px;border-radius:9px;font-weight:600;font-size:13.5px}
+.apptabs button:hover{color:#fff;background:#ffffff12}
+.apptabs button.on{background:#ffffff26;color:#fff}
+
+/* Agendas: barra de vendedores e semana, grade semanal, coluna lateral com horários livres */
+:root{--ag-call:#C2410C;--ag-turma:#4A5BE0;--ag-aluno:#9A4FC9;--ag-treino:#2F8F4A;--ag-pessoal:#8A7E68;--ag-outro:#1B8A8A;--ag-h:48px}
+.agbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.agsellers{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.agchip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 13px 6px 9px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.agchip i{width:10px;height:10px;border-radius:50%;flex:none}
+.agchip:hover{border-color:var(--muted)}
+.agchip.on{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.agchip.add{border-style:dashed;color:var(--muted);padding-left:13px}
+.agnav{display:flex;align-items:center;gap:4px}
+.agweek{font:600 17px var(--display);min-width:9.5em;text-align:center;font-variant-numeric:tabular-nums}
+.agtoggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;user-select:none}
+.aglegend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12px}
+.aglegend span{display:inline-flex;align-items:center;gap:6px}
+.aglegend i{width:10px;height:10px;border-radius:3px}
+.aglayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+@media (max-width:1040px){.aglayout{grid-template-columns:minmax(0,1fr)}}
+.agcal{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.aghead,.agbody{display:grid}
+.aghead{border-bottom:1px solid var(--line);background:var(--panel)}
+.agdh{padding:9px 8px 7px;display:flex;align-items:baseline;gap:6px;border-left:1px solid var(--line);min-width:0}
+.agdh:first-child{border-left:0}
+.agdh small{text-transform:uppercase;letter-spacing:.07em;font-size:11px;color:var(--muted);font-weight:600}
+.agdh b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.agdh.today b{background:var(--ag-call);color:#fff;border-radius:99px;padding:0 8px}
+.agdh .fc{margin-left:auto;font-size:11px;color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.agtime div{height:var(--ag-h);font-size:10.5px;color:var(--muted);text-align:right;padding-right:6px;transform:translateY(-7px);font-variant-numeric:tabular-nums}
+.agday{position:relative;border-left:1px solid var(--line);cursor:copy;background-image:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--line) 70%,transparent) 0 1px,transparent 1px var(--ag-h))}
+.agday.past{background-color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.aghover{position:absolute;left:3px;right:3px;border:1.5px dashed var(--ag-call);border-radius:8px;color:var(--ag-call);font-size:11.5px;font-weight:600;padding:3px 7px;pointer-events:none;background:color-mix(in srgb,var(--ag-call) 10%,var(--panel))}
+.agnow{position:absolute;left:0;right:0;height:2px;background:var(--ag-call);z-index:3;pointer-events:none}
+.agnow::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--ag-call)}
+.agev{position:absolute;border-radius:7px;padding:3px 7px;overflow:hidden;font-size:12px;line-height:1.25;cursor:pointer;border:1px solid var(--panel);text-align:left;display:flex;flex-direction:column;gap:1px;z-index:2;
+  --c:var(--ag-outro);background:color-mix(in srgb,var(--c) 17%,var(--panel));color:color-mix(in srgb,var(--c) 62%,var(--fg))}
+.agev:hover{z-index:4;filter:brightness(.97)}
+.agev .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agev .h{font-size:10.5px;opacity:.85;white-space:nowrap;font-variant-numeric:tabular-nums}
+.agev .s{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agev.short{flex-direction:row;align-items:center;gap:6px;padding-block:1px}
+.agev.c-call{background:var(--ag-call);color:#fff}
+.agev.c-turma{--c:var(--ag-turma)} .agev.c-aluno{--c:var(--ag-aluno)} .agev.c-treino{--c:var(--ag-treino)} .agev.c-pessoal{--c:var(--ag-pessoal)}
+.agev.done{opacity:.55} .agev.done .t::before{content:"✓ "} .agev.noans .t::before{content:"↺ "}
+.agrail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.agpanel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.agpanel h3{margin:0;font:600 19px var(--display)}
+.agpanel p{margin:-6px 0 0;color:var(--muted);font-size:12.5px}
+.agfree{display:flex;flex-direction:column;gap:10px}
+.agfree small{font-weight:600;color:var(--muted);font-size:12px}
+.agchips{display:flex;flex-wrap:wrap;gap:5px}
+.agslot{border:0;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-variant-numeric:tabular-nums}
+.agslot:hover{outline:1.5px solid var(--ok)}
+.agnone{color:var(--muted);font-size:12.5px}
+.agcalls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.agcalls button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 10px}
+.agcalls li:first-child button{border-top:0}
+.agcalls .w{font-size:11.5px;color:var(--muted);line-height:1.35;font-variant-numeric:tabular-nums}
+.agcalls .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agcalls .m{grid-column:2;font-size:12px;color:var(--muted)}
+@media (max-width:760px){.agcal{overflow-x:auto}.aghead,.agbody{min-width:calc(44px + var(--nd,5) * 104px)}}
+.agseg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.agseg button{border:0;background:none;border-radius:8px;padding:7px;font-weight:600;color:var(--muted)}
+.agseg button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px #0002}
+.aggrid3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.aggrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:440px){.aggrid3{grid-template-columns:1fr 1fr}.aggrid3 label:first-child{grid-column:1/-1}}
+.mbox .agcheck{flex-direction:row;align-items:center;gap:8px;font-weight:500;align-self:end;padding-bottom:10px}
+.agwarn{font-size:12.5px;color:var(--warm);background:color-mix(in srgb,var(--warm) 12%,transparent);border-radius:8px;padding:7px 10px}
+.agconfirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-radius:8px;padding:8px 10px}
+.agvlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.agvlist li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.agvlist li i{width:10px;height:10px;border-radius:50%}
+.agvlist li span{flex:1;font-weight:600}
+.agfreeline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.slotrow select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 </style>
 </head>
 <body>
 <header class="top"><div class="in gut">
   <div class="logo"><img src="../img/logo-2.webp" alt="" width="34" height="34"><span>LetzTalk <b>Leads</b></span></div>
   <span class="mode" id="mode">Demo</span>
+  <nav class="apptabs" role="tablist" aria-label="Seções"><button id="tabLeads" class="on" role="tab">Leads</button><button id="tabAg" role="tab">Agendas</button></nav>
   <span class="sp"></span>
   <button class="tbtn" id="refresh" title="Atualizar">↻ <span class="lbl">Atualizar</span></button>
   <button class="tbtn" id="openCfg">⚙ <span class="lbl">Configurações</span></button>
 </div></header>
 
-<div class="page gut">
+<div class="page gut" id="pgLeads">
   <div class="banner" id="demoBanner" hidden>
     <p><b>Modo demonstração.</b> Os leads ficam só neste navegador. Conecte sua planilha em Configurações para usar com a equipe.</p>
     <button class="btn" id="seed">Carregar exemplos</button>
@@ -192,6 +274,34 @@ textarea{min-height:90px;resize:vertical}
   </div>
 
   <section id="view"></section>
+</div>
+
+<div class="page gut" id="pgAg" hidden>
+  <div class="agbar">
+    <div class="agsellers" id="agSellers" aria-label="Vendedores"></div>
+    <div class="agnav">
+      <button class="btn sm" id="agPrev" aria-label="Semana anterior">‹</button>
+      <button class="btn sm" id="agToday">Hoje</button>
+      <button class="btn sm" id="agNext" aria-label="Próxima semana">›</button>
+      <span class="agweek" id="agWeek"></span>
+    </div>
+    <label class="agtoggle"><input type="checkbox" id="agWeekend"> Fim de semana</label>
+    <button class="btn pri" id="agAddCall">+ Ligação</button>
+    <button class="btn" id="agAddOther">+ Compromisso</button>
+  </div>
+  <div class="aglegend" aria-label="Legenda">
+    <span><i style="background:var(--ag-call)"></i>Ligação</span><span><i style="background:var(--ag-turma)"></i>Turma</span>
+    <span><i style="background:var(--ag-aluno)"></i>Aluno particular</span><span><i style="background:var(--ag-treino)"></i>Treino</span>
+    <span><i style="background:var(--ag-pessoal)"></i>Pessoal</span><span><i style="background:var(--ag-outro)"></i>Outro</span>
+    <span>· Clique num horário vazio para marcar. Nada passa das 22h.</span>
+  </div>
+  <div class="aglayout">
+    <section class="agcal" id="agCal" aria-label="Semana"><div class="aghead" id="agHead"></div><div class="agbody" id="agBody"></div></section>
+    <aside class="agrail">
+      <section class="agpanel"><h3>Livre para ligação</h3><p id="agFreeSub">Janelas de 1 h ou mais entre 7h e 22h.</p><div class="agfree" id="agFree"></div></section>
+      <section class="agpanel"><h3>Próximas ligações</h3><ul class="agcalls" id="agUp"></ul></section>
+    </aside>
+  </div>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -217,6 +327,57 @@ textarea{min-height:90px;resize:vertical}
       <button class="btn" id="cCancel">Cancelar</button>
       <button class="btn pri" id="cSave">Salvar e conectar</button>
     </div>
+  </div>
+</div>
+<div class="modal" id="agModal" hidden>
+  <form class="mbox" id="agForm" role="dialog" aria-labelledby="agFT" novalidate>
+    <h2 id="agFT">Nova ligação</h2>
+    <div class="agseg" id="agFType"><button type="button" data-t="call" class="on">Ligação</button><button type="button" data-t="other">Compromisso</button></div>
+    <div id="agFScopeW" hidden style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-weight:600;font-size:13px">Esta mudança vale para</span>
+      <div class="agseg" id="agFScope"><button type="button" data-s="dia" class="on" id="agFScopeDia">Só neste dia</button><button type="button" data-s="sempre">Toda semana</button></div>
+      <small id="agFScopeHint" style="color:var(--muted)"></small>
+    </div>
+    <label>Vendedor<select class="inp" id="agFVend"></select></label>
+    <label id="agFLeadW">Lead
+      <input class="inp" id="agFLead" list="agLeadList" autocomplete="off" placeholder="Digite o nome do lead">
+      <datalist id="agLeadList"></datalist>
+      <small id="agFLeadHint">Escolha um lead da lista para ligar a ligação à ficha dele.</small></label>
+    <label id="agFTitleW" hidden>Título<input class="inp" id="agFTitle" autocomplete="off"></label>
+    <label id="agFTelW">Telefone / WhatsApp<input class="inp" id="agFTel" inputmode="tel" autocomplete="off"></label>
+    <div class="aggrid3">
+      <label>Data<input class="inp" type="date" id="agFDate"></label>
+      <label>Início<input class="inp" type="time" id="agFStart" step="300" max="21:55"></label>
+      <label>Fim<input class="inp" type="time" id="agFEnd" step="300" max="22:00"></label>
+    </div>
+    <div class="aggrid2" id="agFOtherW" hidden>
+      <label>Categoria<select class="inp" id="agFCat"><option value="outro">Outro</option><option value="turma">Turma</option><option value="aluno">Aluno particular</option><option value="treino">Treino</option><option value="pessoal">Pessoal</option></select></label>
+      <label class="agcheck" id="agFRepeatW"><input type="checkbox" id="agFRepeat"> Repete toda semana</label>
+    </div>
+    <label id="agFStatusW">Situação<select class="inp" id="agFStatus"><option value="agendada">Agendada</option><option value="feita">Feita</option><option value="sem_resposta">Não atendeu / remarcar</option></select></label>
+    <label>Observações<textarea id="agFNotes" placeholder="Ex.: quer turma à noite, veio pelo Instagram"></textarea></label>
+    <div class="agwarn" id="agFWarn" hidden></div>
+    <div class="msg err" id="agFErr"></div>
+    <div class="agconfirm" id="agFConfirm" hidden></div>
+    <div class="row">
+      <button type="submit" class="btn pri" id="agFSave">Salvar</button>
+      <button type="button" class="btn" id="agFCancel">Cancelar</button>
+      <button type="button" class="btn" id="agFOpenLead" hidden>Abrir ficha</button>
+      <span class="sp" style="flex:1"></span>
+      <button type="button" class="btn" id="agFSkip" hidden>Tirar só deste dia</button>
+      <button type="button" class="btn" id="agFDel" hidden style="color:var(--hot)">Excluir</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="agVModal" hidden>
+  <div class="mbox" role="dialog" aria-labelledby="agVT">
+    <h2 id="agVT">Vendedores</h2>
+    <p style="margin:0;color:var(--muted)">Cada vendedor tem a própria rotina e as próprias ligações. Ao remover, a agenda dele continua guardada na planilha.</p>
+    <ul class="agvlist" id="agVList"></ul>
+    <label>Novo vendedor<input class="inp" id="agVName" placeholder="Nome" autocomplete="off"></label>
+    <div class="msg" id="agVMsg"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="agVClose">Fechar</button><button class="btn pri" id="agVAdd">Adicionar</button></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -431,7 +592,7 @@ function openLead(id){ openId=id; $("scrim").hidden=false; $("drawer").hidden=fa
 function closeLead(){ openId=null; $("scrim").hidden=true; $("drawer").hidden=true; }
 function renderDrawer(){
   const l=leads.find(x=>x.id===openId); if(!l) return closeLead();
-  const notasFocused = document.activeElement && ["dNotas","dMsg","dDia","dHora"].includes(document.activeElement.id);
+  const notasFocused = document.activeElement && ["dNotas","dMsg","dDia","dHora","dVend"].includes(document.activeElement.id);
   if(notasFocused && $("drawer").dataset.id===l.id) return; // não apaga o que está sendo digitado
   $("drawer").dataset.id=l.id;
   $("drawer").innerHTML=`
@@ -440,8 +601,9 @@ function renderDrawer(){
     <div class="db">
       <div class="sec"><h4>Marcar a ligação pelo WhatsApp</h4>
         ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked">📞 Ligação marcada: <b>${esc(slotText(l.proximo_contato,l.horario_call))}</b></div>`:""}
-        <div class="row slotrow"><label>Dia<input type="date" id="dDia" value="${esc(l.proximo_contato)}"></label><label>Hora<input type="time" id="dHora" step="900" value="${esc(l.horario_call||"")}"></label>
+        <div class="row slotrow">${AG.vend.length?`<label>Com quem<select id="dVend">${AG.vend.map(v=>`<option value="${esc(v.id)}"${v.id===agLeadVend(l)?" selected":""}>${esc(v.nome)}</option>`).join("")}</select></label>`:""}<label>Dia<input type="date" id="dDia" value="${esc(l.proximo_contato)}"></label><label>Hora<input type="time" id="dHora" step="900" value="${esc(l.horario_call||"")}"></label>
           <span class="quick"><button class="btn sm" data-plus="0">Hoje</button><button class="btn sm" data-plus="1">Amanhã</button></span></div>
+        ${AG.vend.length?`<div class="agfreeline" id="dFree"></div>`:""}
         <textarea id="dMsg" class="msgbox" aria-label="Mensagem para o WhatsApp"></textarea>
         <p class="hintline">Edite à vontade. Vai exatamente este texto.${l.turno_call?` Turno que o lead prefere: <b>${esc(l.turno_call)}</b>${!isBRtel(l.telefone)?" (horário local)":""}.`:""}</p>
         <div class="actions">
@@ -475,10 +637,20 @@ function renderDrawer(){
   dMsg.value = draft ? draft.text : buildMsg(l,dDia.value,dHora.value);
   const syncHref=()=>{ dWa.href=waHref(l,dMsg.value); };
   const regen=()=>{ if(!(msgDraft[l.id]&&msgDraft[l.id].edited)) dMsg.value=buildMsg(l,dDia.value,dHora.value); msgDraft[l.id]={text:dMsg.value, edited:!!(msgDraft[l.id]&&msgDraft[l.id].edited)}; syncHref(); };
-  dDia.oninput=regen; dHora.oninput=regen;
+  const dVend=$("dVend"), dFree=$("dFree");
+  const showFree=()=>{ if(!dFree) return; const vid=dVend?dVend.value:"", vn=agVendName(vid);
+    if(!AG.loaded){ dFree.textContent="Carregando agendas…"; return; }
+    if(!dDia.value){ dFree.textContent=`Escolha o dia para ver os horários livres de ${vn}.`; return; }
+    const g=agGaps(vid,dDia.value,60).flatMap(([a,b])=>{ const out=[]; for(let m=Math.ceil(a/30)*30;m+60<=b;m+=60) out.push(m); return out; });
+    dFree.innerHTML = g.length ? `<span>Livre com ${esc(vn)}:</span>`+g.map(m=>`<button type="button" class="agslot" data-m="${m}">${mStr(m)}</button>`).join("") : `<span>${esc(vn)} não tem 1 h livre nesse dia.</span>`;
+    dFree.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ dHora.value=mStr(+b.dataset.m); regen(); showFree(); });
+  };
+  dDia.oninput=()=>{ regen(); showFree(); }; dHora.oninput=regen;
+  if(dVend) dVend.onchange=showFree;
+  showFree();
   dMsg.oninput=()=>{ msgDraft[l.id]={text:dMsg.value, edited:true}; syncHref(); };
   syncHref();
-  $("drawer").querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{ const d=new Date(); d.setDate(d.getDate()+(+b.dataset.plus)); dDia.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); regen(); dHora.focus(); });
+  $("drawer").querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{ const d=new Date(); d.setDate(d.getDate()+(+b.dataset.plus)); dDia.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); regen(); showFree(); dHora.focus(); });
   dWa.addEventListener("click",()=>{
     syncHref();
     const sl=slotText(dDia.value,dHora.value);
@@ -493,7 +665,12 @@ function renderDrawer(){
   $("dCall").onclick=()=>{ update(l.id, l.status==="fechou"?{log:"Ligação feita"}:{status:"ligacao",log:"Ligação feita"}); toast("Ligação registrada"); };
   $("drawer").querySelectorAll(".stbtn").forEach(b=>b.onclick=()=>update(l.id,{status:b.dataset.st}));
   const dn=$("dNivel"); if(dn) dn.onchange=e=>{ update(l.id,{nivel:e.target.value}); if(e.target.value) toast("Nível "+e.target.value+" registrado"); };
-  $("dSched").onclick=()=>{ const v=dDia.value, h=dHora.value; if(!v||!h){ (v?dHora:dDia).focus(); toast("Escolha o dia e a hora combinados"); return; } delete msgDraft[l.id]; update(l.id,{status:"call_agendada",proximo_contato:v,horario_call:h,log:"Ligação confirmada "+slotText(v,h)}); toast("Ligação marcada: "+slotShort(v,h)); };
+  $("dSched").onclick=()=>{ const v=dDia.value, h=dHora.value; if(!v||!h){ (v?dHora:dDia).focus(); toast("Escolha o dia e a hora combinados"); return; }
+    const vid=dVend?dVend.value:"";
+    if(vid && tMin(h)+60>AG_END*60){ dHora.focus(); toast("A ligação tem 1 h e precisa terminar até as 22h"); return; }
+    delete msgDraft[l.id];
+    update(l.id,{status:"call_agendada",proximo_contato:v,horario_call:h,log:"Ligação confirmada "+slotText(v,h)+(vid?" com "+agVendName(vid):"")});
+    if(vid) agBookFromLead(l,vid,v,h); else toast("Ligação marcada: "+slotShort(v,h)); };
   $("dSaveNotes").onclick=()=>{ const v=$("dNotas").value; $("dNotas").blur(); update(l.id,{notas:v}); toast("Anotação salva"); };
 }
 
@@ -513,7 +690,7 @@ $("cSave").onclick=async()=>{
     catch(e){ cfg.url=prev.url; cfg.key=prev.key; out.className="msg err"; out.textContent=e.message==="unauthorized"?"Senha incorreta. Use a mesma ADMIN_KEY do Apps Script.":"Não conectou. Confira se a implantação está como “Qualquer pessoa”."; return; }
   } else { cfg.url=""; cfg.key=""; }
   ls.set("lt_api_url",cfg.url); ls.set("lt_api_key",cfg.key);
-  $("cfg").hidden=true; toast(cfg.url?"Planilha conectada":"Modo demonstração"); load();
+  $("cfg").hidden=true; toast(cfg.url?"Planilha conectada":"Modo demonstração"); load(); agLoad();
 };
 $("cClearDemo").onclick=()=>{ demoSave([]); if(!live()){ leads=[]; render(); } toast("Dados demo apagados"); };
 
@@ -535,16 +712,294 @@ $("seed").onclick=()=>{
   const list=demoLoad().filter(l=>!String(l.id).startsWith("EX")); demoSave([...list,...ex]); leads=demoLoad(); render(); toast("Exemplos carregados");
 };
 
+/* ---------------- agendas ---------------- */
+const AG = { vend:[], rot:[], evt:[], loaded:false, sel:ls.get("lt_ag_vend",""), week:null, weekend:ls.get("lt_ag_weekend","0")==="1", day:null };
+const AG_START=7, AG_END=22;
+const AG_CATS={call:"Ligação",turma:"Turma",aluno:"Aluno particular",treino:"Treino",pessoal:"Pessoal",outro:"Outro"};
+const AG_EST={agendada:"Agendada",feita:"Feita",sem_resposta:"Não atendeu"};
+const AG_COLORS=["#08406D","#C2410C","#1F9D55","#7C5CFF","#0EA5A4","#E5484D","#E58A00"];
+const AG_ERR={depois_22h:"Nada pode passar das 22h.",fim_antes_inicio:"O fim precisa ser depois do início.",hora_invalida:"Confira a hora de início e de fim.",
+  data_invalida:"Confira a data.",sem_titulo:"Escreva o nome do lead ou um título.",sem_vendedor:"Escolha o vendedor.",sem_nome:"Escreva o nome do vendedor.",
+  unauthorized:"Senha do CRM incorreta.",unknown_action:"O Apps Script ainda é a versão antiga. Cole o código novo e publique uma nova versão."};
+const agErr=e=>AG_ERR[e&&e.message]||"Não deu para salvar. Tente de novo.";
+const WDS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const pad2=n=>String(n).padStart(2,"0");
+const ymdOf=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const dOf=s=>{ const [y,m,d]=String(s).split("-").map(Number); return new Date(y,m-1,d); };
+const addD=(d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const monOf=d=>{ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); return addD(x,-((x.getDay()+6)%7)); };
+const tMin=t=>{ const [h,m]=String(t||"0:0").split(":").map(Number); return (h||0)*60+(m||0); };
+const mStr=m=>{ m=Math.max(0,Math.min(1439,Math.round(m))); return pad2(Math.floor(m/60))+":"+pad2(m%60); };
+const wdOf=s=>(dOf(s).getDay()+6)%7+1;
+const nowM=()=>{ const n=new Date(); return n.getHours()*60+n.getMinutes(); };
+const agH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ag-h"))||48;
+const agVendName=id=>(AG.vend.find(v=>v.id===id)||{}).nome||"vendedor";
+const agLeadVend=l=>{ const ev=AG.evt.find(e=>e.lead_id===l.id&&e.categoria==="call"&&e.status==="agendada"&&e.data>=todayStr()); const pref=ev?ev.vendedor:ls.get("lt_ag_vend_lead",AG.sel); return AG.vend.find(v=>v.id===pref)?pref:(AG.vend[0]||{}).id; };
+(function(){ const t=new Date(), wd=(t.getDay()+6)%7; AG.week=monOf(t); if(!AG.weekend && wd>=5) AG.week=addD(AG.week,7); })();
+
+// rotina inicial do Yan (usada no modo demonstração; a planilha cria a mesma na primeira vez)
+const AG_SEED=[[1,"Academia","07:20","08:20","treino"],[1,"Almoço","12:00","13:00","pessoal"],[1,"Triathlon","13:00","15:30","treino"],[1,"Teens","17:30","18:30","turma"],[1,"Jiu-jitsu (saída 18h30)","18:30","22:00","treino"],
+  [2,"Israel","07:15","08:15","aluno"],[2,"Almoço","12:00","13:00","pessoal"],[2,"Sobral","18:00","19:00","aluno"],[2,"Jiu-jitsu (saída 19h)","19:00","22:00","treino"],
+  [3,"Academia","07:20","08:20","treino"],[3,"Almoço","12:00","13:00","pessoal"],[3,"Garden","14:00","15:00","turma"],[3,"Carol","16:00","17:00","aluno"],[3,"Kids","21:00","22:00","turma"],
+  [4,"Israel","07:15","08:15","aluno"],[4,"Beginner 6","09:00","10:00","turma"],[4,"Almoço","12:00","13:00","pessoal"],[4,"Juliano","15:00","16:00","aluno"],[4,"Thauan","16:00","17:00","aluno"],[4,"Beginner 2","19:00","20:00","turma"],[4,"Conversation","20:00","21:00","turma"],[4,"Beginner 1","21:00","22:00","turma"],
+  [5,"Academia","07:20","08:20","treino"],[5,"Almoço","12:00","13:00","pessoal"],[5,"Juliane","13:00","14:00","aluno"],[5,"Carol","15:00","16:00","aluno"],[5,"Maycon","20:00","21:00","aluno"],[5,"Kids","21:00","22:00","turma"]];
+const agNewId=p=>p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+function agDemoLoad(){ try{ const j=JSON.parse(ls.get("lt_demo_agenda","")); if(j&&j.vendedores) return j; }catch(e){}
+  const s={vendedores:[{id:"V1",nome:"Yan",cor:AG_COLORS[0],ativo:"sim"}],rotina:AG_SEED.map((r,i)=>({id:"R"+i,vendedor:"V1",dia_semana:r[0],titulo:r[1],inicio:r[2],fim:r[3],categoria:r[4],pular:[],desde:"",notas:""})),eventos:[]};
+  agDemoSave(s); return s; }
+function agDemoSave(s){ ls.set("lt_demo_agenda",JSON.stringify(s)); }
+function agCheck(tipo,it){ const hm=/^\d{2}:\d{2}$/;
+  if(!it.vendedor) return "sem_vendedor"; if(!it.titulo) return "sem_titulo"; if(!hm.test(it.inicio)||!hm.test(it.fim)) return "hora_invalida";
+  if(it.fim<=it.inicio) return "fim_antes_inicio"; if(it.fim>"22:00") return "depois_22h";
+  if(tipo==="evento" && !/^\d{4}-\d{2}-\d{2}$/.test(it.data||"")) return "data_invalida"; return ""; }
+async function agApi(action,p){
+  if(live()) return post({action,...p});
+  const s=agDemoLoad();
+  if(action==="agenda") return {ok:true,vendedores:s.vendedores.filter(v=>v.ativo!=="nao"),rotina:s.rotina,eventos:s.eventos};
+  if(action==="agenda_save"){ const k=p.tipo==="rotina"?"rotina":"eventos", it={...p.item}, err=agCheck(p.tipo,it); if(err) throw new Error(err);
+    if(!it.id){ it.id=agNewId(p.tipo==="rotina"?"R":"E"); if(p.tipo==="evento") it.criado_em=new Date().toISOString(); s[k].push(it); }
+    else { const i=s[k].findIndex(x=>x.id===it.id); if(i<0) throw new Error("not_found"); s[k][i]={...s[k][i],...it}; }
+    agDemoSave(s); return {ok:true,item:it}; }
+  if(action==="agenda_delete"){ const k=p.tipo==="rotina"?"rotina":"eventos"; s[k]=s[k].filter(x=>x.id!==p.id); agDemoSave(s); return {ok:true}; }
+  if(action==="vendedor_save"){ const it={...p.item}; if(!it.nome||it.nome.length<2) throw new Error("sem_nome");
+    if(!it.id){ it.id=agNewId("V"); it.ativo="sim"; s.vendedores.push(it); } else Object.assign(s.vendedores.find(v=>v.id===it.id)||{},it);
+    agDemoSave(s); return {ok:true,item:it}; }
+  throw new Error("unknown_action");
+}
+async function agLoad(){
+  try{ const j=await agApi("agenda",{});
+    AG.vend=j.vendedores||[]; AG.evt=j.eventos||[];
+    AG.rot=(j.rotina||[]).map(r=>({...r,dia_semana:+r.dia_semana,pular:Array.isArray(r.pular)?r.pular:[]}));
+    AG.loaded=true;
+    if(!AG.vend.find(v=>v.id===AG.sel)) AG.sel=(AG.vend[0]||{}).id||"";
+  }catch(e){ if(tab==="ag") toast(agErr(e)); }
+  agRender(); if(openId) renderDrawer();
+}
+function agItems(vid,ds){ const wd=wdOf(ds);
+  const r=AG.rot.filter(x=>x.vendedor===vid&&x.dia_semana===wd&&!x.pular.includes(ds)&&(!x.desde||x.desde<=ds)).map(x=>({...x,src:"rotina"}));
+  const e=AG.evt.filter(x=>x.vendedor===vid&&x.data===ds).map(x=>({...x,src:"evento"}));
+  return r.concat(e).filter(x=>x.inicio&&x.fim&&tMin(x.fim)>tMin(x.inicio)).sort((a,b)=>tMin(a.inicio)-tMin(b.inicio)||tMin(b.fim)-tMin(a.fim)); }
+function agGaps(vid,ds,min=60){ const t=todayStr(); if(!ds||ds<t) return [];
+  let cur=AG_START*60; if(ds===t) cur=Math.max(cur,Math.ceil(nowM()/15)*15); const out=[];
+  for(const x of agItems(vid,ds)){ const s=tMin(x.inicio); if(s-cur>=min) out.push([cur,s]); cur=Math.max(cur,tMin(x.fim)); }
+  if(AG_END*60-cur>=min) out.push([cur,AG_END*60]); return out; }
+function agLanes(items){ const out=[]; let cl=[], end=-1;
+  const flush=()=>{ const cols=[]; cl.forEach(it=>{ let i=cols.findIndex(e=>e<=tMin(it.inicio)); if(i<0){ i=cols.length; cols.push(0); } cols[i]=tMin(it.fim); it._l=i; }); cl.forEach(it=>it._n=cols.length); out.push(...cl); cl=[]; end=-1; };
+  items.forEach(it=>{ if(cl.length&&tMin(it.inicio)>=end) flush(); cl.push(it); end=Math.max(end,tMin(it.fim)); }); if(cl.length) flush(); return out; }
+const agDays=()=>[...Array(AG.weekend?7:5)].map((_,i)=>addD(AG.week,i));
+const agFmt=d=>d.getDate()+" "+MES[d.getMonth()];
+
+function agRender(){
+  if(tab!=="ag") return;
+  const vid=AG.sel, days=agDays(), today=todayStr();
+  $("agSellers").innerHTML=AG.vend.map(v=>`<button type="button" class="agchip${v.id===vid?" on":""}" data-v="${esc(v.id)}"><i style="background:${/^#[0-9A-Fa-f]{6}$/.test(v.cor)?v.cor:"#08406D"}"></i>${esc(v.nome)}</button>`).join("")
+    +`<button type="button" class="agchip add" id="agVOpen">+ Vendedor</button>`;
+  $("agWeek").textContent=agFmt(days[0])+" – "+agFmt(days[days.length-1]);
+  $("agWeekend").checked=AG.weekend;
+  const H=agH(), total=(AG_END-AG_START)*H, cols=`44px repeat(${days.length},minmax(0,1fr))`;
+  $("agCal").style.setProperty("--nd",days.length);
+  $("agHead").style.gridTemplateColumns=cols; $("agBody").style.gridTemplateColumns=cols;
+  if(!AG.loaded){ $("agHead").innerHTML=""; $("agBody").innerHTML=`<div class="empty" style="grid-column:1/-1;border:0">Carregando agendas…</div>`; $("agFree").innerHTML=""; $("agUp").innerHTML=""; return; }
+  $("agHead").innerHTML='<div class="agdh"></div>'+days.map(d=>{ const ds=ymdOf(d), i=(d.getDay()+6)%7, n=agGaps(vid,ds).reduce((a,g)=>a+Math.floor((g[1]-g[0])/60),0);
+    return `<div class="agdh${ds===today?" today":""}"><small>${WDS[i]}</small><b>${d.getDate()}</b>${ds>=today?`<span class="fc" title="Ligações de 1 h que ainda cabem">${n} livre${n===1?"":"s"}</span>`:""}</div>`; }).join("");
+  let html=`<div class="agtime" style="height:${total}px">`; for(let h=AG_START;h<AG_END;h++) html+=`<div>${h===AG_START?"":pad2(h)+"h"}</div>`; html+="</div>";
+  days.forEach(d=>{ const ds=ymdOf(d);
+    html+=`<div class="agday${ds<today?" past":""}" data-date="${ds}" style="height:${total}px">`;
+    agLanes(agItems(vid,ds)).forEach(it=>{ const s=tMin(it.inicio), e=tMin(it.fim), top=(s-AG_START*60)/60*H, hg=Math.max(18,(e-s)/60*H-2), w=100/it._n;
+      const cat=AG_CATS[it.categoria]?it.categoria:"outro", cls=["agev","c-"+cat]; if(hg<34) cls.push("short"); if(it.status==="feita") cls.push("done"); if(it.status==="sem_resposta") cls.push("noans");
+      const sub=cat==="call"&&it.telefone&&hg>=50?`<span class="s">${esc(it.telefone)}</span>`:(it.notas&&hg>=60?`<span class="s">${esc(it.notas)}</span>`:"");
+      html+=`<button type="button" class="${cls.join(" ")}" data-src="${it.src}" data-id="${esc(it.id)}" data-date="${ds}" style="top:${top}px;height:${hg}px;left:calc(${it._l*w}% + 2px);width:calc(${w}% - 4px)" title="${esc(it.titulo)} · ${esc(it.inicio)}–${esc(it.fim)}"><span class="t">${esc(it.titulo)}</span><span class="h">${esc(it.inicio)}–${esc(it.fim)}</span>${sub}</button>`; });
+    if(ds===today){ const m=nowM(); if(m>=AG_START*60&&m<=AG_END*60) html+=`<div class="agnow" style="top:${(m-AG_START*60)/60*H}px"></div>`; }
+    html+="</div>"; });
+  $("agBody").innerHTML=html;
+  // livres
+  $("agFreeSub").textContent=`Janelas de 1 h ou mais de ${agVendName(vid)}, entre 7h e 22h. Toque para marcar.`;
+  const fr=days.filter(d=>ymdOf(d)>=today).map(d=>{ const ds=ymdOf(d), g=agGaps(vid,ds), i=(d.getDay()+6)%7;
+    return `<div><small>${DIAS[d.getDay()]}, ${agFmt(d)}</small><div class="agchips">${g.length?g.map(x=>`<button type="button" class="agslot" data-date="${ds}" data-m="${x[0]}">${mStr(x[0])}–${mStr(x[1])}</button>`).join(""):`<span class="agnone">Sem janela livre</span>`}</div></div>`; });
+  $("agFree").innerHTML=fr.length?fr.join(""):`<span class="agnone">Esta semana já passou. Avance para a próxima.</span>`;
+  // próximas ligações
+  const nm=mStr(nowM());
+  const up=AG.evt.filter(e=>e.vendedor===vid&&e.categoria==="call"&&(e.data>today||(e.data===today&&e.fim>=nm))).sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio)).slice(0,10);
+  $("agUp").innerHTML=up.length?up.map(e=>{ const d=dOf(e.data), i=(d.getDay()+6)%7;
+    return `<li><button type="button" data-id="${esc(e.id)}" data-date="${esc(e.data)}"><span class="w">${WDS[i]} ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}<br>${esc(e.inicio)}</span><span class="n">${esc(e.titulo)}</span><span class="m">${esc(AG_EST[e.status]||"Agendada")}${e.telefone?" · "+esc(e.telefone):""}</span></button></li>`; }).join("")
+    :`<li class="agnone">Nenhuma ligação marcada com ${esc(agVendName(vid))}.</li>`;
+}
+
+/* grade: clicar, passar o mouse */
+function agSlotMin(col,y){ const r=col.getBoundingClientRect(), m=AG_START*60+(y-r.top)/agH()*60; return Math.max(AG_START*60,Math.min(AG_END*60-60,Math.floor(m/30)*30)); }
+let agHov=null;
+$("agBody").addEventListener("click",e=>{ const b=e.target.closest(".agev"); if(b){ agOpenEdit(b.dataset.src,b.dataset.id,b.dataset.date); return; }
+  const col=e.target.closest(".agday"); if(col) agOpenNew("call",col.dataset.date,agSlotMin(col,e.clientY)); });
+$("agBody").addEventListener("mousemove",e=>{ const col=e.target.closest(".agday");
+  if(!col||e.target.closest(".agev")){ if(agHov){ agHov.remove(); agHov=null; } return; }
+  const m=agSlotMin(col,e.clientY); if(!agHov||agHov.parentNode!==col){ if(agHov) agHov.remove(); agHov=document.createElement("div"); agHov.className="aghover"; col.appendChild(agHov); }
+  agHov.style.top=((m-AG_START*60)/60*agH())+"px"; agHov.style.height=(agH()-2)+"px"; agHov.textContent="+ Ligação "+mStr(m)+"–"+mStr(m+60); });
+$("agBody").addEventListener("mouseleave",()=>{ if(agHov){ agHov.remove(); agHov=null; } });
+$("agFree").addEventListener("click",e=>{ const b=e.target.closest(".agslot"); if(b) agOpenNew("call",b.dataset.date,+b.dataset.m); });
+$("agUp").addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(b) agOpenEdit("evento",b.dataset.id,b.dataset.date); });
+$("agSellers").addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(b){ AG.sel=b.dataset.v; ls.set("lt_ag_vend",AG.sel); agRender(); } else if(e.target.closest("#agVOpen")) agVOpen(); });
+$("agPrev").onclick=()=>{ AG.week=addD(AG.week,-7); agRender(); };
+$("agNext").onclick=()=>{ AG.week=addD(AG.week,7); agRender(); };
+$("agToday").onclick=()=>{ const t=new Date(); AG.week=monOf(t); if(!AG.weekend&&(t.getDay()+6)%7>=5) AG.week=addD(AG.week,7); agRender(); };
+$("agWeekend").onchange=e=>{ AG.weekend=e.target.checked; ls.set("lt_ag_weekend",AG.weekend?"1":"0"); agRender(); };
+const agDefDate=()=>{ const t=todayStr(), d=agDays().find(x=>ymdOf(x)>=t); return ymdOf(d||agDays()[0]); };
+$("agAddCall").onclick=()=>agOpenNew("call",agDefDate(),null);
+$("agAddOther").onclick=()=>agOpenNew("other",agDefDate(),null);
+
+/* formulário de compromisso */
+let AF=null; // {mode,type,src,id,item,date}
+const agLeadLabel=l=>`${l.nome} · ${fmtTel(l.telefone)}`;
+function agSetType(t){ AF.type=t; const call=t==="call";
+  $("agFType").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  $("agFLeadW").hidden=!call; $("agFTelW").hidden=!call; $("agFTitleW").hidden=call; $("agFOtherW").hidden=call;
+  $("agFStatusW").hidden=!call||AF.mode==="new";
+  $("agFT").textContent=AF.mode==="new"?(call?"Nova ligação":"Novo compromisso"):(call?"Ligação":(AF.src==="rotina"?"Compromisso da rotina":"Compromisso"));
+  agFCheck(); }
+function agFillForm(){ $("agFVend").innerHTML=AG.vend.map(v=>`<option value="${esc(v.id)}">${esc(v.nome)}</option>`).join("");
+  $("agLeadList").innerHTML=leads.filter(l=>l.status!=="perdido").map(l=>`<option value="${esc(agLeadLabel(l))}"></option>`).join("");
+  $("agFErr").textContent=""; $("agFConfirm").hidden=true; $("agFSave").disabled=false; }
+function agOpenNew(type,date,min){
+  if(!AG.loaded||!AG.vend.length){ toast(AG.loaded?"Cadastre um vendedor primeiro":"A agenda ainda está carregando"); return; }
+  const vid=AG.sel; AF={mode:"new",src:null,id:null,item:null,leadId:""}; agFillForm();
+  let start=min!=null?min:((agGaps(vid,date)[0]||[9*60])[0]); start=Math.min(start,AG_END*60-60);
+  $("agFVend").value=vid; $("agFLead").value=""; $("agFTitle").value=""; $("agFTel").value=""; $("agFNotes").value=""; $("agFStatus").value="agendada";
+  $("agFDate").value=date; $("agFStart").value=mStr(start); $("agFEnd").value=mStr(start+60); $("agFCat").value="outro";
+  $("agFRepeat").checked=false; $("agFRepeat").disabled=false; $("agFRepeatW").hidden=false; $("agFScopeW").hidden=true; $("agFDel").hidden=true; $("agFSkip").hidden=true; $("agFOpenLead").hidden=true; $("agFLeadHint").hidden=false;
+  $("agModal").hidden=false; agSetType(type); setTimeout(()=>(type==="call"?$("agFLead"):$("agFTitle")).focus(),30);
+}
+function agOpenEdit(src,id,date){
+  const it=(src==="rotina"?AG.rot:AG.evt).find(x=>x.id===id); if(!it) return;
+  AF={mode:"edit",src,id,item:it,leadId:it.lead_id||"",date:src==="rotina"?date:it.data}; agFillForm();
+  const lead=leads.find(l=>l.id===it.lead_id);
+  $("agFVend").value=it.vendedor; $("agFLead").value=lead?agLeadLabel(lead):(it.titulo||""); $("agFTitle").value=it.titulo||"";
+  $("agFTel").value=it.telefone||""; $("agFNotes").value=it.notas||""; $("agFStatus").value=it.status||"agendada";
+  $("agFDate").value=AF.date; $("agFStart").value=it.inicio; $("agFEnd").value=it.fim; $("agFCat").value=it.categoria==="call"?"outro":(it.categoria||"outro");
+  $("agFRepeat").checked=src==="rotina"; $("agFRepeat").disabled=src==="rotina"; $("agFRepeatW").hidden=src==="rotina";
+  $("agFScopeW").hidden=src!=="rotina";
+  if(src==="rotina"){ const d=dOf(AF.date); $("agFScopeDia").textContent=`Só em ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`; agSetScope("dia"); }
+  $("agFDel").hidden=false; $("agFDel").textContent=src==="rotina"?"Excluir da rotina":"Excluir"; $("agFSkip").hidden=src!=="rotina";
+  $("agFOpenLead").hidden=!lead; $("agFLeadHint").hidden=!!lead;
+  $("agModal").hidden=false; agSetType(it.categoria==="call"?"call":"other");
+}
+function agClose(){ $("agModal").hidden=true; AF=null; }
+function agSetScope(s){ if(!AF) return; AF.scope=s;
+  $("agFScope").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
+  const it=AF.item, dia=DIAS[it.dia_semana%7];
+  $("agFScopeHint").textContent = s==="dia"
+    ? `Muda só este dia. Nas outras ${dia}s, “${it.titulo}” continua ${it.inicio}–${it.fim}.`
+    : `Muda “${it.titulo}” em todas as ${dia}s. Mudar a data troca o dia da semana.`;
+  $("agFDel").textContent = s==="dia" ? "Excluir da rotina" : "Excluir da rotina"; }
+$("agFScope").addEventListener("click",e=>{ const b=e.target.closest("[data-s]"); if(b) agSetScope(b.dataset.s); });
+function agFCheck(){ if(!AF) return; const el=$("agFWarn"), ds=$("agFDate").value, s=tMin($("agFStart").value), e=tMin($("agFEnd").value), vid=$("agFVend").value;
+  if(!ds||!(e>s)){ el.hidden=true; return; }
+  const c=agItems(vid,ds).filter(x=>!(x.src===AF.src&&x.id===AF.id)&&tMin(x.inicio)<e&&tMin(x.fim)>s);
+  el.hidden=!c.length; el.textContent=c.length?`Choca com: ${c.map(x=>`${x.titulo} (${x.inicio}–${x.fim})`).join(", ")}. Dá para salvar mesmo assim.`:""; }
+$("agFType").addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(!b||!AF) return; if(AF.mode==="edit"&&AF.src==="rotina"&&b.dataset.t==="call") return; agSetType(b.dataset.t); });
+$("agFCancel").onclick=agClose;
+$("agModal").addEventListener("mousedown",e=>{ if(e.target===$("agModal")) agClose(); });
+$("agFLead").addEventListener("input",()=>{ const l=leads.find(x=>agLeadLabel(x)===$("agFLead").value); AF.leadId=l?l.id:""; if(l){ $("agFTel").value=fmtTel(l.telefone); } $("agFOpenLead").hidden=!l; $("agFLeadHint").hidden=!!l; });
+$("agFOpenLead").onclick=()=>{ const id=AF&&AF.leadId; agClose(); if(id) openLead(id); };
+let agLastStart=null;
+$("agFStart").addEventListener("focus",()=>{ agLastStart=$("agFStart").value; });
+$("agFStart").addEventListener("change",()=>{ const dur=agLastStart?tMin($("agFEnd").value)-tMin(agLastStart):60; $("agFEnd").value=mStr(Math.min(AG_END*60,tMin($("agFStart").value)+(dur>0?dur:60))); agLastStart=$("agFStart").value; agFCheck(); });
+["agFEnd","agFDate","agFVend"].forEach(id=>$(id).addEventListener("change",agFCheck));
+
+function agSyncLead(ev){ const l=leads.find(x=>x.id===ev.lead_id); if(!l) return; const vn=agVendName(ev.vendedor);
+  if(ev.status==="feita"){ if(l.status!=="fechou"&&l.status!=="ligacao") update(l.id,{status:"ligacao",log:`Ligação feita com ${vn}`}); return; }
+  if(ev.status==="agendada" && (l.status!=="call_agendada"||l.proximo_contato!==ev.data||l.horario_call!==ev.inicio))
+    update(l.id,{status:l.status==="fechou"?undefined:"call_agendada",proximo_contato:ev.data,horario_call:ev.inicio,log:`Ligação marcada com ${vn} ${slotText(ev.data,ev.inicio)}`}); }
+
+$("agForm").addEventListener("submit",async e=>{
+  e.preventDefault(); if(!AF) return;
+  const call=AF.type==="call", lead=call?leads.find(l=>l.id===AF.leadId):null;
+  const titulo=(call?(lead?lead.nome:$("agFLead").value.split(" · ")[0]):$("agFTitle").value).trim();
+  const base={vendedor:$("agFVend").value,titulo,inicio:$("agFStart").value,fim:$("agFEnd").value,notas:$("agFNotes").value.trim()};
+  const onlyDay=AF.src==="rotina"&&AF.scope==="dia";
+  const asEvent=call||onlyDay||(AF.src!=="rotina"&&!$("agFRepeat").checked);
+  const err=agCheck(asEvent?"evento":"rotina",{...base,data:$("agFDate").value});
+  if(err){ $("agFErr").textContent=AG_ERR[err]; return; }
+  $("agFSave").disabled=true; $("agFErr").textContent="";
+  try{
+    if(onlyDay){
+      // tira o compromisso fixo só deste dia e coloca a versão ajustada no lugar
+      const pular=[...new Set([...(AF.item.pular||[]),AF.date])].filter(d=>d>=ymdOf(addD(new Date(),-60)));
+      await agApi("agenda_save",{tipo:"rotina",item:{...AF.item,pular}});
+      await agApi("agenda_save",{tipo:"evento",item:{...base,data:$("agFDate").value,categoria:$("agFCat").value,lead_id:"",telefone:"",status:"agendada"}});
+      const d=dOf(AF.date); toast(`Alterado só em ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`);
+    } else if(asEvent){
+      const item={...(AF.src==="evento"?AF.item:{}),...base,data:$("agFDate").value,categoria:call?"call":$("agFCat").value,
+        lead_id:call?(AF.leadId||""):"",telefone:call?$("agFTel").value.trim():"",status:call?(AF.mode==="new"?"agendada":$("agFStatus").value):""};
+      const j=await agApi("agenda_save",{tipo:"evento",item});
+      if(call && item.lead_id) agSyncLead({...item,...(j.item||{})});
+      toast(call?"Ligação salva na agenda de "+agVendName(item.vendedor):"Compromisso salvo");
+    } else {
+      const item={...(AF.src==="rotina"?AF.item:{pular:[],desde:$("agFDate").value}),...base,dia_semana:wdOf($("agFDate").value),categoria:$("agFCat").value};
+      await agApi("agenda_save",{tipo:"rotina",item});
+      if(AF.src==="evento") await agApi("agenda_delete",{tipo:"evento",id:AF.id});
+      toast("Rotina atualizada");
+    }
+    agClose(); agLoad();
+  }catch(x){ $("agFSave").disabled=false; $("agFErr").textContent=agErr(x); }
+});
+function agConfirm(text,label,fn){ const b=$("agFConfirm"); b.hidden=false; b.innerHTML="";
+  const p=document.createElement("span"); p.textContent=text;
+  const y=document.createElement("button"); y.type="button"; y.className="btn pri sm"; y.textContent=label;
+  const n=document.createElement("button"); n.type="button"; n.className="btn sm"; n.textContent="Voltar";
+  y.onclick=async()=>{ y.disabled=true; try{ await fn(); agClose(); agLoad(); }catch(e){ y.disabled=false; $("agFErr").textContent=agErr(e); } };
+  n.onclick=()=>{ b.hidden=true; }; b.append(p,y,n); }
+$("agFDel").onclick=()=>{ if(!AF) return; const it=AF.item;
+  if(AF.src==="rotina") agConfirm(`Tirar “${it.titulo}” de todas as ${DIAS[it.dia_semana%7]}s?`,"Excluir da rotina",async()=>{ await agApi("agenda_delete",{tipo:"rotina",id:AF.id}); toast("Removido da rotina"); });
+  else agConfirm(`Excluir “${it.titulo}” da agenda?`,"Excluir",async()=>{ await agApi("agenda_delete",{tipo:"evento",id:AF.id}); toast("Excluído"); }); };
+$("agFSkip").onclick=async()=>{ if(!AF||AF.src!=="rotina") return;
+  const lim=ymdOf(addD(new Date(),-60)), pular=[...new Set([...(AF.item.pular||[]),AF.date])].filter(d=>d>=lim);
+  try{ await agApi("agenda_save",{tipo:"rotina",item:{...AF.item,pular}}); toast("Liberado só neste dia"); agClose(); agLoad(); }catch(e){ $("agFErr").textContent=agErr(e); } };
+
+// marcar pela ficha do lead
+async function agBookFromLead(l,vid,dia,hora){
+  ls.set("lt_ag_vend_lead",vid);
+  const ini=tMin(hora), fim=ini+60, vn=agVendName(vid);
+  const ex=AG.evt.find(e=>e.lead_id===l.id&&e.categoria==="call"&&e.status==="agendada"&&e.data>=todayStr());
+  const item={...(ex||{}),vendedor:vid,data:dia,inicio:mStr(ini),fim:mStr(fim),titulo:l.nome,categoria:"call",lead_id:l.id,telefone:fmtTel(l.telefone),status:"agendada"};
+  const clash=agItems(vid,dia).filter(x=>!(ex&&x.src==="evento"&&x.id===ex.id)&&tMin(x.inicio)<fim&&tMin(x.fim)>ini);
+  try{ await agApi("agenda_save",{tipo:"evento",item}); await agLoad();
+    toast(clash.length?`Na agenda de ${vn}, mas choca com ${clash[0].titulo}`:`Na agenda de ${vn}: ${slotShort(dia,item.inicio)}`); }
+  catch(e){ toast(agErr(e)); }
+}
+
+/* vendedores */
+function agVRender(){ $("agVList").innerHTML=AG.vend.map(v=>`<li><i style="background:${/^#[0-9A-Fa-f]{6}$/.test(v.cor)?v.cor:"#08406D"}"></i><span>${esc(v.nome)}</span><button type="button" class="btn sm" data-rm="${esc(v.id)}">Remover</button></li>`).join("")||`<li><span class="agnone">Nenhum vendedor ainda.</span></li>`; }
+function agVOpen(){ agVRender(); $("agVName").value=""; $("agVMsg").textContent=""; $("agVModal").hidden=false; setTimeout(()=>$("agVName").focus(),30); }
+$("agVClose").onclick=()=>$("agVModal").hidden=true;
+$("agVAdd").onclick=async()=>{ const nome=$("agVName").value.trim(); if(nome.length<2){ $("agVMsg").className="msg err"; $("agVMsg").textContent="Escreva o nome do vendedor."; return; }
+  const cor=AG_COLORS[AG.vend.length%AG_COLORS.length];
+  try{ const j=await agApi("vendedor_save",{item:{nome,cor}}); await agLoad(); if(j.item) { AG.sel=j.item.id; ls.set("lt_ag_vend",AG.sel); } agRender(); agVRender(); $("agVName").value=""; $("agVMsg").className="msg ok"; $("agVMsg").textContent=nome+" adicionado. A agenda dele começa vazia: use “+ Compromisso” com “Repete toda semana” para montar a rotina."; }
+  catch(e){ $("agVMsg").className="msg err"; $("agVMsg").textContent=agErr(e); } };
+$("agVName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("agVAdd").click(); });
+$("agVList").addEventListener("click",async e=>{ const b=e.target.closest("[data-rm]"); if(!b) return;
+  if(b.dataset.ok!=="1"){ b.dataset.ok="1"; b.textContent="Confirmar"; b.style.color="var(--hot)"; return; }
+  const v=AG.vend.find(x=>x.id===b.dataset.rm); if(!v) return;
+  try{ await agApi("vendedor_save",{item:{...v,ativo:"nao"}}); await agLoad(); agVRender(); toast(v.nome+" removido"); }catch(x){ toast(agErr(x)); } });
+
+/* abas */
+let tab=location.hash==="#agendas"?"ag":ls.get("lt_tab","leads");
+function setTab(t){ tab=t; ls.set("lt_tab",t); $("pgLeads").hidden=t!=="leads"; $("pgAg").hidden=t!=="ag";
+  $("tabLeads").classList.toggle("on",t==="leads"); $("tabAg").classList.toggle("on",t==="ag");
+  $("tabLeads").setAttribute("aria-selected",t==="leads"); $("tabAg").setAttribute("aria-selected",t==="ag");
+  if(t==="ag") agRender(); }
+$("tabLeads").onclick=()=>setTab("leads"); $("tabAg").onclick=()=>setTab("ag");
+window.addEventListener("resize",()=>{ clearTimeout(agRender._t); agRender._t=setTimeout(agRender,150); });
+
 /* ---------------- eventos ---------------- */
 ["q","fTemp","fInv","fObj","fProg","fTurno"].forEach(id=>$(id).addEventListener("input",render));
 $("vBoard").onclick=()=>{ view="board"; ls.set("lt_view",view); render(); };
 $("vList").onclick=()=>{ view="list"; ls.set("lt_view",view); render(); };
-$("refresh").onclick=()=>{ load(); toast("Atualizando…"); };
+$("refresh").onclick=()=>{ load(); agLoad(); toast("Atualizando…"); };
 $("scrim").onclick=closeLead;
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("cfg").hidden) $("cfg").hidden=true; else closeLead(); } });
-window.addEventListener("storage",e=>{ if(e.key==="lt_demo_leads" && !live()){ leads=demoLoad(); render(); } });
-setInterval(()=>{ if(live() && document.visibilityState==="visible" && !openId) load(); }, 60000);
-load();
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("cfg").hidden) $("cfg").hidden=true; else if(!$("agModal").hidden) agClose(); else if(!$("agVModal").hidden) $("agVModal").hidden=true; else closeLead(); } });
+window.addEventListener("storage",e=>{ if(e.key==="lt_demo_leads" && !live()){ leads=demoLoad(); render(); } if(e.key==="lt_demo_agenda" && !live()) agLoad(); });
+setInterval(()=>{ if(live() && document.visibilityState==="visible" && !openId) load(); if(document.visibilityState==="visible" && $("agModal").hidden && (live()||tab==="ag")) agLoad(); }, 60000);
+setTab(tab);
+load(); agLoad();
 </script>
 </body>
 </html>
