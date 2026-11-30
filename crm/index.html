@@ -395,15 +395,18 @@ const STATUSES = [
 ];
 const ST = Object.fromEntries(STATUSES.map(s=>[s.id,s]));
 const CONTACT = ["contatado","respondeu","sem_resposta","call_agendada","ligacao","fechou"];
-const DEFAULT_MSG = "Oi, {nome}! Tudo bem? Aqui é da LetzTalk Academy 😊 Vi seu diagnóstico e já separei seu plano e sua oferta. Podemos fazer uma ligação rápida {horario} pra eu te apresentar?";
+const DEFAULT_MSG = "Oi, {nome}! Tudo bem? Aqui é da equipe do teacher Yan 😊 Vi seu diagnóstico e já separei seu plano e sua oferta. Você estaria disponível {horario} para uma ligação com o próprio teacher Yan? É ele mesmo quem vai te apresentar seu plano para {objetivo}.";
+// textos padrão antigos: quem nunca personalizou passa a ver o texto novo
+const OLD_DEFAULT_MSGS = ["Oi, {nome}! Tudo bem? Aqui é da LetzTalk Academy 😊 Vi seu diagnóstico e já separei seu plano e sua oferta. Podemos fazer uma ligação rápida {horario} pra eu te apresentar?",
+  "Oi, {nome}! Tudo bem? Aqui é da LetzTalk Academy 😊 Vi que você começou nosso diagnóstico de inglês. Podemos fazer uma ligação rápida {horario} pra eu entender seu objetivo e te mostrar o melhor caminho?"];
 
 const ls = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
-const DEFAULT_MSG_INC = "Oi, {nome}! Tudo bem? Aqui é da LetzTalk Academy 😊 Vi que você começou nosso diagnóstico de inglês. Podemos fazer uma ligação rápida {horario} pra eu entender seu objetivo e te mostrar o melhor caminho?";
+const DEFAULT_MSG_INC = "Oi, {nome}! Tudo bem? Aqui é da equipe do teacher Yan 😊 Vi que você começou nosso diagnóstico de inglês. Você estaria disponível {horario} para uma ligação com o próprio teacher Yan? É ele mesmo quem vai entender seu objetivo e te mostrar o melhor caminho.";
 const msgDraft = {}; // texto editado por lead, enquanto a ficha está aberta
 const cfg = { url:ls.get("lt_api_url",""), key:ls.get("lt_api_key",""), msg:ls.get("lt_wa_msg",DEFAULT_MSG), msgInc:ls.get("lt_wa_msg_inc",DEFAULT_MSG_INC) };
 // textos salvos de versões antigas (sem {horario}) passam para o texto novo
-if(!cfg.msg.includes("{horario}")) cfg.msg=DEFAULT_MSG;
-if(!cfg.msgInc.includes("{horario}")) cfg.msgInc=DEFAULT_MSG_INC;
+if(!cfg.msg.includes("{horario}") || OLD_DEFAULT_MSGS.includes(cfg.msg)) cfg.msg=DEFAULT_MSG;
+if(!cfg.msgInc.includes("{horario}") || OLD_DEFAULT_MSGS.includes(cfg.msgInc)) cfg.msgInc=DEFAULT_MSG_INC;
 let leads = [], openId = null, view = ls.get("lt_view","board"), statusFilter = "";
 
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -584,7 +587,7 @@ const slotShort=(dia,hora)=> dia ? `${DIAS[new Date(dia+"T12:00:00").getDay()].s
 function buildMsg(l,dia,hora){
   const tpl = prog(l).k==="parou" ? cfg.msgInc : cfg.msg;
   const hor = slotText(dia,hora) || (l.turno_call ? `no período da ${l.turno_call.toLowerCase()}` : "essa semana");
-  return tpl.replace(/\{nome\}/g,(l.nome||"").split(" ")[0]).replace(/\{objetivo\}/g,(l.objetivo||"").toLowerCase()).replace(/\{perfil\}/g,l.perfil||"")
+  return tpl.replace(/\{nome\}/g,(l.nome||"").split(" ")[0]).replace(/\{objetivo\}/g,(l.objetivo||"o seu objetivo").toLowerCase()).replace(/\{perfil\}/g,l.perfil||"")
     .replace(/\{turno\}/g,(l.turno_call||"o que for melhor pra você").toLowerCase()).replace(/\{horario\}/g,hor);
 }
 const waHref=(l,text)=>`https://wa.me/${telFull(l.telefone)}?text=${encodeURIComponent(text)}`;
