@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap">
 <style>
-/* Layout: barra superior, números do funil, filtros, e quadro em colunas (funil) ou tabela; ficha do lead em painel lateral. */
+/* Layout: barra superior, n√∫meros do funil, filtros, e quadro em colunas (funil) ou tabela; ficha do lead em painel lateral. */
 :root{
   --bg:#EFF3F7; --panel:#FFFFFF; --line:#D9E2EA; --fg:#0F2233; --muted:#5A6B7D;
   --brand:#08406D; --accent:#3AA8E0; --accent-ink:#FFFFFF; --link:#0E4472;
@@ -147,7 +147,7 @@ textarea{min-height:90px;resize:vertical}
 .tl li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:13px}
 .tl time{color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* Modal configurações */
+/* Modal configura√ß√µes */
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0009;padding:16px}
 .mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
 .mbox h2{margin:0;font:600 24px var(--display)}
@@ -161,102 +161,20 @@ textarea{min-height:90px;resize:vertical}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:40px 20px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--fg);font:600 22px var(--display);margin-bottom:6px}
 @media (max-width:640px){.top .lbl{display:none}.col{max-height:none}}
-
-/* Abas do CRM */
-.apptabs{display:flex;gap:4px;margin-left:6px}
-.apptabs button{border:0;background:transparent;color:#F4F6FCbb;padding:7px 12px;border-radius:9px;font-weight:600;font-size:13.5px}
-.apptabs button:hover{color:#fff;background:#ffffff12}
-.apptabs button.on{background:#ffffff26;color:#fff}
-
-/* Agendas: barra de vendedores e semana, grade semanal, coluna lateral com horários livres */
-:root{--ag-call:#C2410C;--ag-turma:#4A5BE0;--ag-aluno:#9A4FC9;--ag-treino:#2F8F4A;--ag-pessoal:#8A7E68;--ag-outro:#1B8A8A;--ag-h:48px}
-.agbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.agsellers{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
-.agchip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 13px 6px 9px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
-.agchip i{width:10px;height:10px;border-radius:50%;flex:none}
-.agchip:hover{border-color:var(--muted)}
-.agchip.on{border-color:var(--fg);background:var(--fg);color:var(--bg)}
-.agchip.add{border-style:dashed;color:var(--muted);padding-left:13px}
-.agnav{display:flex;align-items:center;gap:4px}
-.agweek{font:600 17px var(--display);min-width:9.5em;text-align:center;font-variant-numeric:tabular-nums}
-.agtoggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;user-select:none}
-.aglegend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12px}
-.aglegend span{display:inline-flex;align-items:center;gap:6px}
-.aglegend i{width:10px;height:10px;border-radius:3px}
-.aglayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
-@media (max-width:1040px){.aglayout{grid-template-columns:minmax(0,1fr)}}
-.agcal{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.aghead,.agbody{display:grid}
-.aghead{border-bottom:1px solid var(--line);background:var(--panel)}
-.agdh{padding:9px 8px 7px;display:flex;align-items:baseline;gap:6px;border-left:1px solid var(--line);min-width:0}
-.agdh:first-child{border-left:0}
-.agdh small{text-transform:uppercase;letter-spacing:.07em;font-size:11px;color:var(--muted);font-weight:600}
-.agdh b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
-.agdh.today b{background:var(--ag-call);color:#fff;border-radius:99px;padding:0 8px}
-.agdh .fc{margin-left:auto;font-size:11px;color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent);border-radius:99px;padding:1px 7px;white-space:nowrap}
-.agtime div{height:var(--ag-h);font-size:10.5px;color:var(--muted);text-align:right;padding-right:6px;transform:translateY(-7px);font-variant-numeric:tabular-nums}
-.agday{position:relative;border-left:1px solid var(--line);cursor:copy;background-image:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--line) 70%,transparent) 0 1px,transparent 1px var(--ag-h))}
-.agday.past{background-color:color-mix(in srgb,var(--bg) 55%,transparent)}
-.aghover{position:absolute;left:3px;right:3px;border:1.5px dashed var(--ag-call);border-radius:8px;color:var(--ag-call);font-size:11.5px;font-weight:600;padding:3px 7px;pointer-events:none;background:color-mix(in srgb,var(--ag-call) 10%,var(--panel))}
-.agnow{position:absolute;left:0;right:0;height:2px;background:var(--ag-call);z-index:3;pointer-events:none}
-.agnow::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--ag-call)}
-.agev{position:absolute;border-radius:7px;padding:3px 7px;overflow:hidden;font-size:12px;line-height:1.25;cursor:pointer;border:1px solid var(--panel);text-align:left;display:flex;flex-direction:column;gap:1px;z-index:2;
-  --c:var(--ag-outro);background:color-mix(in srgb,var(--c) 17%,var(--panel));color:color-mix(in srgb,var(--c) 62%,var(--fg))}
-.agev:hover{z-index:4;filter:brightness(.97)}
-.agev .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agev .h{font-size:10.5px;opacity:.85;white-space:nowrap;font-variant-numeric:tabular-nums}
-.agev .s{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agev.short{flex-direction:row;align-items:center;gap:6px;padding-block:1px}
-.agev.c-call{background:var(--ag-call);color:#fff}
-.agev.c-turma{--c:var(--ag-turma)} .agev.c-aluno{--c:var(--ag-aluno)} .agev.c-treino{--c:var(--ag-treino)} .agev.c-pessoal{--c:var(--ag-pessoal)}
-.agev.done{opacity:.55} .agev.done .t::before{content:"✓ "} .agev.noans .t::before{content:"↺ "}
-.agrail{display:flex;flex-direction:column;gap:12px;min-width:0}
-.agpanel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.agpanel h3{margin:0;font:600 19px var(--display)}
-.agpanel p{margin:-6px 0 0;color:var(--muted);font-size:12.5px}
-.agfree{display:flex;flex-direction:column;gap:10px}
-.agfree small{font-weight:600;color:var(--muted);font-size:12px}
-.agchips{display:flex;flex-wrap:wrap;gap:5px}
-.agslot{border:0;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-variant-numeric:tabular-nums}
-.agslot:hover{outline:1.5px solid var(--ok)}
-.agnone{color:var(--muted);font-size:12.5px}
-.agcalls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.agcalls button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 10px}
-.agcalls li:first-child button{border-top:0}
-.agcalls .w{font-size:11.5px;color:var(--muted);line-height:1.35;font-variant-numeric:tabular-nums}
-.agcalls .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agcalls .m{grid-column:2;font-size:12px;color:var(--muted)}
-@media (max-width:760px){.agcal{overflow-x:auto}.aghead,.agbody{min-width:calc(44px + var(--nd,5) * 104px)}}
-.agseg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
-.agseg button{border:0;background:none;border-radius:8px;padding:7px;font-weight:600;color:var(--muted)}
-.agseg button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px #0002}
-.aggrid3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
-.aggrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media (max-width:440px){.aggrid3{grid-template-columns:1fr 1fr}.aggrid3 label:first-child{grid-column:1/-1}}
-.mbox .agcheck{flex-direction:row;align-items:center;gap:8px;font-weight:500;align-self:end;padding-bottom:10px}
-.agwarn{font-size:12.5px;color:var(--warm);background:color-mix(in srgb,var(--warm) 12%,transparent);border-radius:8px;padding:7px 10px}
-.agconfirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-radius:8px;padding:8px 10px}
-.agvlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.agvlist li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
-.agvlist li i{width:10px;height:10px;border-radius:50%}
-.agvlist li span{flex:1;font-weight:600}
-.agfreeline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted)}
-.slotrow select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 </style>
 </head>
 <body>
 <header class="top"><div class="in gut">
   <div class="logo"><img src="../img/logo-2.webp" alt="" width="34" height="34"><span>LetzTalk <b>Leads</b></span></div>
   <span class="mode" id="mode">Demo</span>
-  <nav class="apptabs" role="tablist" aria-label="Seções"><button id="tabLeads" class="on" role="tab">Leads</button><button id="tabAg" role="tab">Agendas</button></nav>
   <span class="sp"></span>
-  <button class="tbtn" id="refresh" title="Atualizar">↻ <span class="lbl">Atualizar</span></button>
-  <button class="tbtn" id="openCfg">⚙ <span class="lbl">Configurações</span></button>
+  <button class="tbtn" id="refresh" title="Atualizar">‚Üª <span class="lbl">Atualizar</span></button>
+  <button class="tbtn" id="openCfg">‚öô <span class="lbl">Configura√ß√µes</span></button>
 </div></header>
 
-<div class="page gut" id="pgLeads">
+<div class="page gut">
   <div class="banner" id="demoBanner" hidden>
-    <p><b>Modo demonstração.</b> Os leads ficam só neste navegador. Conecte sua planilha em Configurações para usar com a equipe.</p>
+    <p><b>Modo demonstra√ß√£o.</b> Os leads ficam s√≥ neste navegador. Conecte sua planilha em Configura√ß√µes para usar com a equipe.</p>
     <button class="btn" id="seed">Carregar exemplos</button>
     <button class="btn pri" id="openCfg2">Conectar planilha</button>
   </div>
@@ -264,44 +182,16 @@ textarea{min-height:90px;resize:vertical}
   <section class="kpis" id="kpis"></section>
 
   <div class="tools">
-    <input type="search" id="q" placeholder="Buscar por nome, telefone ou profissão">
+    <input type="search" id="q" placeholder="Buscar por nome, telefone ou profiss√£o">
     <select id="fTemp" aria-label="Temperatura"><option value="">Todas temperaturas</option><option>Quente</option><option>Morno</option><option>Frio</option></select>
     <select id="fInv" aria-label="Investimento"><option value="">Todo investimento</option></select>
     <select id="fObj" aria-label="Objetivo"><option value="">Todo objetivo</option></select>
-    <select id="fTurno" aria-label="Turno da ligação"><option value="">Todo turno</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select>
-    <select id="fProg" aria-label="Até onde chegou"><option value="">Todo o funil</option><option value="parou">Parou no diagnóstico</option><option value="falta_teste">Falta o teste</option><option value="teste_aberto">Abriu o teste</option><option value="teste">Nível registrado</option><option value="direto">Direto para a call</option></select>
+    <select id="fTurno" aria-label="Turno da liga√ß√£o"><option value="">Todo turno</option><option>Manh√£</option><option>Tarde</option><option>Noite</option></select>
+    <select id="fProg" aria-label="At√© onde chegou"><option value="">Todo o funil</option><option value="parou">Parou no diagn√≥stico</option><option value="falta_teste">Falta o teste</option><option value="teste_aberto">Abriu o teste</option><option value="teste">N√≠vel registrado</option><option value="direto">Direto para a call</option></select>
     <div class="seg" role="tablist"><button id="vBoard" class="on">Funil</button><button id="vList">Lista</button></div>
   </div>
 
   <section id="view"></section>
-</div>
-
-<div class="page gut" id="pgAg" hidden>
-  <div class="agbar">
-    <div class="agsellers" id="agSellers" aria-label="Vendedores"></div>
-    <div class="agnav">
-      <button class="btn sm" id="agPrev" aria-label="Semana anterior">‹</button>
-      <button class="btn sm" id="agToday">Hoje</button>
-      <button class="btn sm" id="agNext" aria-label="Próxima semana">›</button>
-      <span class="agweek" id="agWeek"></span>
-    </div>
-    <label class="agtoggle"><input type="checkbox" id="agWeekend"> Fim de semana</label>
-    <button class="btn pri" id="agAddCall">+ Ligação</button>
-    <button class="btn" id="agAddOther">+ Compromisso</button>
-  </div>
-  <div class="aglegend" aria-label="Legenda">
-    <span><i style="background:var(--ag-call)"></i>Ligação</span><span><i style="background:var(--ag-turma)"></i>Turma</span>
-    <span><i style="background:var(--ag-aluno)"></i>Aluno particular</span><span><i style="background:var(--ag-treino)"></i>Treino</span>
-    <span><i style="background:var(--ag-pessoal)"></i>Pessoal</span><span><i style="background:var(--ag-outro)"></i>Outro</span>
-    <span>· Clique num horário vazio para marcar. Nada passa das 22h.</span>
-  </div>
-  <div class="aglayout">
-    <section class="agcal" id="agCal" aria-label="Semana"><div class="aghead" id="agHead"></div><div class="agbody" id="agBody"></div></section>
-    <aside class="agrail">
-      <section class="agpanel"><h3>Livre para ligação</h3><p id="agFreeSub">Janelas de 1 h ou mais entre 7h e 22h.</p><div class="agfree" id="agFree"></div></section>
-      <section class="agpanel"><h3>Próximas ligações</h3><ul class="agcalls" id="agUp"></ul></section>
-    </aside>
-  </div>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -309,17 +199,17 @@ textarea{min-height:90px;resize:vertical}
 
 <div class="modal" id="cfg" hidden>
   <div class="mbox" role="dialog" aria-labelledby="cfgT">
-    <h2 id="cfgT">Configurações</h2>
+    <h2 id="cfgT">Configura√ß√µes</h2>
     <label>URL da planilha (Web App do Apps Script)
-      <input class="inp" id="cUrl" placeholder="https://script.google.com/macros/s/…/exec">
-      <small>Deixe vazio para usar o modo demonstração.</small></label>
+      <input class="inp" id="cUrl" placeholder="https://script.google.com/macros/s/‚Ä¶/exec">
+      <small>Deixe vazio para usar o modo demonstra√ß√£o.</small></label>
     <label>Senha do CRM
       <input class="inp" id="cKey" type="password" placeholder="A mesma ADMIN_KEY do Apps Script"></label>
-    <label>Mensagem padrão do WhatsApp
+    <label>Mensagem padr√£o do WhatsApp
       <textarea id="cMsg"></textarea></label>
-    <label>Mensagem para quem parou no meio do diagnóstico
+    <label>Mensagem para quem parou no meio do diagn√≥stico
       <textarea id="cMsgInc"></textarea>
-      <small>Use {nome}, {objetivo}, {perfil}, {turno} e {horario} (o dia e a hora que você escolher na ficha).</small></label>
+      <small>Use {nome}, {objetivo}, {perfil}, {turno} e {horario} (o dia e a hora que voc√™ escolher na ficha).</small></label>
     <div class="msg" id="cMsgOut"></div>
     <div class="row" style="justify-content:flex-end">
       <button class="btn" id="cClearDemo">Apagar dados demo</button>
@@ -329,57 +219,6 @@ textarea{min-height:90px;resize:vertical}
     </div>
   </div>
 </div>
-<div class="modal" id="agModal" hidden>
-  <form class="mbox" id="agForm" role="dialog" aria-labelledby="agFT" novalidate>
-    <h2 id="agFT">Nova ligação</h2>
-    <div class="agseg" id="agFType"><button type="button" data-t="call" class="on">Ligação</button><button type="button" data-t="other">Compromisso</button></div>
-    <div id="agFScopeW" hidden style="display:flex;flex-direction:column;gap:6px">
-      <span style="font-weight:600;font-size:13px">Esta mudança vale para</span>
-      <div class="agseg" id="agFScope"><button type="button" data-s="dia" class="on" id="agFScopeDia">Só neste dia</button><button type="button" data-s="sempre">Toda semana</button></div>
-      <small id="agFScopeHint" style="color:var(--muted)"></small>
-    </div>
-    <label>Vendedor<select class="inp" id="agFVend"></select></label>
-    <label id="agFLeadW">Lead
-      <input class="inp" id="agFLead" list="agLeadList" autocomplete="off" placeholder="Digite o nome do lead">
-      <datalist id="agLeadList"></datalist>
-      <small id="agFLeadHint">Escolha um lead da lista para ligar a ligação à ficha dele.</small></label>
-    <label id="agFTitleW" hidden>Título<input class="inp" id="agFTitle" autocomplete="off"></label>
-    <label id="agFTelW">Telefone / WhatsApp<input class="inp" id="agFTel" inputmode="tel" autocomplete="off"></label>
-    <div class="aggrid3">
-      <label>Data<input class="inp" type="date" id="agFDate"></label>
-      <label>Início<input class="inp" type="time" id="agFStart" step="300" max="21:55"></label>
-      <label>Fim<input class="inp" type="time" id="agFEnd" step="300" max="22:00"></label>
-    </div>
-    <div class="aggrid2" id="agFOtherW" hidden>
-      <label>Categoria<select class="inp" id="agFCat"><option value="outro">Outro</option><option value="turma">Turma</option><option value="aluno">Aluno particular</option><option value="treino">Treino</option><option value="pessoal">Pessoal</option></select></label>
-      <label class="agcheck" id="agFRepeatW"><input type="checkbox" id="agFRepeat"> Repete toda semana</label>
-    </div>
-    <label id="agFStatusW">Situação<select class="inp" id="agFStatus"><option value="agendada">Agendada</option><option value="feita">Feita</option><option value="sem_resposta">Não atendeu / remarcar</option></select></label>
-    <label>Observações<textarea id="agFNotes" placeholder="Ex.: quer turma à noite, veio pelo Instagram"></textarea></label>
-    <div class="agwarn" id="agFWarn" hidden></div>
-    <div class="msg err" id="agFErr"></div>
-    <div class="agconfirm" id="agFConfirm" hidden></div>
-    <div class="row">
-      <button type="submit" class="btn pri" id="agFSave">Salvar</button>
-      <button type="button" class="btn" id="agFCancel">Cancelar</button>
-      <button type="button" class="btn" id="agFOpenLead" hidden>Abrir ficha</button>
-      <span class="sp" style="flex:1"></span>
-      <button type="button" class="btn" id="agFSkip" hidden>Tirar só deste dia</button>
-      <button type="button" class="btn" id="agFDel" hidden style="color:var(--hot)">Excluir</button>
-    </div>
-  </form>
-</div>
-
-<div class="modal" id="agVModal" hidden>
-  <div class="mbox" role="dialog" aria-labelledby="agVT">
-    <h2 id="agVT">Vendedores</h2>
-    <p style="margin:0;color:var(--muted)">Cada vendedor tem a própria rotina e as próprias ligações. Ao remover, a agenda dele continua guardada na planilha.</p>
-    <ul class="agvlist" id="agVList"></ul>
-    <label>Novo vendedor<input class="inp" id="agVName" placeholder="Nome" autocomplete="off"></label>
-    <div class="msg" id="agVMsg"></div>
-    <div class="row" style="justify-content:flex-end"><button class="btn" id="agVClose">Fechar</button><button class="btn pri" id="agVAdd">Adicionar</button></div>
-  </div>
-</div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -387,35 +226,33 @@ const STATUSES = [
   {id:"novo",         l:"Novo",              c:"#8B93AD"},
   {id:"contatado",    l:"Mensagem enviada",  c:"#3A7BD5"},
   {id:"respondeu",    l:"Respondeu",         c:"#7C5CFF"},
-  {id:"sem_resposta", l:"Não respondeu",     c:"#E58A00"},
+  {id:"sem_resposta", l:"N√£o respondeu",     c:"#E58A00"},
   {id:"call_agendada", l:"Call agendada",    c:"#C2410C"},
-  {id:"ligacao",      l:"Call feita",        c:"#0EA5A4"},
-  {id:"fechou",       l:"Fechou",            c:"#1F9D55"},
+  {id:"ligacao",      l:"Est√° pensando",     c:"#0EA5A4"},
+  {id:"fechou",       l:"Fechou, aguardando contrato", c:"#65A30D"},
+  {id:"contrato",     l:"Contrato assinado üöÄ", c:"#1F9D55"},
   {id:"perdido",      l:"Perdido",           c:"#E5484D"}
 ];
 const ST = Object.fromEntries(STATUSES.map(s=>[s.id,s]));
-const CONTACT = ["contatado","respondeu","sem_resposta","call_agendada","ligacao","fechou"];
-const DEFAULT_MSG = "Oi, {nome}! Tudo bem? Aqui é da equipe do teacher Yan 😊 Vi seu diagnóstico e já separei seu plano e sua oferta. Você estaria disponível {horario} para uma ligação com o próprio teacher Yan? É ele mesmo quem vai te apresentar seu plano para {objetivo}.";
-// textos padrão antigos: quem nunca personalizou passa a ver o texto novo
-const OLD_DEFAULT_MSGS = ["Oi, {nome}! Tudo bem? Aqui é da LetzTalk Academy 😊 Vi seu diagnóstico e já separei seu plano e sua oferta. Podemos fazer uma ligação rápida {horario} pra eu te apresentar?",
-  "Oi, {nome}! Tudo bem? Aqui é da LetzTalk Academy 😊 Vi que você começou nosso diagnóstico de inglês. Podemos fazer uma ligação rápida {horario} pra eu entender seu objetivo e te mostrar o melhor caminho?"];
+const CONTACT = ["contatado","respondeu","sem_resposta","call_agendada","ligacao","fechou","contrato"];
+const DEFAULT_MSG = "Oi, {nome}! Tudo bem? Aqui √© da LetzTalk Academy üòä Vi seu diagn√≥stico e j√° separei seu plano e sua oferta. Podemos fazer uma liga√ß√£o r√°pida {horario} pra eu te apresentar?";
 
 const ls = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
-const DEFAULT_MSG_INC = "Oi, {nome}! Tudo bem? Aqui é da equipe do teacher Yan 😊 Vi que você começou nosso diagnóstico de inglês. Você estaria disponível {horario} para uma ligação com o próprio teacher Yan? É ele mesmo quem vai entender seu objetivo e te mostrar o melhor caminho.";
-const msgDraft = {}; // texto editado por lead, enquanto a ficha está aberta
+const DEFAULT_MSG_INC = "Oi, {nome}! Tudo bem? Aqui √© da LetzTalk Academy üòä Vi que voc√™ come√ßou nosso diagn√≥stico de ingl√™s. Podemos fazer uma liga√ß√£o r√°pida {horario} pra eu entender seu objetivo e te mostrar o melhor caminho?";
+const msgDraft = {}; // texto editado por lead, enquanto a ficha est√° aberta
 const cfg = { url:ls.get("lt_api_url",""), key:ls.get("lt_api_key",""), msg:ls.get("lt_wa_msg",DEFAULT_MSG), msgInc:ls.get("lt_wa_msg_inc",DEFAULT_MSG_INC) };
-// textos salvos de versões antigas (sem {horario}) passam para o texto novo
-if(!cfg.msg.includes("{horario}") || OLD_DEFAULT_MSGS.includes(cfg.msg)) cfg.msg=DEFAULT_MSG;
-if(!cfg.msgInc.includes("{horario}") || OLD_DEFAULT_MSGS.includes(cfg.msgInc)) cfg.msgInc=DEFAULT_MSG_INC;
+// textos salvos de vers√µes antigas (sem {horario}) passam para o texto novo
+if(!cfg.msg.includes("{horario}")) cfg.msg=DEFAULT_MSG;
+if(!cfg.msgInc.includes("{horario}")) cfg.msgInc=DEFAULT_MSG_INC;
 let leads = [], openId = null, view = ls.get("lt_view","board"), statusFilter = "";
 
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id=>document.getElementById(id);
-// telefone salvo com código do país (5531991230003). Números antigos sem código (10-11 dígitos) são do Brasil.
+// telefone salvo com c√≥digo do pa√≠s (5531991230003). N√∫meros antigos sem c√≥digo (10-11 d√≠gitos) s√£o do Brasil.
 const telFull = d=>{ d=String(d||"").replace(/\D/g,""); return (d.length===10||d.length===11) ? "55"+d : d; };
 const fmtTel = raw=>{ const d=telFull(raw); if(d.startsWith("55") && (d.length===12||d.length===13)){ const n=d.slice(2); return n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:`(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`; } return "+"+d; };
 const isBRtel = raw=>{ const d=telFull(raw); return d.startsWith("55") && (d.length===12||d.length===13); };
-const fmtDate = iso=>{ if(!iso) return "—"; const d=new Date(iso); if(isNaN(d)) return "—"; return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); };
+const fmtDate = iso=>{ if(!iso) return "‚Äî"; const d=new Date(iso); if(isNaN(d)) return "‚Äî"; return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); };
 const todayStr = ()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const daysSince = iso=>{ if(!iso) return null; const t=new Date(iso).getTime(); return isNaN(t)?null:Math.floor((Date.now()-t)/864e5); };
 function toast(t){ const el=$("toast"); el.textContent=t; el.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>el.hidden=true,2200); }
@@ -430,8 +267,8 @@ function demoLoad(){ try{ return JSON.parse(ls.get("lt_demo_leads","[]")); }catc
 function demoSave(list){ ls.set("lt_demo_leads",JSON.stringify(list)); }
 function applyUpdate(o,f){
   const now=new Date().toISOString(); o.historico=o.historico||[];
-  if(f.status && f.status!==o.status){ o.historico.push({t:now,txt:`Status: ${ST[o.status]?.l||o.status} → ${ST[f.status].l}`}); o.status=f.status; if(CONTACT.includes(f.status)) o.ultimo_contato=now; }
-  if(typeof f.nivel==="string" && f.nivel!==o.nivel){ o.nivel=f.nivel; if(f.nivel){ o.progresso="teste"; o.historico.push({t:now,txt:"Nível do teste registrado: "+f.nivel}); } }
+  if(f.status && f.status!==o.status){ o.historico.push({t:now,txt:`Status: ${ST[o.status]?.l||o.status} ‚Üí ${ST[f.status].l}`}); o.status=f.status; if(CONTACT.includes(f.status)) o.ultimo_contato=now; }
+  if(typeof f.nivel==="string" && f.nivel!==o.nivel){ o.nivel=f.nivel; if(f.nivel){ o.progresso="teste"; o.historico.push({t:now,txt:"N√≠vel do teste registrado: "+f.nivel}); } }
   if(typeof f.notas==="string") o.notas=f.notas;
   if(typeof f.proximo_contato==="string") o.proximo_contato=f.proximo_contato;
   if(typeof f.horario_call==="string") o.horario_call=f.horario_call;
@@ -441,7 +278,7 @@ function applyUpdate(o,f){
 async function load(){
   if(!live()){ leads=demoLoad(); render(); return; }
   try{ const j=await post({action:"list"}); leads=j.leads||[]; render(); }
-  catch(e){ render(); toast(e.message==="unauthorized"?"Senha do CRM incorreta":"Não foi possível carregar a planilha"); }
+  catch(e){ render(); toast(e.message==="unauthorized"?"Senha do CRM incorreta":"N√£o foi poss√≠vel carregar a planilha"); }
 }
 async function update(id,fields){
   const lead=leads.find(l=>l.id===id); if(!lead) return;
@@ -449,16 +286,16 @@ async function update(id,fields){
   applyUpdate(lead,fields); render();          // otimista
   if(!live()){ const list=demoLoad(); const o=list.find(l=>l.id===id); if(o){ applyUpdate(o,fields); demoSave(list); } return; }
   try{ const j=await post({action:"update",id,fields}); Object.assign(lead,j.lead); render(); }
-  catch(e){ Object.assign(lead,backup); render(); toast("Não salvou. Tente de novo."); }
+  catch(e){ Object.assign(lead,backup); render(); toast("N√£o salvou. Tente de novo."); }
 }
 
-/* ---------------- até onde o lead chegou ---------------- */
+/* ---------------- at√© onde o lead chegou ---------------- */
 function prog(l){
   const p = l.progresso || (l.objetivo ? (l.nivel ? "teste" : "quiz") : "contato");
-  if(p==="contato") return {k:"parou", txt:"Parou no diagnóstico", cls:"warn"};
-  if(p==="teste" && l.nivel) return {k:"teste", txt:`Nível ${l.nivel}`, cls:"ok"};
+  if(p==="contato") return {k:"parou", txt:"Parou no diagn√≥stico", cls:"warn"};
+  if(p==="teste" && l.nivel) return {k:"teste", txt:`N√≠vel ${l.nivel}`, cls:"ok"};
   if(l.precisa_teste==="nao" || /^Nunca/.test(l.ja_estudou||"")) return {k:"direto", txt:"Nunca estudou: direto p/ call", cls:"ok"};
-  if(p==="teste_aberto") return {k:"teste_aberto", txt:"Abriu o teste: aguardando nível", cls:"mid"};
+  if(p==="teste_aberto") return {k:"teste_aberto", txt:"Abriu o teste: aguardando n√≠vel", cls:"mid"};
   return {k:"falta_teste", txt:"Falta o teste", cls:"mid"};
 }
 const tempOf = l => l.temperatura || "Incompleto";
@@ -482,18 +319,20 @@ function filtered(){
 function fillSelect(id,vals){ const s=$(id), cur=s.value, first=s.options[0].outerHTML;
   s.innerHTML=first+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option${v===cur?" selected":""}>${esc(v)}</option>`).join(""); }
 function needsFollow(l){
-  if(l.status==="fechou"||l.status==="perdido") return false;
+  if(l.status==="contrato"||l.status==="perdido") return false;
+  if(l.status==="fechou") return !!(l.proximo_contato && l.proximo_contato<=todayStr());
   if(l.proximo_contato && l.proximo_contato<=todayStr()) return true;
   if(l.status==="novo" && daysSince(l.criado_em)>=1) return true;
   if(l.status==="contatado" && daysSince(l.ultimo_contato)>=2) return true;
   return false;
 }
 function followText(l){
-  if(l.status==="fechou"||l.status==="perdido") return "";
-  if(l.status==="call_agendada" && l.proximo_contato){ if(l.proximo_contato===todayStr()) return "Ligação hoje"+(l.horario_call?" às "+slotText("",l.horario_call).replace("às ",""):""); if(l.proximo_contato<todayStr()) return "Ligação passou: registrar resultado"; return ""; }
+  if(l.status==="contrato"||l.status==="perdido") return "";
+  if(l.status==="fechou") return l.proximo_contato && l.proximo_contato<=todayStr() ? "Cobrar contrato hoje" : "";
+  if(l.status==="call_agendada" && l.proximo_contato){ if(l.proximo_contato===todayStr()) return "Liga√ß√£o hoje"+(l.horario_call?" √†s "+slotText("",l.horario_call).replace("√†s ",""):""); if(l.proximo_contato<todayStr()) return "Liga√ß√£o passou: registrar resultado"; return ""; }
   if(l.proximo_contato && l.proximo_contato<=todayStr()) return "Follow-up hoje";
-  if(l.status==="novo" && daysSince(l.criado_em)>=1) return `Sem contato há ${daysSince(l.criado_em)}d`;
-  if(l.status==="contatado" && daysSince(l.ultimo_contato)>=2) return `Sem resposta há ${daysSince(l.ultimo_contato)}d`;
+  if(l.status==="novo" && daysSince(l.criado_em)>=1) return `Sem contato h√° ${daysSince(l.criado_em)}d`;
+  if(l.status==="contatado" && daysSince(l.ultimo_contato)>=2) return `Sem resposta h√° ${daysSince(l.ultimo_contato)}d`;
   return "";
 }
 
@@ -506,46 +345,47 @@ function render(){
   $("vBoard").classList.toggle("on",view==="board"); $("vList").classList.toggle("on",view==="list");
   const list=filtered();
   if(!leads.length){
-    $("view").innerHTML=`<div class="empty"><b>Nenhum lead ainda</b>Assim que alguém deixar nome e WhatsApp no diagnóstico, aparece aqui como “Novo”, mesmo que não termine.${live()?"":" No modo demonstração, clique em “Carregar exemplos” para ver como funciona."}</div>`;
+    $("view").innerHTML=`<div class="empty"><b>Nenhum lead ainda</b>Assim que algu√©m deixar nome e WhatsApp no diagn√≥stico, aparece aqui como ‚ÄúNovo‚Äù, mesmo que n√£o termine.${live()?"":" No modo demonstra√ß√£o, clique em ‚ÄúCarregar exemplos‚Äù para ver como funciona."}</div>`;
   } else view==="board"?renderBoard(list):renderList(list);
   if(openId) renderDrawer();
 }
 function renderKpis(){
   const c=id=>leads.filter(l=>l.status===id).length;
-  const total=leads.length, fechou=c("fechou");
+  const total=leads.length, fechou=c("fechou")+c("contrato");
   const contatados=leads.filter(l=>l.status!=="novo").length;
   const follow=leads.filter(needsFollow).length;
   const k=[
     ["Leads no total",total],
     ["Novos (sem contato)",c("novo")],
-    ["Pararam no diagnóstico",leads.filter(l=>prog(l).k==="parou").length],
+    ["Pararam no diagn√≥stico",leads.filter(l=>prog(l).k==="parou").length],
     ["Aguardando resposta",c("contatado")],
     ["Responderam",c("respondeu")],
-    ["Não responderam",c("sem_resposta")],
+    ["N√£o responderam",c("sem_resposta")],
     ["Calls agendadas",c("call_agendada")],
-    ["Calls feitas",c("ligacao")],
-    ["Fecharam",fechou],
-    ["Conversão",total?Math.round(fechou/total*100)+"%":"—"]
+    ["Est√£o pensando",c("ligacao")],
+    ["Aguardando contrato",c("fechou")],
+    ["Contratos assinados üöÄ",c("contrato")],
+    ["Convers√£o",total?Math.round(fechou/total*100)+"%":"‚Äî"]
   ];
   $("kpis").innerHTML = k.map(([l,n])=>`<div class="kpi"><span class="n">${n}</span><span class="l">${l}</span></div>`).join("")
-    + `<button class="kpi${follow?" attn":""}" id="kFollow" title="Mostrar só quem precisa de contato"><span class="n">${follow}</span><span class="l">${statusFilter==="followup"?"✓ Filtrando: precisam de contato":"Precisam de contato hoje"}</span></button>`;
+    + `<button class="kpi${follow?" attn":""}" id="kFollow" title="Mostrar s√≥ quem precisa de contato"><span class="n">${follow}</span><span class="l">${statusFilter==="followup"?"‚úì Filtrando: precisam de contato":"Precisam de contato hoje"}</span></button>`;
   $("kFollow").onclick=()=>{ statusFilter = statusFilter==="followup"?"":"followup"; render(); };
 }
 function cardHTML(l){
   const f=followText(l), d=daysSince(l.criado_em);
   return `<div class="card" draggable="true" data-id="${esc(l.id)}" tabindex="0">
     <div class="r1"><span class="nm">${esc(l.nome)}</span><span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}</span></div>
-    ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked sm">📞 ${esc(slotShort(l.proximo_contato,l.horario_call))}</div>`:""}<div class="tags"><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span>${isBRtel(l.telefone)?"":`<span class="tag">🌍 ${esc(l.pais||"Exterior")}</span>`}</div>
-    ${l.objetivo?`<div class="meta">${esc(l.objetivo)}${l.profissao?` · ${esc(l.profissao)}`:""}</div>`:""}
-    ${l.investimento?`<div class="tags">${l.turno_call?`<span class="tag call">📞 Ligar de ${esc(l.turno_call.toLowerCase())}</span>`:""}<span class="tag">💰 ${esc(l.investimento)}</span></div>`:""}
-    <div class="meta">${f?`<span class="flag">● ${esc(f)}</span>`:(d===0?"Entrou hoje":`Entrou há ${d}d`)}</div>
+    ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked sm">üìû ${esc(slotShort(l.proximo_contato,l.horario_call))}</div>`:""}<div class="tags"><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span>${isBRtel(l.telefone)?"":`<span class="tag">üåç ${esc(l.pais||"Exterior")}</span>`}</div>
+    ${l.objetivo?`<div class="meta">${esc(l.objetivo)}${l.profissao?` ¬∑ ${esc(l.profissao)}`:""}</div>`:""}
+    ${l.investimento?`<div class="tags">${l.turno_call?`<span class="tag call">üìû Ligar de ${esc(l.turno_call.toLowerCase())}</span>`:""}<span class="tag">üí∞ ${esc(l.investimento)}</span></div>`:""}
+    <div class="meta">${f?`<span class="flag">‚óè ${esc(f)}</span>`:(d===0?"Entrou hoje":`Entrou h√° ${d}d`)}</div>
   </div>`;
 }
 function renderBoard(list){
   $("view").innerHTML = `<div class="board">${STATUSES.map(s=>{
     const items=list.filter(l=>(l.status||"novo")===s.id).sort((a,b)=>(b.score-a.score)||String(b.criado_em).localeCompare(a.criado_em));
     return `<div class="col" data-st="${s.id}"><h3><span class="dot" style="background:${s.c}"></span>${s.l}<span class="c">${items.length}</span></h3>
-      <div class="cards">${items.map(cardHTML).join("")||`<div class="empty-col">Arraste um lead para cá</div>`}</div></div>`;
+      <div class="cards">${items.map(cardHTML).join("")||`<div class="empty-col">Arraste um lead para c√°</div>`}</div></div>`;
   }).join("")}</div>`;
   const v=$("view");
   v.querySelectorAll(".card").forEach(c=>{
@@ -556,15 +396,15 @@ function renderBoard(list){
   v.querySelectorAll(".col").forEach(col=>{
     col.addEventListener("dragover",e=>{ e.preventDefault(); col.classList.add("over"); });
     col.addEventListener("dragleave",()=>col.classList.remove("over"));
-    col.addEventListener("drop",e=>{ e.preventDefault(); col.classList.remove("over"); const id=e.dataTransfer.getData("text/plain"); const l=leads.find(x=>x.id===id); if(l&&l.status!==col.dataset.st){ update(id,{status:col.dataset.st}); toast(`${l.nome} → ${ST[col.dataset.st].l}`);} });
+    col.addEventListener("drop",e=>{ e.preventDefault(); col.classList.remove("over"); const id=e.dataTransfer.getData("text/plain"); const l=leads.find(x=>x.id===id); if(l&&l.status!==col.dataset.st){ update(id,{status:col.dataset.st}); toast(`${l.nome} ‚Üí ${ST[col.dataset.st].l}`);} });
   });
 }
 function renderList(list){
   const rows=list.slice().sort((a,b)=>String(b.criado_em).localeCompare(a.criado_em));
-  $("view").innerHTML=`<div class="tablewrap"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Status</th><th>Até onde chegou</th><th>Ligar de</th><th>Temp.</th><th>Objetivo</th><th>Investimento</th><th>Disponib.</th><th>Idade</th><th>Profissão</th><th>Entrou</th><th>Último contato</th></tr></thead><tbody>
+  $("view").innerHTML=`<div class="tablewrap"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Status</th><th>At√© onde chegou</th><th>Ligar de</th><th>Temp.</th><th>Objetivo</th><th>Investimento</th><th>Disponib.</th><th>Idade</th><th>Profiss√£o</th><th>Entrou</th><th>√öltimo contato</th></tr></thead><tbody>
   ${rows.map(l=>{ const s=ST[l.status]||ST.novo, f=followText(l); return `<tr data-id="${esc(l.id)}">
-    <td><b>${esc(l.nome)}</b>${f?` <span class="flag">● ${esc(f)}</span>`:""}</td><td class="num">${esc(fmtTel(l.telefone))}</td>
-    <td><span class="st"><span class="dot" style="background:${s.c}"></span>${s.l}</span></td><td><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span></td><td>${esc(l.turno_call||"—")}</td><td><span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}</span></td>
+    <td><b>${esc(l.nome)}</b>${f?` <span class="flag">‚óè ${esc(f)}</span>`:""}</td><td class="num">${esc(fmtTel(l.telefone))}</td>
+    <td><span class="st"><span class="dot" style="background:${s.c}"></span>${s.l}</span></td><td><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span></td><td>${esc(l.turno_call||"‚Äî")}</td><td><span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}</span></td>
     <td>${esc(l.objetivo)}</td><td>${esc(l.investimento)}</td><td>${esc(l.disponibilidade)}</td><td>${esc(l.idade)}</td><td>${esc(l.profissao)}</td>
     <td class="num">${fmtDate(l.criado_em)}</td><td class="num">${fmtDate(l.ultimo_contato)}</td></tr>`; }).join("")}
   </tbody></table></div>${rows.length?"":`<div class="empty" style="margin-top:10px">Nenhum lead com esses filtros.</div>`}`;
@@ -572,67 +412,66 @@ function renderList(list){
 }
 
 /* ---------------- ficha do lead ---------------- */
-const DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const DIAS=["domingo","segunda","ter√ßa","quarta","quinta","sexta","s√°bado"];
 function slotText(dia,hora){
   if(!dia && !hora) return "";
   let t="";
   if(dia){ const d=new Date(dia+"T12:00:00"), hoje=todayStr(), am=new Date(); am.setDate(am.getDate()+1);
     const amanha=am.getFullYear()+"-"+String(am.getMonth()+1).padStart(2,"0")+"-"+String(am.getDate()).padStart(2,"0");
-    t = dia===hoje ? "hoje" : dia===amanha ? "amanhã" : `na ${DIAS[d.getDay()]} (${dia.slice(8,10)}/${dia.slice(5,7)})`;
-    if(/^(sábado|domingo)/.test(DIAS[d.getDay()]) && t.startsWith("na ")) t="no "+t.slice(3); }
-  if(hora){ const [h,m]=hora.split(":"); t += (t?" ":"")+"às "+(+h)+"h"+(m&&m!=="00"?m:""); }
+    t = dia===hoje ? "hoje" : dia===amanha ? "amanh√£" : `na ${DIAS[d.getDay()]} (${dia.slice(8,10)}/${dia.slice(5,7)})`;
+    if(/^(s√°bado|domingo)/.test(DIAS[d.getDay()]) && t.startsWith("na ")) t="no "+t.slice(3); }
+  if(hora){ const [h,m]=hora.split(":"); t += (t?" ":"")+"√†s "+(+h)+"h"+(m&&m!=="00"?m:""); }
   return t;
 }
 const slotShort=(dia,hora)=> dia ? `${DIAS[new Date(dia+"T12:00:00").getDay()].slice(0,3)} ${dia.slice(8,10)}/${dia.slice(5,7)}${hora?" "+(+hora.split(":")[0])+"h"+(hora.split(":")[1]!=="00"?hora.split(":")[1]:""):""}` : "";
 function buildMsg(l,dia,hora){
   const tpl = prog(l).k==="parou" ? cfg.msgInc : cfg.msg;
-  const hor = slotText(dia,hora) || (l.turno_call ? `no período da ${l.turno_call.toLowerCase()}` : "essa semana");
-  return tpl.replace(/\{nome\}/g,(l.nome||"").split(" ")[0]).replace(/\{objetivo\}/g,(l.objetivo||"o seu objetivo").toLowerCase()).replace(/\{perfil\}/g,l.perfil||"")
-    .replace(/\{turno\}/g,(l.turno_call||"o que for melhor pra você").toLowerCase()).replace(/\{horario\}/g,hor);
+  const hor = slotText(dia,hora) || (l.turno_call ? `no per√≠odo da ${l.turno_call.toLowerCase()}` : "essa semana");
+  return tpl.replace(/\{nome\}/g,(l.nome||"").split(" ")[0]).replace(/\{objetivo\}/g,(l.objetivo||"").toLowerCase()).replace(/\{perfil\}/g,l.perfil||"")
+    .replace(/\{turno\}/g,(l.turno_call||"o que for melhor pra voc√™").toLowerCase()).replace(/\{horario\}/g,hor);
 }
 const waHref=(l,text)=>`https://wa.me/${telFull(l.telefone)}?text=${encodeURIComponent(text)}`;
 function openLead(id){ openId=id; $("scrim").hidden=false; $("drawer").hidden=false; renderDrawer(); }
 function closeLead(){ openId=null; $("scrim").hidden=true; $("drawer").hidden=true; }
 function renderDrawer(){
   const l=leads.find(x=>x.id===openId); if(!l) return closeLead();
-  const notasFocused = document.activeElement && ["dNotas","dMsg","dDia","dHora","dVend"].includes(document.activeElement.id);
-  if(notasFocused && $("drawer").dataset.id===l.id) return; // não apaga o que está sendo digitado
+  const notasFocused = document.activeElement && ["dNotas","dMsg","dDia","dHora"].includes(document.activeElement.id);
+  if(notasFocused && $("drawer").dataset.id===l.id) return; // n√£o apaga o que est√° sendo digitado
   $("drawer").dataset.id=l.id;
   $("drawer").innerHTML=`
-    <div class="dh"><div><h2>${esc(l.nome)}</h2><div class="sub">${isBRtel(l.telefone)?"":`🌍 ${esc(l.pais||"Exterior")} · `}${esc(fmtTel(l.telefone))} · <span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}${l.temperatura?` · ${l.score}/10`:""}</span></div></div>
-      <button class="x" id="dClose" aria-label="Fechar">×</button></div>
+    <div class="dh"><div><h2>${esc(l.nome)}</h2><div class="sub">${isBRtel(l.telefone)?"":`üåç ${esc(l.pais||"Exterior")} ¬∑ `}${esc(fmtTel(l.telefone))} ¬∑ <span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}${l.temperatura?` ¬∑ ${l.score}/10`:""}</span></div></div>
+      <button class="x" id="dClose" aria-label="Fechar">√ó</button></div>
     <div class="db">
-      <div class="sec"><h4>Marcar a ligação pelo WhatsApp</h4>
-        ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked">📞 Ligação marcada: <b>${esc(slotText(l.proximo_contato,l.horario_call))}</b></div>`:""}
-        <div class="row slotrow">${AG.vend.length?`<label>Com quem<select id="dVend">${AG.vend.map(v=>`<option value="${esc(v.id)}"${v.id===agLeadVend(l)?" selected":""}>${esc(v.nome)}</option>`).join("")}</select></label>`:""}<label>Dia<input type="date" id="dDia" value="${esc(l.proximo_contato)}"></label><label>Hora<input type="time" id="dHora" step="900" value="${esc(l.horario_call||"")}"></label>
-          <span class="quick"><button class="btn sm" data-plus="0">Hoje</button><button class="btn sm" data-plus="1">Amanhã</button></span></div>
-        ${AG.vend.length?`<div class="agfreeline" id="dFree"></div>`:""}
+      <div class="sec"><h4>Marcar a liga√ß√£o pelo WhatsApp</h4>
+        ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked">üìû Liga√ß√£o marcada: <b>${esc(slotText(l.proximo_contato,l.horario_call))}</b></div>`:""}
+        <div class="row slotrow"><label>Dia<input type="date" id="dDia" value="${esc(l.proximo_contato)}"></label><label>Hora<input type="time" id="dHora" step="900" value="${esc(l.horario_call||"")}"></label>
+          <span class="quick"><button class="btn sm" data-plus="0">Hoje</button><button class="btn sm" data-plus="1">Amanh√£</button></span></div>
         <textarea id="dMsg" class="msgbox" aria-label="Mensagem para o WhatsApp"></textarea>
-        <p class="hintline">Edite à vontade. Vai exatamente este texto.${l.turno_call?` Turno que o lead prefere: <b>${esc(l.turno_call)}</b>${!isBRtel(l.telefone)?" (horário local)":""}.`:""}</p>
+        <p class="hintline">Edite √† vontade. Vai exatamente este texto.${l.turno_call?` Turno que o lead prefere: <b>${esc(l.turno_call)}</b>${!isBRtel(l.telefone)?" (hor√°rio local)":""}.`:""}</p>
         <div class="actions">
           <a class="btn wa" id="dWa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
           <button class="btn" id="dCopyMsg">Copiar mensagem</button>
-          <button class="btn" id="dCopy">Copiar número</button>
+          <button class="btn" id="dCopy">Copiar n√∫mero</button>
         </div>
         <div class="actions" style="margin-top:8px">
-          <button class="btn pri" id="dSched">✓ Lead confirmou: marcar ligação</button>
-          <button class="btn" id="dCall">📞 Registrar ligação feita</button>
+          <button class="btn pri" id="dSched">‚úì Lead confirmou: marcar liga√ß√£o</button>
+          <button class="btn" id="dCall">üìû Registrar liga√ß√£o feita</button>
         </div></div>
       <div class="sec"><h4>Etapa do funil</h4><div class="stgrid">${STATUSES.map(s=>`<button class="stbtn${l.status===s.id?" on":""}" data-st="${s.id}"><span class="dot" style="background:${s.c}"></span>${s.l}</button>`).join("")}</div></div>
-      <div class="sec"><h4>Até onde chegou</h4>${(()=>{ const pg=prog(l), q=pg.k!=="parou", t=pg.k==="teste", sk=pg.k==="direto", ab=pg.k==="teste_aberto"; return `<div class="fsteps">
-        <div class="done"><b>✓ Contato</b>Nome e WhatsApp</div>
-        <div class="${q?"done":""}"><b>${q?"✓":"○"} Diagnóstico</b>${q?"Completo":"Parou no meio"}</div>
-        <div class="${t?"done":sk?"skip":""}"><b>${t?"✓":sk?"–":"○"} Teste</b>${t?`Nível ${esc(l.nivel)}`:sk?"Não precisa":ab?"Abriu o link":"Não fez"}</div></div>`; })()}</div>
-      <div class="sec"><h4>Para a call de vendas</h4><div class="callbox"><div><span>Melhor turno p/ ligar</span><b>${esc(l.turno_call||"—")}${l.turno_call&&!isBRtel(l.telefone)?" (horário local)":""}</b></div><div><span>Disposto a investir</span><b>${esc(l.investimento||"—")}</b></div><div><span>Nível de inglês</span>${prog(l).k==="direto"&&!l.nivel?`<b>Nunca estudou</b>`:`<select id="dNivel" aria-label="Nível do teste" style="background:transparent;border:0;padding:0;font-weight:700;font-size:14px;color:var(--fg)"><option value="">${l.nivel?"—":"Registrar nível…"}</option>${["Iniciante","A1","A2","B1","B2","C1","C2"].map(n=>`<option${l.nivel===n?" selected":""}>${n}</option>`).join("")}</select>`}</div><div><span>Tempo por dia</span><b>${esc(l.disponibilidade||"—")}</b></div><div><span>Perfil</span><b>${esc(l.perfil||"—")}</b></div></div></div>
-      <div class="sec"><h4>Respostas do diagnóstico</h4><dl class="ans">
-        <dt>Objetivo</dt><dd>${esc(l.objetivo)}</dd><dt>Já estudou</dt><dd>${esc(l.ja_estudou)}</dd>
-        <dt>Idade</dt><dd>${esc(l.idade)}</dd><dt>Profissão</dt><dd>${esc(l.profissao)}</dd>
-        <dt>Tempo por dia</dt><dd>${esc(l.disponibilidade)}</dd><dt>Investimento</dt><dd>${esc(l.investimento)}</dd><dt>Turno da ligação</dt><dd>${esc(l.turno_call||"—")}</dd>
-        <dt>País</dt><dd>${esc(l.pais||(isBRtel(l.telefone)?"Brasil":"—"))}</dd><dt>Origem</dt><dd>${esc(l.origem||"bio")}</dd><dt>Entrou em</dt><dd>${fmtDate(l.criado_em)}</dd>
+      <div class="sec"><h4>At√© onde chegou</h4>${(()=>{ const pg=prog(l), q=pg.k!=="parou", t=pg.k==="teste", sk=pg.k==="direto", ab=pg.k==="teste_aberto"; return `<div class="fsteps">
+        <div class="done"><b>‚úì Contato</b>Nome e WhatsApp</div>
+        <div class="${q?"done":""}"><b>${q?"‚úì":"‚óã"} Diagn√≥stico</b>${q?"Completo":"Parou no meio"}</div>
+        <div class="${t?"done":sk?"skip":""}"><b>${t?"‚úì":sk?"‚Äì":"‚óã"} Teste</b>${t?`N√≠vel ${esc(l.nivel)}`:sk?"N√£o precisa":ab?"Abriu o link":"N√£o fez"}</div></div>`; })()}</div>
+      <div class="sec"><h4>Para a call de vendas</h4><div class="callbox"><div><span>Melhor turno p/ ligar</span><b>${esc(l.turno_call||"‚Äî")}${l.turno_call&&!isBRtel(l.telefone)?" (hor√°rio local)":""}</b></div><div><span>Disposto a investir</span><b>${esc(l.investimento||"‚Äî")}</b></div><div><span>N√≠vel de ingl√™s</span>${prog(l).k==="direto"&&!l.nivel?`<b>Nunca estudou</b>`:`<select id="dNivel" aria-label="N√≠vel do teste" style="background:transparent;border:0;padding:0;font-weight:700;font-size:14px;color:var(--fg)"><option value="">${l.nivel?"‚Äî":"Registrar n√≠vel‚Ä¶"}</option>${["Iniciante","A1","A2","B1","B2","C1","C2"].map(n=>`<option${l.nivel===n?" selected":""}>${n}</option>`).join("")}</select>`}</div><div><span>Tempo por dia</span><b>${esc(l.disponibilidade||"‚Äî")}</b></div><div><span>Perfil</span><b>${esc(l.perfil||"‚Äî")}</b></div></div></div>
+      <div class="sec"><h4>Respostas do diagn√≥stico</h4><dl class="ans">
+        <dt>Objetivo</dt><dd>${esc(l.objetivo)}</dd><dt>J√° estudou</dt><dd>${esc(l.ja_estudou)}</dd>
+        <dt>Idade</dt><dd>${esc(l.idade)}</dd><dt>Profiss√£o</dt><dd>${esc(l.profissao)}</dd>
+        <dt>Tempo por dia</dt><dd>${esc(l.disponibilidade)}</dd><dt>Investimento</dt><dd>${esc(l.investimento)}</dd><dt>Turno da liga√ß√£o</dt><dd>${esc(l.turno_call||"‚Äî")}</dd>
+        <dt>Pa√≠s</dt><dd>${esc(l.pais||(isBRtel(l.telefone)?"Brasil":"‚Äî"))}</dd><dt>Origem</dt><dd>${esc(l.origem||"bio")}</dd><dt>Entrou em</dt><dd>${fmtDate(l.criado_em)}</dd>
       </dl></div>
-      <div class="sec"><h4>Anotações</h4><textarea id="dNotas" placeholder="Ex.: prefere aula à noite, vai falar com o marido…">${esc(l.notas)}</textarea>
-        <div class="row" style="margin-top:8px"><button class="btn pri" id="dSaveNotes">Salvar anotação</button></div></div>
-      <div class="sec"><h4>Histórico</h4><ul class="tl">${(l.historico||[]).slice().reverse().map(h=>`<li><time>${fmtDate(h.t)}</time><span>${esc(h.txt)}</span></li>`).join("")}</ul></div>
+      <div class="sec"><h4>Anota√ß√µes</h4><textarea id="dNotas" placeholder="Ex.: prefere aula √† noite, vai falar com o marido‚Ä¶">${esc(l.notas)}</textarea>
+        <div class="row" style="margin-top:8px"><button class="btn pri" id="dSaveNotes">Salvar anota√ß√£o</button></div></div>
+      <div class="sec"><h4>Hist√≥rico</h4><ul class="tl">${(l.historico||[]).slice().reverse().map(h=>`<li><time>${fmtDate(h.t)}</time><span>${esc(h.txt)}</span></li>`).join("")}</ul></div>
     </div>`;
   $("dClose").onclick=closeLead;
   const dDia=$("dDia"), dHora=$("dHora"), dMsg=$("dMsg"), dWa=$("dWa");
@@ -640,369 +479,76 @@ function renderDrawer(){
   dMsg.value = draft ? draft.text : buildMsg(l,dDia.value,dHora.value);
   const syncHref=()=>{ dWa.href=waHref(l,dMsg.value); };
   const regen=()=>{ if(!(msgDraft[l.id]&&msgDraft[l.id].edited)) dMsg.value=buildMsg(l,dDia.value,dHora.value); msgDraft[l.id]={text:dMsg.value, edited:!!(msgDraft[l.id]&&msgDraft[l.id].edited)}; syncHref(); };
-  const dVend=$("dVend"), dFree=$("dFree");
-  const showFree=()=>{ if(!dFree) return; const vid=dVend?dVend.value:"", vn=agVendName(vid);
-    if(!AG.loaded){ dFree.textContent="Carregando agendas…"; return; }
-    if(!dDia.value){ dFree.textContent=`Escolha o dia para ver os horários livres de ${vn}.`; return; }
-    const g=agGaps(vid,dDia.value,60).flatMap(([a,b])=>{ const out=[]; for(let m=Math.ceil(a/30)*30;m+60<=b;m+=60) out.push(m); return out; });
-    dFree.innerHTML = g.length ? `<span>Livre com ${esc(vn)}:</span>`+g.map(m=>`<button type="button" class="agslot" data-m="${m}">${mStr(m)}</button>`).join("") : `<span>${esc(vn)} não tem 1 h livre nesse dia.</span>`;
-    dFree.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ dHora.value=mStr(+b.dataset.m); regen(); showFree(); });
-  };
-  dDia.oninput=()=>{ regen(); showFree(); }; dHora.oninput=regen;
-  if(dVend) dVend.onchange=showFree;
-  showFree();
+  dDia.oninput=regen; dHora.oninput=regen;
   dMsg.oninput=()=>{ msgDraft[l.id]={text:dMsg.value, edited:true}; syncHref(); };
   syncHref();
-  $("drawer").querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{ const d=new Date(); d.setDate(d.getDate()+(+b.dataset.plus)); dDia.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); regen(); showFree(); dHora.focus(); });
+  $("drawer").querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{ const d=new Date(); d.setDate(d.getDate()+(+b.dataset.plus)); dDia.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); regen(); dHora.focus(); });
   dWa.addEventListener("click",()=>{
     syncHref();
     const sl=slotText(dDia.value,dHora.value);
-    const f={ log: sl ? `Mensagem enviada propondo ligação ${sl}` : "Mensagem enviada no WhatsApp" };
+    const f={ log: sl ? `Mensagem enviada propondo liga√ß√£o ${sl}` : "Mensagem enviada no WhatsApp" };
     if(l.status==="novo") f.status="contatado";
     if(dDia.value){ f.proximo_contato=dDia.value; f.horario_call=dHora.value||""; }
     delete msgDraft[l.id];
     setTimeout(()=>update(l.id,f),0);
   });
   $("dCopyMsg").onclick=()=>{ navigator.clipboard?.writeText(dMsg.value).then(()=>toast("Mensagem copiada"),()=>{ dMsg.select(); toast("Selecione e copie"); }); };
-  $("dCopy").onclick=()=>{ navigator.clipboard?.writeText("+"+telFull(l.telefone)).then(()=>toast("Número copiado"),()=>toast(fmtTel(l.telefone))); };
-  $("dCall").onclick=()=>{ update(l.id, l.status==="fechou"?{log:"Ligação feita"}:{status:"ligacao",log:"Ligação feita"}); toast("Ligação registrada"); };
+  $("dCopy").onclick=()=>{ navigator.clipboard?.writeText("+"+telFull(l.telefone)).then(()=>toast("N√∫mero copiado"),()=>toast(fmtTel(l.telefone))); };
+  $("dCall").onclick=()=>{ update(l.id, ["fechou","contrato"].includes(l.status)?{log:"Liga√ß√£o feita"}:{status:"ligacao",log:"Liga√ß√£o feita"}); toast("Liga√ß√£o registrada: lead em ‚ÄúEst√° pensando‚Äù"); };
   $("drawer").querySelectorAll(".stbtn").forEach(b=>b.onclick=()=>update(l.id,{status:b.dataset.st}));
-  const dn=$("dNivel"); if(dn) dn.onchange=e=>{ update(l.id,{nivel:e.target.value}); if(e.target.value) toast("Nível "+e.target.value+" registrado"); };
-  $("dSched").onclick=()=>{ const v=dDia.value, h=dHora.value; if(!v||!h){ (v?dHora:dDia).focus(); toast("Escolha o dia e a hora combinados"); return; }
-    const vid=dVend?dVend.value:"";
-    if(vid && tMin(h)+60>AG_END*60){ dHora.focus(); toast("A ligação tem 1 h e precisa terminar até as 22h"); return; }
-    delete msgDraft[l.id];
-    update(l.id,{status:"call_agendada",proximo_contato:v,horario_call:h,log:"Ligação confirmada "+slotText(v,h)+(vid?" com "+agVendName(vid):"")});
-    if(vid) agBookFromLead(l,vid,v,h); else toast("Ligação marcada: "+slotShort(v,h)); };
-  $("dSaveNotes").onclick=()=>{ const v=$("dNotas").value; $("dNotas").blur(); update(l.id,{notas:v}); toast("Anotação salva"); };
+  const dn=$("dNivel"); if(dn) dn.onchange=e=>{ update(l.id,{nivel:e.target.value}); if(e.target.value) toast("N√≠vel "+e.target.value+" registrado"); };
+  $("dSched").onclick=()=>{ const v=dDia.value, h=dHora.value; if(!v||!h){ (v?dHora:dDia).focus(); toast("Escolha o dia e a hora combinados"); return; } delete msgDraft[l.id]; update(l.id,{status:"call_agendada",proximo_contato:v,horario_call:h,log:"Liga√ß√£o confirmada "+slotText(v,h)}); toast("Liga√ß√£o marcada: "+slotShort(v,h)); };
+  $("dSaveNotes").onclick=()=>{ const v=$("dNotas").value; $("dNotas").blur(); update(l.id,{notas:v}); toast("Anota√ß√£o salva"); };
 }
 
-/* ---------------- configurações ---------------- */
+/* ---------------- configura√ß√µes ---------------- */
 function openCfg(){ $("cUrl").value=cfg.url; $("cKey").value=cfg.key; $("cMsg").value=cfg.msg; $("cMsgInc").value=cfg.msgInc; $("cMsgOut").textContent=""; $("cfg").hidden=false; }
 $("openCfg").onclick=openCfg; $("openCfg2").onclick=openCfg;
 $("cCancel").onclick=()=>$("cfg").hidden=true;
 $("cSave").onclick=async()=>{
   const url=$("cUrl").value.trim(), key=$("cKey").value, msg=$("cMsg").value.trim()||DEFAULT_MSG, out=$("cMsgOut");
-  if(url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){ out.className="msg err"; out.textContent="A URL precisa ser a do Web App do Apps Script (começa com https://script.google.com/)."; return; }
+  if(url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){ out.className="msg err"; out.textContent="A URL precisa ser a do Web App do Apps Script (come√ßa com https://script.google.com/)."; return; }
   cfg.msg=msg; ls.set("lt_wa_msg",msg);
   cfg.msgInc=$("cMsgInc").value.trim()||DEFAULT_MSG_INC; ls.set("lt_wa_msg_inc",cfg.msgInc);
   if(url){
-    out.className="msg"; out.textContent="Testando conexão…";
+    out.className="msg"; out.textContent="Testando conex√£o‚Ä¶";
     const prev={url:cfg.url,key:cfg.key}; cfg.url=url; cfg.key=key;
     try{ await post({action:"ping"}); }
-    catch(e){ cfg.url=prev.url; cfg.key=prev.key; out.className="msg err"; out.textContent=e.message==="unauthorized"?"Senha incorreta. Use a mesma ADMIN_KEY do Apps Script.":"Não conectou. Confira se a implantação está como “Qualquer pessoa”."; return; }
+    catch(e){ cfg.url=prev.url; cfg.key=prev.key; out.className="msg err"; out.textContent=e.message==="unauthorized"?"Senha incorreta. Use a mesma ADMIN_KEY do Apps Script.":"N√£o conectou. Confira se a implanta√ß√£o est√° como ‚ÄúQualquer pessoa‚Äù."; return; }
   } else { cfg.url=""; cfg.key=""; }
   ls.set("lt_api_url",cfg.url); ls.set("lt_api_key",cfg.key);
-  $("cfg").hidden=true; toast(cfg.url?"Planilha conectada":"Modo demonstração"); load(); agLoad();
+  $("cfg").hidden=true; toast(cfg.url?"Planilha conectada":"Modo demonstra√ß√£o"); load();
 };
 $("cClearDemo").onclick=()=>{ demoSave([]); if(!live()){ leads=[]; render(); } toast("Dados demo apagados"); };
 
-/* exemplos (só modo demo) */
+/* exemplos (s√≥ modo demo) */
 $("seed").onclick=()=>{
   const now=Date.now(), iso=h=>new Date(now-h*36e5).toISOString();
-  const mk=(n,tel,obj,est,id,prof,disp,inv,sc,temp,perf,st,h,extra={})=>({id:"EX"+tel.slice(-4),criado_em:iso(h),nome:n+" (exemplo)",telefone:tel,objetivo:obj,ja_estudou:est,idade:id,profissao:prof,disponibilidade:disp,investimento:inv,score:sc,temperatura:temp,perfil:perf,status:st,proximo_contato:"",ultimo_contato:st==="novo"?"":iso(h-2),notas:"",origem:"landing",turno_call:["Manhã","Tarde","Noite"][+tel.slice(-1)%3],progresso:"quiz",precisa_teste:/^Nunca/.test(est)?"nao":"sim",nivel:"",historico:[{t:iso(h),txt:"Deixou nome e WhatsApp"},{t:iso(h),txt:"Completou o diagnóstico"}],...extra});
+  const mk=(n,tel,obj,est,id,prof,disp,inv,sc,temp,perf,st,h,extra={})=>({id:"EX"+tel.slice(-4),criado_em:iso(h),nome:n+" (exemplo)",telefone:tel,objetivo:obj,ja_estudou:est,idade:id,profissao:prof,disponibilidade:disp,investimento:inv,score:sc,temperatura:temp,perfil:perf,status:st,proximo_contato:"",ultimo_contato:st==="novo"?"":iso(h-2),notas:"",origem:"landing",turno_call:["Manh√£","Tarde","Noite"][+tel.slice(-1)%3],progresso:"quiz",precisa_teste:/^Nunca/.test(est)?"nao":"sim",nivel:"",historico:[{t:iso(h),txt:"Deixou nome e WhatsApp"},{t:iso(h),txt:"Completou o diagn√≥stico"}],...extra});
   const T=(nv)=>({progresso:"teste",nivel:nv});
   const ex=[
-    {id:"EX0008",criado_em:iso(5),nome:"Lucas Ferreira (exemplo)",telefone:"351912345678",pais:"Portugal",status:"novo",progresso:"quiz",precisa_teste:"sim",objetivo:"Crescer no trabalho",ja_estudou:"Fiz curso, mas parei",investimento:"De R$ 500 a R$ 800 por mês",disponibilidade:"De 15 a 30 minutos",turno_call:"Noite",perfil:"Carreira",score:5,temperatura:"Morno",origem:"site",proximo_contato:"",ultimo_contato:"",notas:"",historico:[{t:iso(5),txt:"Deixou nome e WhatsApp"},{t:iso(5),txt:"Completou o diagnóstico"}]},
+    {id:"EX0008",criado_em:iso(5),nome:"Lucas Ferreira (exemplo)",telefone:"351912345678",pais:"Portugal",status:"novo",progresso:"quiz",precisa_teste:"sim",objetivo:"Crescer no trabalho",ja_estudou:"Fiz curso, mas parei",investimento:"De R$ 500 a R$ 800 por m√™s",disponibilidade:"De 15 a 30 minutos",turno_call:"Noite",perfil:"Carreira",score:5,temperatura:"Morno",origem:"site",proximo_contato:"",ultimo_contato:"",notas:"",historico:[{t:iso(5),txt:"Deixou nome e WhatsApp"},{t:iso(5),txt:"Completou o diagn√≥stico"}]},
     {id:"EX0007",criado_em:iso(2),nome:"Fernanda Melo (exemplo)",telefone:"5511955550007",status:"novo",progresso:"contato",origem:"landing",score:0,temperatura:"",proximo_contato:"",ultimo_contato:"",notas:"",historico:[{t:iso(2),txt:"Deixou nome e WhatsApp"}]},
     mk("Mariana Costa","11987650001","Crescer no trabalho","Estudei bastante, mas travo pra falar","25 a 34","Analista de marketing","De 30 minutos a 1 hora","Quanto for preciso",9,"Quente","Carreira","novo",3,T("B1")),
-    mk("Rafael Lima","21998760002","Viajar sem depender de ninguém","Nunca estudei","35 a 44","Dentista","De 15 a 30 minutos","De R$ 500 a R$ 800 por mês",5,"Morno","Viajante","contatado",60),
-    mk("Juliana Alves","31991230003","Fazer intercâmbio ou morar fora","Só por conta própria ou por apps","18 a 24","Estudante","Mais de 1 hora","De R$ 300 a R$ 500 por mês",6,"Morno","Intercambista","respondeu",30,{progresso:"teste_aberto"}),
-    mk("Carlos Souza","41988880004","Ter esse diferencial","Fiz curso, mas parei","45 ou mais","Empresário","Até 15 minutos","De R$ 300 a R$ 500 por mês",2,"Frio","Diferencial","sem_resposta",100,T("A2")),
-    mk("Bianca Rocha","51997770005","Crescer no trabalho","Estou estudando agora","25 a 34","Desenvolvedora","De 30 minutos a 1 hora","De R$ 500 a R$ 800 por mês",7,"Quente","Carreira","call_agendada",50,{...T("B2"),notas:"Quer aula 2x por semana à noite.",proximo_contato:todayStr()}),
+    mk("Rafael Lima","21998760002","Viajar sem depender de ningu√©m","Nunca estudei","35 a 44","Dentista","De 15 a 30 minutos","De R$ 500 a R$ 800 por m√™s",5,"Morno","Viajante","contatado",60),
+    mk("Juliana Alves","31991230003","Fazer interc√¢mbio ou morar fora","S√≥ por conta pr√≥pria ou por apps","18 a 24","Estudante","Mais de 1 hora","De R$ 300 a R$ 500 por m√™s",6,"Morno","Intercambista","respondeu",30,{progresso:"teste_aberto"}),
+    mk("Carlos Souza","41988880004","Ter esse diferencial","Fiz curso, mas parei","45 ou mais","Empres√°rio","At√© 15 minutos","De R$ 300 a R$ 500 por m√™s",2,"Frio","Diferencial","sem_resposta",100,T("A2")),
+    mk("Bianca Rocha","51997770005","Crescer no trabalho","Estou estudando agora","25 a 34","Desenvolvedora","De 30 minutos a 1 hora","De R$ 500 a R$ 800 por m√™s",7,"Quente","Carreira","call_agendada",50,{...T("B2"),notas:"Quer aula 2x por semana √† noite.",proximo_contato:todayStr()}),
     mk("Pedro Martins","11976540006","Crescer no trabalho","Estudei bastante, mas travo pra falar","35 a 44","Gerente comercial","De 15 a 30 minutos","Quanto for preciso",8,"Quente","Carreira","fechou",120,T("B1"))
   ];
   const list=demoLoad().filter(l=>!String(l.id).startsWith("EX")); demoSave([...list,...ex]); leads=demoLoad(); render(); toast("Exemplos carregados");
 };
 
-/* ---------------- agendas ---------------- */
-const AG = { vend:[], rot:[], evt:[], loaded:false, sel:ls.get("lt_ag_vend",""), week:null, weekend:ls.get("lt_ag_weekend","0")==="1", day:null };
-const AG_START=7, AG_END=22;
-const AG_CATS={call:"Ligação",turma:"Turma",aluno:"Aluno particular",treino:"Treino",pessoal:"Pessoal",outro:"Outro"};
-const AG_EST={agendada:"Agendada",feita:"Feita",sem_resposta:"Não atendeu"};
-const AG_COLORS=["#08406D","#C2410C","#1F9D55","#7C5CFF","#0EA5A4","#E5484D","#E58A00"];
-const AG_ERR={depois_22h:"Nada pode passar das 22h.",fim_antes_inicio:"O fim precisa ser depois do início.",hora_invalida:"Confira a hora de início e de fim.",
-  data_invalida:"Confira a data.",sem_titulo:"Escreva o nome do lead ou um título.",sem_vendedor:"Escolha o vendedor.",sem_nome:"Escreva o nome do vendedor.",
-  unauthorized:"Senha do CRM incorreta.",unknown_action:"O Apps Script ainda é a versão antiga. Cole o código novo e publique uma nova versão."};
-const agErr=e=>AG_ERR[e&&e.message]||"Não deu para salvar. Tente de novo.";
-const WDS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-const pad2=n=>String(n).padStart(2,"0");
-const ymdOf=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
-const dOf=s=>{ const [y,m,d]=String(s).split("-").map(Number); return new Date(y,m-1,d); };
-const addD=(d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x; };
-const monOf=d=>{ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); return addD(x,-((x.getDay()+6)%7)); };
-const tMin=t=>{ const [h,m]=String(t||"0:0").split(":").map(Number); return (h||0)*60+(m||0); };
-const mStr=m=>{ m=Math.max(0,Math.min(1439,Math.round(m))); return pad2(Math.floor(m/60))+":"+pad2(m%60); };
-const wdOf=s=>(dOf(s).getDay()+6)%7+1;
-const nowM=()=>{ const n=new Date(); return n.getHours()*60+n.getMinutes(); };
-const agH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ag-h"))||48;
-const agVendName=id=>(AG.vend.find(v=>v.id===id)||{}).nome||"vendedor";
-const agLeadVend=l=>{ const ev=AG.evt.find(e=>e.lead_id===l.id&&e.categoria==="call"&&e.status==="agendada"&&e.data>=todayStr()); const pref=ev?ev.vendedor:ls.get("lt_ag_vend_lead",AG.sel); return AG.vend.find(v=>v.id===pref)?pref:(AG.vend[0]||{}).id; };
-(function(){ const t=new Date(), wd=(t.getDay()+6)%7; AG.week=monOf(t); if(!AG.weekend && wd>=5) AG.week=addD(AG.week,7); })();
-
-// rotina inicial do Yan (usada no modo demonstração; a planilha cria a mesma na primeira vez)
-const AG_SEED=[[1,"Academia","07:20","08:20","treino"],[1,"Almoço","12:00","13:00","pessoal"],[1,"Triathlon","13:00","15:30","treino"],[1,"Teens","17:30","18:30","turma"],[1,"Jiu-jitsu (saída 18h30)","18:30","22:00","treino"],
-  [2,"Israel","07:15","08:15","aluno"],[2,"Almoço","12:00","13:00","pessoal"],[2,"Sobral","18:00","19:00","aluno"],[2,"Jiu-jitsu (saída 19h)","19:00","22:00","treino"],
-  [3,"Academia","07:20","08:20","treino"],[3,"Almoço","12:00","13:00","pessoal"],[3,"Garden","14:00","15:00","turma"],[3,"Carol","16:00","17:00","aluno"],[3,"Kids","21:00","22:00","turma"],
-  [4,"Israel","07:15","08:15","aluno"],[4,"Beginner 6","09:00","10:00","turma"],[4,"Almoço","12:00","13:00","pessoal"],[4,"Juliano","15:00","16:00","aluno"],[4,"Thauan","16:00","17:00","aluno"],[4,"Beginner 2","19:00","20:00","turma"],[4,"Conversation","20:00","21:00","turma"],[4,"Beginner 1","21:00","22:00","turma"],
-  [5,"Academia","07:20","08:20","treino"],[5,"Almoço","12:00","13:00","pessoal"],[5,"Juliane","13:00","14:00","aluno"],[5,"Carol","15:00","16:00","aluno"],[5,"Maycon","20:00","21:00","aluno"],[5,"Kids","21:00","22:00","turma"]];
-const agNewId=p=>p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
-function agDemoLoad(){ try{ const j=JSON.parse(ls.get("lt_demo_agenda","")); if(j&&j.vendedores) return j; }catch(e){}
-  const s={vendedores:[{id:"V1",nome:"Yan",cor:AG_COLORS[0],ativo:"sim"}],rotina:AG_SEED.map((r,i)=>({id:"R"+i,vendedor:"V1",dia_semana:r[0],titulo:r[1],inicio:r[2],fim:r[3],categoria:r[4],pular:[],desde:"",notas:""})),eventos:[]};
-  agDemoSave(s); return s; }
-function agDemoSave(s){ ls.set("lt_demo_agenda",JSON.stringify(s)); }
-function agCheck(tipo,it){ const hm=/^\d{2}:\d{2}$/;
-  if(!it.vendedor) return "sem_vendedor"; if(!it.titulo) return "sem_titulo"; if(!hm.test(it.inicio)||!hm.test(it.fim)) return "hora_invalida";
-  if(it.fim<=it.inicio) return "fim_antes_inicio"; if(it.fim>"22:00") return "depois_22h";
-  if(tipo==="evento" && !/^\d{4}-\d{2}-\d{2}$/.test(it.data||"")) return "data_invalida"; return ""; }
-async function agApi(action,p){
-  if(live()) return post({action,...p});
-  const s=agDemoLoad();
-  if(action==="agenda") return {ok:true,vendedores:s.vendedores.filter(v=>v.ativo!=="nao"),rotina:s.rotina,eventos:s.eventos};
-  if(action==="agenda_save"){ const k=p.tipo==="rotina"?"rotina":"eventos", it={...p.item}, err=agCheck(p.tipo,it); if(err) throw new Error(err);
-    if(!it.id){ it.id=agNewId(p.tipo==="rotina"?"R":"E"); if(p.tipo==="evento") it.criado_em=new Date().toISOString(); s[k].push(it); }
-    else { const i=s[k].findIndex(x=>x.id===it.id); if(i<0) throw new Error("not_found"); s[k][i]={...s[k][i],...it}; }
-    agDemoSave(s); return {ok:true,item:it}; }
-  if(action==="agenda_delete"){ const k=p.tipo==="rotina"?"rotina":"eventos"; s[k]=s[k].filter(x=>x.id!==p.id); agDemoSave(s); return {ok:true}; }
-  if(action==="vendedor_save"){ const it={...p.item}; if(!it.nome||it.nome.length<2) throw new Error("sem_nome");
-    if(!it.id){ it.id=agNewId("V"); it.ativo="sim"; s.vendedores.push(it); } else Object.assign(s.vendedores.find(v=>v.id===it.id)||{},it);
-    agDemoSave(s); return {ok:true,item:it}; }
-  throw new Error("unknown_action");
-}
-async function agLoad(){
-  try{ const j=await agApi("agenda",{});
-    AG.vend=j.vendedores||[]; AG.evt=j.eventos||[];
-    AG.rot=(j.rotina||[]).map(r=>({...r,dia_semana:+r.dia_semana,pular:Array.isArray(r.pular)?r.pular:[]}));
-    AG.loaded=true;
-    if(!AG.vend.find(v=>v.id===AG.sel)) AG.sel=(AG.vend[0]||{}).id||"";
-  }catch(e){ if(tab==="ag") toast(agErr(e)); }
-  agRender(); if(openId) renderDrawer();
-}
-function agItems(vid,ds){ const wd=wdOf(ds);
-  const r=AG.rot.filter(x=>x.vendedor===vid&&x.dia_semana===wd&&!x.pular.includes(ds)&&(!x.desde||x.desde<=ds)).map(x=>({...x,src:"rotina"}));
-  const e=AG.evt.filter(x=>x.vendedor===vid&&x.data===ds).map(x=>({...x,src:"evento"}));
-  return r.concat(e).filter(x=>x.inicio&&x.fim&&tMin(x.fim)>tMin(x.inicio)).sort((a,b)=>tMin(a.inicio)-tMin(b.inicio)||tMin(b.fim)-tMin(a.fim)); }
-function agGaps(vid,ds,min=60){ const t=todayStr(); if(!ds||ds<t) return [];
-  let cur=AG_START*60; if(ds===t) cur=Math.max(cur,Math.ceil(nowM()/15)*15); const out=[];
-  for(const x of agItems(vid,ds)){ const s=tMin(x.inicio); if(s-cur>=min) out.push([cur,s]); cur=Math.max(cur,tMin(x.fim)); }
-  if(AG_END*60-cur>=min) out.push([cur,AG_END*60]); return out; }
-function agLanes(items){ const out=[]; let cl=[], end=-1;
-  const flush=()=>{ const cols=[]; cl.forEach(it=>{ let i=cols.findIndex(e=>e<=tMin(it.inicio)); if(i<0){ i=cols.length; cols.push(0); } cols[i]=tMin(it.fim); it._l=i; }); cl.forEach(it=>it._n=cols.length); out.push(...cl); cl=[]; end=-1; };
-  items.forEach(it=>{ if(cl.length&&tMin(it.inicio)>=end) flush(); cl.push(it); end=Math.max(end,tMin(it.fim)); }); if(cl.length) flush(); return out; }
-const agDays=()=>[...Array(AG.weekend?7:5)].map((_,i)=>addD(AG.week,i));
-const agFmt=d=>d.getDate()+" "+MES[d.getMonth()];
-
-function agRender(){
-  if(tab!=="ag") return;
-  const vid=AG.sel, days=agDays(), today=todayStr();
-  $("agSellers").innerHTML=AG.vend.map(v=>`<button type="button" class="agchip${v.id===vid?" on":""}" data-v="${esc(v.id)}"><i style="background:${/^#[0-9A-Fa-f]{6}$/.test(v.cor)?v.cor:"#08406D"}"></i>${esc(v.nome)}</button>`).join("")
-    +`<button type="button" class="agchip add" id="agVOpen">+ Vendedor</button>`;
-  $("agWeek").textContent=agFmt(days[0])+" – "+agFmt(days[days.length-1]);
-  $("agWeekend").checked=AG.weekend;
-  const H=agH(), total=(AG_END-AG_START)*H, cols=`44px repeat(${days.length},minmax(0,1fr))`;
-  $("agCal").style.setProperty("--nd",days.length);
-  $("agHead").style.gridTemplateColumns=cols; $("agBody").style.gridTemplateColumns=cols;
-  if(!AG.loaded){ $("agHead").innerHTML=""; $("agBody").innerHTML=`<div class="empty" style="grid-column:1/-1;border:0">Carregando agendas…</div>`; $("agFree").innerHTML=""; $("agUp").innerHTML=""; return; }
-  $("agHead").innerHTML='<div class="agdh"></div>'+days.map(d=>{ const ds=ymdOf(d), i=(d.getDay()+6)%7, n=agGaps(vid,ds).reduce((a,g)=>a+Math.floor((g[1]-g[0])/60),0);
-    return `<div class="agdh${ds===today?" today":""}"><small>${WDS[i]}</small><b>${d.getDate()}</b>${ds>=today?`<span class="fc" title="Ligações de 1 h que ainda cabem">${n} livre${n===1?"":"s"}</span>`:""}</div>`; }).join("");
-  let html=`<div class="agtime" style="height:${total}px">`; for(let h=AG_START;h<AG_END;h++) html+=`<div>${h===AG_START?"":pad2(h)+"h"}</div>`; html+="</div>";
-  days.forEach(d=>{ const ds=ymdOf(d);
-    html+=`<div class="agday${ds<today?" past":""}" data-date="${ds}" style="height:${total}px">`;
-    agLanes(agItems(vid,ds)).forEach(it=>{ const s=tMin(it.inicio), e=tMin(it.fim), top=(s-AG_START*60)/60*H, hg=Math.max(18,(e-s)/60*H-2), w=100/it._n;
-      const cat=AG_CATS[it.categoria]?it.categoria:"outro", cls=["agev","c-"+cat]; if(hg<34) cls.push("short"); if(it.status==="feita") cls.push("done"); if(it.status==="sem_resposta") cls.push("noans");
-      const sub=cat==="call"&&it.telefone&&hg>=50?`<span class="s">${esc(it.telefone)}</span>`:(it.notas&&hg>=60?`<span class="s">${esc(it.notas)}</span>`:"");
-      html+=`<button type="button" class="${cls.join(" ")}" data-src="${it.src}" data-id="${esc(it.id)}" data-date="${ds}" style="top:${top}px;height:${hg}px;left:calc(${it._l*w}% + 2px);width:calc(${w}% - 4px)" title="${esc(it.titulo)} · ${esc(it.inicio)}–${esc(it.fim)}"><span class="t">${esc(it.titulo)}</span><span class="h">${esc(it.inicio)}–${esc(it.fim)}</span>${sub}</button>`; });
-    if(ds===today){ const m=nowM(); if(m>=AG_START*60&&m<=AG_END*60) html+=`<div class="agnow" style="top:${(m-AG_START*60)/60*H}px"></div>`; }
-    html+="</div>"; });
-  $("agBody").innerHTML=html;
-  // livres
-  $("agFreeSub").textContent=`Janelas de 1 h ou mais de ${agVendName(vid)}, entre 7h e 22h. Toque para marcar.`;
-  const fr=days.filter(d=>ymdOf(d)>=today).map(d=>{ const ds=ymdOf(d), g=agGaps(vid,ds), i=(d.getDay()+6)%7;
-    return `<div><small>${DIAS[d.getDay()]}, ${agFmt(d)}</small><div class="agchips">${g.length?g.map(x=>`<button type="button" class="agslot" data-date="${ds}" data-m="${x[0]}">${mStr(x[0])}–${mStr(x[1])}</button>`).join(""):`<span class="agnone">Sem janela livre</span>`}</div></div>`; });
-  $("agFree").innerHTML=fr.length?fr.join(""):`<span class="agnone">Esta semana já passou. Avance para a próxima.</span>`;
-  // próximas ligações
-  const nm=mStr(nowM());
-  const up=AG.evt.filter(e=>e.vendedor===vid&&e.categoria==="call"&&(e.data>today||(e.data===today&&e.fim>=nm))).sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio)).slice(0,10);
-  $("agUp").innerHTML=up.length?up.map(e=>{ const d=dOf(e.data), i=(d.getDay()+6)%7;
-    return `<li><button type="button" data-id="${esc(e.id)}" data-date="${esc(e.data)}"><span class="w">${WDS[i]} ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}<br>${esc(e.inicio)}</span><span class="n">${esc(e.titulo)}</span><span class="m">${esc(AG_EST[e.status]||"Agendada")}${e.telefone?" · "+esc(e.telefone):""}</span></button></li>`; }).join("")
-    :`<li class="agnone">Nenhuma ligação marcada com ${esc(agVendName(vid))}.</li>`;
-}
-
-/* grade: clicar, passar o mouse */
-function agSlotMin(col,y){ const r=col.getBoundingClientRect(), m=AG_START*60+(y-r.top)/agH()*60; return Math.max(AG_START*60,Math.min(AG_END*60-60,Math.floor(m/30)*30)); }
-let agHov=null;
-$("agBody").addEventListener("click",e=>{ const b=e.target.closest(".agev"); if(b){ agOpenEdit(b.dataset.src,b.dataset.id,b.dataset.date); return; }
-  const col=e.target.closest(".agday"); if(col) agOpenNew("call",col.dataset.date,agSlotMin(col,e.clientY)); });
-$("agBody").addEventListener("mousemove",e=>{ const col=e.target.closest(".agday");
-  if(!col||e.target.closest(".agev")){ if(agHov){ agHov.remove(); agHov=null; } return; }
-  const m=agSlotMin(col,e.clientY); if(!agHov||agHov.parentNode!==col){ if(agHov) agHov.remove(); agHov=document.createElement("div"); agHov.className="aghover"; col.appendChild(agHov); }
-  agHov.style.top=((m-AG_START*60)/60*agH())+"px"; agHov.style.height=(agH()-2)+"px"; agHov.textContent="+ Ligação "+mStr(m)+"–"+mStr(m+60); });
-$("agBody").addEventListener("mouseleave",()=>{ if(agHov){ agHov.remove(); agHov=null; } });
-$("agFree").addEventListener("click",e=>{ const b=e.target.closest(".agslot"); if(b) agOpenNew("call",b.dataset.date,+b.dataset.m); });
-$("agUp").addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(b) agOpenEdit("evento",b.dataset.id,b.dataset.date); });
-$("agSellers").addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(b){ AG.sel=b.dataset.v; ls.set("lt_ag_vend",AG.sel); agRender(); } else if(e.target.closest("#agVOpen")) agVOpen(); });
-$("agPrev").onclick=()=>{ AG.week=addD(AG.week,-7); agRender(); };
-$("agNext").onclick=()=>{ AG.week=addD(AG.week,7); agRender(); };
-$("agToday").onclick=()=>{ const t=new Date(); AG.week=monOf(t); if(!AG.weekend&&(t.getDay()+6)%7>=5) AG.week=addD(AG.week,7); agRender(); };
-$("agWeekend").onchange=e=>{ AG.weekend=e.target.checked; ls.set("lt_ag_weekend",AG.weekend?"1":"0"); agRender(); };
-const agDefDate=()=>{ const t=todayStr(), d=agDays().find(x=>ymdOf(x)>=t); return ymdOf(d||agDays()[0]); };
-$("agAddCall").onclick=()=>agOpenNew("call",agDefDate(),null);
-$("agAddOther").onclick=()=>agOpenNew("other",agDefDate(),null);
-
-/* formulário de compromisso */
-let AF=null; // {mode,type,src,id,item,date}
-const agLeadLabel=l=>`${l.nome} · ${fmtTel(l.telefone)}`;
-function agSetType(t){ AF.type=t; const call=t==="call";
-  $("agFType").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  $("agFLeadW").hidden=!call; $("agFTelW").hidden=!call; $("agFTitleW").hidden=call; $("agFOtherW").hidden=call;
-  $("agFStatusW").hidden=!call||AF.mode==="new";
-  $("agFT").textContent=AF.mode==="new"?(call?"Nova ligação":"Novo compromisso"):(call?"Ligação":(AF.src==="rotina"?"Compromisso da rotina":"Compromisso"));
-  agFCheck(); }
-function agFillForm(){ $("agFVend").innerHTML=AG.vend.map(v=>`<option value="${esc(v.id)}">${esc(v.nome)}</option>`).join("");
-  $("agLeadList").innerHTML=leads.filter(l=>l.status!=="perdido").map(l=>`<option value="${esc(agLeadLabel(l))}"></option>`).join("");
-  $("agFErr").textContent=""; $("agFConfirm").hidden=true; $("agFSave").disabled=false; }
-function agOpenNew(type,date,min){
-  if(!AG.loaded||!AG.vend.length){ toast(AG.loaded?"Cadastre um vendedor primeiro":"A agenda ainda está carregando"); return; }
-  const vid=AG.sel; AF={mode:"new",src:null,id:null,item:null,leadId:""}; agFillForm();
-  let start=min!=null?min:((agGaps(vid,date)[0]||[9*60])[0]); start=Math.min(start,AG_END*60-60);
-  $("agFVend").value=vid; $("agFLead").value=""; $("agFTitle").value=""; $("agFTel").value=""; $("agFNotes").value=""; $("agFStatus").value="agendada";
-  $("agFDate").value=date; $("agFStart").value=mStr(start); $("agFEnd").value=mStr(start+60); $("agFCat").value="outro";
-  $("agFRepeat").checked=false; $("agFRepeat").disabled=false; $("agFRepeatW").hidden=false; $("agFScopeW").hidden=true; $("agFDel").hidden=true; $("agFSkip").hidden=true; $("agFOpenLead").hidden=true; $("agFLeadHint").hidden=false;
-  $("agModal").hidden=false; agSetType(type); setTimeout(()=>(type==="call"?$("agFLead"):$("agFTitle")).focus(),30);
-}
-function agOpenEdit(src,id,date){
-  const it=(src==="rotina"?AG.rot:AG.evt).find(x=>x.id===id); if(!it) return;
-  AF={mode:"edit",src,id,item:it,leadId:it.lead_id||"",date:src==="rotina"?date:it.data}; agFillForm();
-  const lead=leads.find(l=>l.id===it.lead_id);
-  $("agFVend").value=it.vendedor; $("agFLead").value=lead?agLeadLabel(lead):(it.titulo||""); $("agFTitle").value=it.titulo||"";
-  $("agFTel").value=it.telefone||""; $("agFNotes").value=it.notas||""; $("agFStatus").value=it.status||"agendada";
-  $("agFDate").value=AF.date; $("agFStart").value=it.inicio; $("agFEnd").value=it.fim; $("agFCat").value=it.categoria==="call"?"outro":(it.categoria||"outro");
-  $("agFRepeat").checked=src==="rotina"; $("agFRepeat").disabled=src==="rotina"; $("agFRepeatW").hidden=src==="rotina";
-  $("agFScopeW").hidden=src!=="rotina";
-  if(src==="rotina"){ const d=dOf(AF.date); $("agFScopeDia").textContent=`Só em ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`; agSetScope("dia"); }
-  $("agFDel").hidden=false; $("agFDel").textContent=src==="rotina"?"Excluir da rotina":"Excluir"; $("agFSkip").hidden=src!=="rotina";
-  $("agFOpenLead").hidden=!lead; $("agFLeadHint").hidden=!!lead;
-  $("agModal").hidden=false; agSetType(it.categoria==="call"?"call":"other");
-}
-function agClose(){ $("agModal").hidden=true; AF=null; }
-function agSetScope(s){ if(!AF) return; AF.scope=s;
-  $("agFScope").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
-  const it=AF.item, dia=DIAS[it.dia_semana%7];
-  $("agFScopeHint").textContent = s==="dia"
-    ? `Muda só este dia. Nas outras ${dia}s, “${it.titulo}” continua ${it.inicio}–${it.fim}.`
-    : `Muda “${it.titulo}” em todas as ${dia}s. Mudar a data troca o dia da semana.`;
-  $("agFDel").textContent = s==="dia" ? "Excluir da rotina" : "Excluir da rotina"; }
-$("agFScope").addEventListener("click",e=>{ const b=e.target.closest("[data-s]"); if(b) agSetScope(b.dataset.s); });
-function agFCheck(){ if(!AF) return; const el=$("agFWarn"), ds=$("agFDate").value, s=tMin($("agFStart").value), e=tMin($("agFEnd").value), vid=$("agFVend").value;
-  if(!ds||!(e>s)){ el.hidden=true; return; }
-  const c=agItems(vid,ds).filter(x=>!(x.src===AF.src&&x.id===AF.id)&&tMin(x.inicio)<e&&tMin(x.fim)>s);
-  el.hidden=!c.length; el.textContent=c.length?`Choca com: ${c.map(x=>`${x.titulo} (${x.inicio}–${x.fim})`).join(", ")}. Dá para salvar mesmo assim.`:""; }
-$("agFType").addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(!b||!AF) return; if(AF.mode==="edit"&&AF.src==="rotina"&&b.dataset.t==="call") return; agSetType(b.dataset.t); });
-$("agFCancel").onclick=agClose;
-$("agModal").addEventListener("mousedown",e=>{ if(e.target===$("agModal")) agClose(); });
-$("agFLead").addEventListener("input",()=>{ const l=leads.find(x=>agLeadLabel(x)===$("agFLead").value); AF.leadId=l?l.id:""; if(l){ $("agFTel").value=fmtTel(l.telefone); } $("agFOpenLead").hidden=!l; $("agFLeadHint").hidden=!!l; });
-$("agFOpenLead").onclick=()=>{ const id=AF&&AF.leadId; agClose(); if(id) openLead(id); };
-let agLastStart=null;
-$("agFStart").addEventListener("focus",()=>{ agLastStart=$("agFStart").value; });
-$("agFStart").addEventListener("change",()=>{ const dur=agLastStart?tMin($("agFEnd").value)-tMin(agLastStart):60; $("agFEnd").value=mStr(Math.min(AG_END*60,tMin($("agFStart").value)+(dur>0?dur:60))); agLastStart=$("agFStart").value; agFCheck(); });
-["agFEnd","agFDate","agFVend"].forEach(id=>$(id).addEventListener("change",agFCheck));
-
-function agSyncLead(ev){ const l=leads.find(x=>x.id===ev.lead_id); if(!l) return; const vn=agVendName(ev.vendedor);
-  if(ev.status==="feita"){ if(l.status!=="fechou"&&l.status!=="ligacao") update(l.id,{status:"ligacao",log:`Ligação feita com ${vn}`}); return; }
-  if(ev.status==="agendada" && (l.status!=="call_agendada"||l.proximo_contato!==ev.data||l.horario_call!==ev.inicio))
-    update(l.id,{status:l.status==="fechou"?undefined:"call_agendada",proximo_contato:ev.data,horario_call:ev.inicio,log:`Ligação marcada com ${vn} ${slotText(ev.data,ev.inicio)}`}); }
-
-$("agForm").addEventListener("submit",async e=>{
-  e.preventDefault(); if(!AF) return;
-  const call=AF.type==="call", lead=call?leads.find(l=>l.id===AF.leadId):null;
-  const titulo=(call?(lead?lead.nome:$("agFLead").value.split(" · ")[0]):$("agFTitle").value).trim();
-  const base={vendedor:$("agFVend").value,titulo,inicio:$("agFStart").value,fim:$("agFEnd").value,notas:$("agFNotes").value.trim()};
-  const onlyDay=AF.src==="rotina"&&AF.scope==="dia";
-  const asEvent=call||onlyDay||(AF.src!=="rotina"&&!$("agFRepeat").checked);
-  const err=agCheck(asEvent?"evento":"rotina",{...base,data:$("agFDate").value});
-  if(err){ $("agFErr").textContent=AG_ERR[err]; return; }
-  $("agFSave").disabled=true; $("agFErr").textContent="";
-  try{
-    if(onlyDay){
-      // tira o compromisso fixo só deste dia e coloca a versão ajustada no lugar
-      const pular=[...new Set([...(AF.item.pular||[]),AF.date])].filter(d=>d>=ymdOf(addD(new Date(),-60)));
-      await agApi("agenda_save",{tipo:"rotina",item:{...AF.item,pular}});
-      await agApi("agenda_save",{tipo:"evento",item:{...base,data:$("agFDate").value,categoria:$("agFCat").value,lead_id:"",telefone:"",status:"agendada"}});
-      const d=dOf(AF.date); toast(`Alterado só em ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`);
-    } else if(asEvent){
-      const item={...(AF.src==="evento"?AF.item:{}),...base,data:$("agFDate").value,categoria:call?"call":$("agFCat").value,
-        lead_id:call?(AF.leadId||""):"",telefone:call?$("agFTel").value.trim():"",status:call?(AF.mode==="new"?"agendada":$("agFStatus").value):""};
-      const j=await agApi("agenda_save",{tipo:"evento",item});
-      if(call && item.lead_id) agSyncLead({...item,...(j.item||{})});
-      toast(call?"Ligação salva na agenda de "+agVendName(item.vendedor):"Compromisso salvo");
-    } else {
-      const item={...(AF.src==="rotina"?AF.item:{pular:[],desde:$("agFDate").value}),...base,dia_semana:wdOf($("agFDate").value),categoria:$("agFCat").value};
-      await agApi("agenda_save",{tipo:"rotina",item});
-      if(AF.src==="evento") await agApi("agenda_delete",{tipo:"evento",id:AF.id});
-      toast("Rotina atualizada");
-    }
-    agClose(); agLoad();
-  }catch(x){ $("agFSave").disabled=false; $("agFErr").textContent=agErr(x); }
-});
-function agConfirm(text,label,fn){ const b=$("agFConfirm"); b.hidden=false; b.innerHTML="";
-  const p=document.createElement("span"); p.textContent=text;
-  const y=document.createElement("button"); y.type="button"; y.className="btn pri sm"; y.textContent=label;
-  const n=document.createElement("button"); n.type="button"; n.className="btn sm"; n.textContent="Voltar";
-  y.onclick=async()=>{ y.disabled=true; try{ await fn(); agClose(); agLoad(); }catch(e){ y.disabled=false; $("agFErr").textContent=agErr(e); } };
-  n.onclick=()=>{ b.hidden=true; }; b.append(p,y,n); }
-$("agFDel").onclick=()=>{ if(!AF) return; const it=AF.item;
-  if(AF.src==="rotina") agConfirm(`Tirar “${it.titulo}” de todas as ${DIAS[it.dia_semana%7]}s?`,"Excluir da rotina",async()=>{ await agApi("agenda_delete",{tipo:"rotina",id:AF.id}); toast("Removido da rotina"); });
-  else agConfirm(`Excluir “${it.titulo}” da agenda?`,"Excluir",async()=>{ await agApi("agenda_delete",{tipo:"evento",id:AF.id}); toast("Excluído"); }); };
-$("agFSkip").onclick=async()=>{ if(!AF||AF.src!=="rotina") return;
-  const lim=ymdOf(addD(new Date(),-60)), pular=[...new Set([...(AF.item.pular||[]),AF.date])].filter(d=>d>=lim);
-  try{ await agApi("agenda_save",{tipo:"rotina",item:{...AF.item,pular}}); toast("Liberado só neste dia"); agClose(); agLoad(); }catch(e){ $("agFErr").textContent=agErr(e); } };
-
-// marcar pela ficha do lead
-async function agBookFromLead(l,vid,dia,hora){
-  ls.set("lt_ag_vend_lead",vid);
-  const ini=tMin(hora), fim=ini+60, vn=agVendName(vid);
-  const ex=AG.evt.find(e=>e.lead_id===l.id&&e.categoria==="call"&&e.status==="agendada"&&e.data>=todayStr());
-  const item={...(ex||{}),vendedor:vid,data:dia,inicio:mStr(ini),fim:mStr(fim),titulo:l.nome,categoria:"call",lead_id:l.id,telefone:fmtTel(l.telefone),status:"agendada"};
-  const clash=agItems(vid,dia).filter(x=>!(ex&&x.src==="evento"&&x.id===ex.id)&&tMin(x.inicio)<fim&&tMin(x.fim)>ini);
-  try{ await agApi("agenda_save",{tipo:"evento",item}); await agLoad();
-    toast(clash.length?`Na agenda de ${vn}, mas choca com ${clash[0].titulo}`:`Na agenda de ${vn}: ${slotShort(dia,item.inicio)}`); }
-  catch(e){ toast(agErr(e)); }
-}
-
-/* vendedores */
-function agVRender(){ $("agVList").innerHTML=AG.vend.map(v=>`<li><i style="background:${/^#[0-9A-Fa-f]{6}$/.test(v.cor)?v.cor:"#08406D"}"></i><span>${esc(v.nome)}</span><button type="button" class="btn sm" data-rm="${esc(v.id)}">Remover</button></li>`).join("")||`<li><span class="agnone">Nenhum vendedor ainda.</span></li>`; }
-function agVOpen(){ agVRender(); $("agVName").value=""; $("agVMsg").textContent=""; $("agVModal").hidden=false; setTimeout(()=>$("agVName").focus(),30); }
-$("agVClose").onclick=()=>$("agVModal").hidden=true;
-$("agVAdd").onclick=async()=>{ const nome=$("agVName").value.trim(); if(nome.length<2){ $("agVMsg").className="msg err"; $("agVMsg").textContent="Escreva o nome do vendedor."; return; }
-  const cor=AG_COLORS[AG.vend.length%AG_COLORS.length];
-  try{ const j=await agApi("vendedor_save",{item:{nome,cor}}); await agLoad(); if(j.item) { AG.sel=j.item.id; ls.set("lt_ag_vend",AG.sel); } agRender(); agVRender(); $("agVName").value=""; $("agVMsg").className="msg ok"; $("agVMsg").textContent=nome+" adicionado. A agenda dele começa vazia: use “+ Compromisso” com “Repete toda semana” para montar a rotina."; }
-  catch(e){ $("agVMsg").className="msg err"; $("agVMsg").textContent=agErr(e); } };
-$("agVName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("agVAdd").click(); });
-$("agVList").addEventListener("click",async e=>{ const b=e.target.closest("[data-rm]"); if(!b) return;
-  if(b.dataset.ok!=="1"){ b.dataset.ok="1"; b.textContent="Confirmar"; b.style.color="var(--hot)"; return; }
-  const v=AG.vend.find(x=>x.id===b.dataset.rm); if(!v) return;
-  try{ await agApi("vendedor_save",{item:{...v,ativo:"nao"}}); await agLoad(); agVRender(); toast(v.nome+" removido"); }catch(x){ toast(agErr(x)); } });
-
-/* abas */
-let tab=location.hash==="#agendas"?"ag":ls.get("lt_tab","leads");
-function setTab(t){ tab=t; ls.set("lt_tab",t); $("pgLeads").hidden=t!=="leads"; $("pgAg").hidden=t!=="ag";
-  $("tabLeads").classList.toggle("on",t==="leads"); $("tabAg").classList.toggle("on",t==="ag");
-  $("tabLeads").setAttribute("aria-selected",t==="leads"); $("tabAg").setAttribute("aria-selected",t==="ag");
-  if(t==="ag") agRender(); }
-$("tabLeads").onclick=()=>setTab("leads"); $("tabAg").onclick=()=>setTab("ag");
-window.addEventListener("resize",()=>{ clearTimeout(agRender._t); agRender._t=setTimeout(agRender,150); });
-
 /* ---------------- eventos ---------------- */
 ["q","fTemp","fInv","fObj","fProg","fTurno"].forEach(id=>$(id).addEventListener("input",render));
 $("vBoard").onclick=()=>{ view="board"; ls.set("lt_view",view); render(); };
 $("vList").onclick=()=>{ view="list"; ls.set("lt_view",view); render(); };
-$("refresh").onclick=()=>{ load(); agLoad(); toast("Atualizando…"); };
+$("refresh").onclick=()=>{ load(); toast("Atualizando‚Ä¶"); };
 $("scrim").onclick=closeLead;
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("cfg").hidden) $("cfg").hidden=true; else if(!$("agModal").hidden) agClose(); else if(!$("agVModal").hidden) $("agVModal").hidden=true; else closeLead(); } });
-window.addEventListener("storage",e=>{ if(e.key==="lt_demo_leads" && !live()){ leads=demoLoad(); render(); } if(e.key==="lt_demo_agenda" && !live()) agLoad(); });
-setInterval(()=>{ if(live() && document.visibilityState==="visible" && !openId) load(); if(document.visibilityState==="visible" && $("agModal").hidden && (live()||tab==="ag")) agLoad(); }, 60000);
-setTab(tab);
-load(); agLoad();
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!$("cfg").hidden) $("cfg").hidden=true; else closeLead(); } });
+window.addEventListener("storage",e=>{ if(e.key==="lt_demo_leads" && !live()){ leads=demoLoad(); render(); } });
+setInterval(()=>{ if(live() && document.visibilityState==="visible" && !openId) load(); }, 60000);
+load();
 </script>
 </body>
 </html>
