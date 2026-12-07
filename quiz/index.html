@@ -142,15 +142,15 @@ const QUIZ = [
       {v:"parei", l:"Fiz curso, mas parei", s:"Comecei e não continuei"},
       {v:"travado", l:"Estudei bastante, mas travo pra falar", s:"Entendo, mas não sai"},
       {v:"estudando", l:"Estou estudando agora", s:"Quero acelerar"} ] },
-  { id:"idade", type:"choice", eyebrow:"Sobre você", title:"Qual a sua idade?",
-    options:[ {v:"menos18", l:"Menos de 18"}, {v:"18a24", l:"18 a 24"}, {v:"25a34", l:"25 a 34"}, {v:"35a44", l:"35 a 44"}, {v:"45mais", l:"45 ou mais"} ] },
+  { id:"idade", type:"text", numeric:true, eyebrow:"Sobre você", title:"Quantos anos você tem?", placeholder:"Ex.: 29",
+    validate:v=>{ const n=+String(v).replace(/\D/g,""); return /^\d{1,2}$/.test(String(v).trim()) && n>=8 && n<=90 ? "" : "Digite só a sua idade em números, ex.: 29."; } },
   { id:"profissao", type:"text", eyebrow:"Sobre você", title:"Qual é a sua profissão?", placeholder:"Ex.: enfermeira, dev, vendedor…",
     chips:["Estudante","Empresário(a)","Área da saúde","Tecnologia","Vendas","Professor(a)"],
     validate:v=> v.trim().length>=2 ? "" : "Conta pra gente o que você faz." },
   { id:"disponibilidade", type:"choice", eyebrow:"Sua rotina", title:"Quanto tempo por dia você consegue dedicar ao inglês?",
     options:[ {v:"ate15", l:"Até 15 minutos"}, {v:"15a30", l:"De 15 a 30 minutos"}, {v:"30a60", l:"De 30 minutos a 1 hora"}, {v:"mais60", l:"Mais de 1 hora"} ] },
   { id:"investimento", type:"choice", eyebrow:"Investimento", title:"Quanto você está disposto(a) a investir no seu inglês?",
-    options:[ {v:"300a500", l:"De R$ 300 a R$ 500 por mês"}, {v:"500a800", l:"De R$ 500 a R$ 800 por mês"}, {v:"destravar", l:"Quanto for preciso", s:"Quero destravar rápido"} ] },
+    options:[ {v:"300a500", l:"De R$ 300 a R$ 500 por mês", s:"Acompanhamento em grupos reduzidos"}, {v:"500a800", l:"De R$ 500 a R$ 800 por mês", s:"Acompanhamento individual"} ] },
   { id:"turno_call", type:"choice", eyebrow:"Último passo", title:"Qual o melhor turno pra marcarmos uma ligação e te entregar <em>seu plano e sua oferta?</em>", sub:()=> isBR()?"":"No horário do país onde você está.",
     options:[ {v:"manha", l:"Manhã", s:"Das 8h às 12h"}, {v:"tarde", l:"Tarde", s:"Das 12h às 18h"}, {v:"noite", l:"Noite", s:"Das 18h às 21h"} ] }
 ];
@@ -161,7 +161,7 @@ const PERFIS = {
   intercambio:{nome:"Intercambista", frase:"Inglês pra viver e estudar fora com confiança."},
   diferencial:{nome:"Diferencial", frase:"Inglês que te coloca na frente dos outros."}
 };
-const LABEL = {}; QUIZ.forEach(q=>q.options&&q.options.forEach(o=>LABEL[q.id+":"+o.v]=o.l));
+const LABEL = {}; QUIZ.forEach(q=>q.options&&q.options.forEach(o=>LABEL[q.id+":"+o.v]= q.id==="investimento"&&o.s ? `${o.l} (${o.s.replace("Acompanhamento ","")})` : o.l));
 
 /* ---------- estado ---------- */
 // telas: contato → diagnóstico (6) → [nunca estudou: final-call] | [já estudou: final-teste (link Flexge)]
@@ -190,7 +190,7 @@ if(!CONFIG.API_URL) document.getElementById("demo").hidden=false;
 
 /* ---------- salvamento (lead criado no 1º passo e completado a cada etapa) ---------- */
 function score(a){
-  const inv={ "300a500":2, "500a800":4, "destravar":6 }[a.investimento]||0;
+  const inv={ "300a500":3, "500a800":6 }[a.investimento]||0;
   const disp={ ate15:0, "15a30":1, "30a60":2, mais60:3 }[a.disponibilidade]||0;
   const obj=(a.objetivo==="trabalho"||a.objetivo==="intercambio")?1:0;
   const s=Math.min(10, inv+disp+obj);
@@ -198,7 +198,8 @@ function score(a){
 }
 function payload(progresso){
   const a=S.a, d={ nome:a.nome.trim(), telefone:telFull(), pais:pais()[1]==="Outro país"?"Outro (+"+ddi()+")":pais()[1], origem, progresso };
-  ["idade","ja_estudou","disponibilidade","investimento","objetivo","turno_call"].forEach(k=>{ if(a[k]) d[k]=LABEL[k+":"+a[k]]; });
+  ["ja_estudou","disponibilidade","investimento","objetivo","turno_call"].forEach(k=>{ if(a[k]) d[k]=LABEL[k+":"+a[k]]; });
+  if(/^\d{1,2}$/.test(String(a.idade||"").trim())) d.idade=String(a.idade).trim(); // idade exata, em anos
   if(a.profissao) d.profissao=a.profissao.trim();
   if(a.objetivo) d.perfil=PERFIS[a.objetivo].nome;
   if(a.ja_estudou) d.precisa_teste = precisaTeste()?"sim":"nao";
@@ -290,7 +291,7 @@ function renderQuiz(){
     html += `<div class="opts" role="radiogroup">` + q.options.map((o,k)=>
       `<button class="opt${S.a[q.id]===o.v?" sel":""}" role="radio" aria-checked="${S.a[q.id]===o.v}" data-v="${o.v}"><span class="k">${String.fromCharCode(65+k)}</span><span class="t">${o.l}${o.s?`<small>${o.s}</small>`:""}</span></button>`).join("") + `</div>`;
   } else {
-    html += `<div class="field"><input id="f_txt" type="text" placeholder="${q.placeholder}" maxlength="60" value="${esc(S.a[q.id]||"")}"><div class="hint" id="hint"></div></div>`;
+    html += `<div class="field"><input id="f_txt" type="text"${q.numeric?' inputmode="numeric" autocomplete="off" style="max-width:160px"':""} placeholder="${q.placeholder}" maxlength="${q.numeric?2:60}" value="${esc(S.a[q.id]||"")}"><div class="hint" id="hint"></div></div>`;
     if(q.chips) html += `<div class="chips">${q.chips.map(c=>`<button class="chip" type="button">${c}</button>`).join("")}</div>`;
     html += `<button class="cta" id="next">Continuar →</button>`;
   }
