@@ -162,6 +162,18 @@ textarea{min-height:90px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:60}
 .banner{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .banner p{margin:0;flex:1 1 260px}
+/* Prazo de decisão: aviso forte no topo + caixa na ficha */
+.dueban{border:2px solid var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--panel));border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;animation:duepulse 2.4s ease-in-out 3}
+.dueban h3{margin:0;font-size:16px;color:var(--hot);display:flex;gap:8px;align-items:center}
+.dueban ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dueban li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.dueban li span{flex:1 1 240px}
+@keyframes duepulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--hot) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.dueban{animation:none}}
+.prazobox{border:1px solid color-mix(in srgb,var(--hot) 40%,var(--line));background:color-mix(in srgb,var(--hot) 6%,transparent);border-radius:12px;padding:12px}
+.prazobox.due{border:2px solid var(--hot);background:color-mix(in srgb,var(--hot) 12%,transparent)}
+.prazobox .duemsg{margin:0 0 8px;font-weight:700;color:var(--hot)}
+.tag.prazo{background:color-mix(in srgb,var(--hot) 12%,transparent);color:var(--hot);font-weight:600}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:40px 20px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--fg);font:600 22px var(--display);margin-bottom:6px}
 @media (max-width:640px){.top .lbl{display:none}.col{max-height:none}}
@@ -265,6 +277,8 @@ textarea{min-height:90px;resize:vertical}
     <button class="btn" id="seed">Carregar exemplos</button>
     <button class="btn pri" id="openCfg2">Conectar planilha</button>
   </div>
+
+  <section class="dueban" id="dueBan" hidden></section>
 
   <section class="kpis" id="kpis"></section>
 
@@ -463,6 +477,8 @@ function applyUpdate(o,f){
   if(typeof f.notas==="string") o.notas=f.notas;
   if(typeof f.proximo_contato==="string") o.proximo_contato=f.proximo_contato;
   if(typeof f.horario_call==="string") o.horario_call=f.horario_call;
+  if(typeof f.prazo==="string") o.prazo=f.prazo;
+  if(typeof f.prazo_lembrete==="string") o.prazo_lembrete=f.prazo_lembrete;
   if(f.log){ o.historico.push({t:now,txt:f.log}); o.ultimo_contato=now; }
   return o;
 }
@@ -490,6 +506,7 @@ function prog(l){
   if(p==="teste_aberto") return {k:"teste_aberto", txt:"Abriu o teste: aguardando nível", cls:"mid"};
   return {k:"falta_teste", txt:"Falta o teste", cls:"mid"};
 }
+const idadeTxt = l => /^\d{1,2}$/.test(String(l.idade||"").trim()) ? l.idade+" anos" : (l.idade||"");
 const tempOf = l => l.temperatura || (l.progresso==="manual" ? "" : "Incompleto");
 
 /* ---------------- filtros ---------------- */
@@ -510,7 +527,19 @@ function filtered(){
 }
 function fillSelect(id,vals){ const s=$(id), cur=s.value, first=s.options[0].outerHTML;
   s.innerHTML=first+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option${v===cur?" selected":""}>${esc(v)}</option>`).join(""); }
+/* prazo de decisão de quem está pensando */
+const addDays=(dia,n)=>{ const d=new Date(dia+"T12:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const prazoAtivo = l => l.status==="ligacao" && /^\d{4}-\d{2}-\d{2}$/.test(l.prazo||"");
+// lembrete: a partir de 1 dia antes do prazo, até ser enviado
+const prazoDue = l => prazoAtivo(l) && todayStr()>=addDays(l.prazo,-1) && l.prazo_lembrete!==l.prazo;
+const prazoVenceu = l => prazoAtivo(l) && todayStr()>l.prazo;
+function prazoQuando(l){ const t=todayStr(); if(l.prazo===t) return "hoje"; if(l.prazo===addDays(t,1)) return "amanhã"; if(l.prazo<t){ const n=Math.round((new Date(t+"T12:00:00")-new Date(l.prazo+"T12:00:00"))/864e5); return n===1?"ontem":`há ${n} dias`; } return slotShort(l.prazo,""); }
+function prazoMsg(l){ const t=todayStr(), nome=(l.nome||"").split(" ")[0];
+  const quando = l.prazo<t ? `o prazo que combinamos pra você decidir sobre as aulas era ${l.prazo.slice(8,10)}/${l.prazo.slice(5,7)}`
+    : `${l.prazo===t?"hoje":l.prazo===addDays(t,1)?"amanhã":slotText(l.prazo,"")} é o dia que combinamos pra você decidir sobre as aulas`;
+  return `Oi, ${nome}! Tudo bem? Passando pra lembrar que ${quando}. Ficou alguma dúvida que eu possa te ajudar? Posso garantir sua vaga?`; }
 function needsFollow(l){
+  if(prazoDue(l)) return true;
   if(l.status==="contrato"||l.status==="perdido") return false;
   if(l.status==="fechou") return !!(l.proximo_contato && l.proximo_contato<=todayStr());
   if(l.proximo_contato && l.proximo_contato<=todayStr()) return true;
@@ -519,6 +548,8 @@ function needsFollow(l){
   return false;
 }
 function followText(l){
+  if(prazoDue(l)) return l.prazo<todayStr() ? `Prazo venceu ${prazoQuando(l)}: mandar mensagem` : `Prazo ${prazoQuando(l)}: mandar lembrete`;
+  if(prazoVenceu(l)) return "Prazo passou: registrar a decisão";
   if(l.status==="contrato"||l.status==="perdido") return "";
   if(l.status==="fechou") return l.proximo_contato && l.proximo_contato<=todayStr() ? "Cobrar contrato hoje" : "";
   if(l.status==="call_agendada" && l.proximo_contato){ if(l.proximo_contato===todayStr()) return "Ligação hoje"+(l.horario_call?" às "+slotText("",l.horario_call).replace("às ",""):""); if(l.proximo_contato<todayStr()) return "Ligação passou: registrar resultado"; return ""; }
@@ -533,13 +564,22 @@ function render(){
   $("mode").textContent = live()?"Conectado":"Demo"; $("mode").classList.toggle("live",live());
   $("demoBanner").hidden = live();
   fillSelect("fInv",leads.map(l=>l.investimento)); fillSelect("fObj",leads.map(l=>l.objetivo));
-  renderKpis();
+  renderKpis(); renderDue();
   $("vBoard").classList.toggle("on",view==="board"); $("vList").classList.toggle("on",view==="list");
   const list=filtered();
   if(!leads.length){
     $("view").innerHTML=`<div class="empty"><b>Nenhum lead ainda</b>Assim que alguém deixar nome e WhatsApp no diagnóstico, aparece aqui como “Novo”, mesmo que não termine.${live()?"":" No modo demonstração, clique em “Carregar exemplos” para ver como funciona."}</div>`;
   } else view==="board"?renderBoard(list):renderList(list);
   if(openId) renderDrawer();
+}
+function renderDue(){
+  const due=leads.filter(prazoDue).sort((a,b)=>a.prazo.localeCompare(b.prazo)), b=$("dueBan");
+  b.hidden=!due.length; if(!due.length){ b.innerHTML=""; return; }
+  b.innerHTML=`<h3>⏰ ${due.length>1?due.length+" leads com prazo de decisão chegando":"Prazo de decisão chegando"}</h3>
+    <ul>${due.map(l=>`<li><span><b>${esc(l.nome)}</b> ${l.prazo<todayStr()?`tinha prazo <b>${esc(prazoQuando(l))}</b> e ainda não recebeu mensagem.`:`decide <b>${esc(prazoQuando(l))}</b>. Mande uma mensagem lembrando e perguntando se ficou alguma dúvida.`}</span>
+      <a class="btn wa sm" href="${esc(waHref(l,prazoMsg(l)))}" target="_blank" rel="noopener" data-due="${esc(l.id)}">Enviar lembrete</a><button class="btn sm" data-open="${esc(l.id)}">Abrir ficha</button></li>`).join("")}</ul>`;
+  b.querySelectorAll("[data-due]").forEach(a=>a.addEventListener("click",()=>{ const l=leads.find(x=>x.id===a.dataset.due); if(l) setTimeout(()=>update(l.id,{prazo_lembrete:l.prazo,log:"Lembrete do prazo enviado no WhatsApp"}),0); }));
+  b.querySelectorAll("[data-open]").forEach(x=>x.onclick=()=>{ openLead(x.dataset.open); setTimeout(()=>$("dPrazoBox")?.scrollIntoView({block:"center"}),50); });
 }
 function renderKpis(){
   const c=id=>leads.filter(l=>l.status===id).length;
@@ -567,7 +607,7 @@ function cardHTML(l){
   const f=followText(l), d=daysSince(l.criado_em);
   return `<div class="card" draggable="true" data-id="${esc(l.id)}" tabindex="0">
     <div class="r1"><span class="nm">${esc(l.nome)}</span><span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}</span></div>
-    ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked sm">📞 ${esc(slotShort(l.proximo_contato,l.horario_call))}</div>`:""}<div class="tags"><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span>${isBRtel(l.telefone)?"":`<span class="tag">🌍 ${esc(l.pais||"Exterior")}</span>`}</div>
+    ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked sm">📞 ${esc(slotShort(l.proximo_contato,l.horario_call))}</div>`:""}${prazoAtivo(l)?`<div class="tags"><span class="tag prazo">⏳ Decide até ${esc(slotShort(l.prazo,""))}</span></div>`:""}<div class="tags"><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span>${isBRtel(l.telefone)?"":`<span class="tag">🌍 ${esc(l.pais||"Exterior")}</span>`}</div>
     ${l.objetivo?`<div class="meta">${esc(l.objetivo)}${l.profissao?` · ${esc(l.profissao)}`:""}</div>`:""}
     ${l.investimento?`<div class="tags">${l.turno_call?`<span class="tag call">📞 Ligar de ${esc(l.turno_call.toLowerCase())}</span>`:""}<span class="tag">💰 ${esc(l.investimento)}</span></div>`:""}
     <div class="meta">${f?`<span class="flag">● ${esc(f)}</span>`:(d===0?"Entrou hoje":`Entrou há ${d}d`)}</div>
@@ -597,7 +637,7 @@ function renderList(list){
   ${rows.map(l=>{ const s=ST[l.status]||ST.novo, f=followText(l); return `<tr data-id="${esc(l.id)}">
     <td><b>${esc(l.nome)}</b>${f?` <span class="flag">● ${esc(f)}</span>`:""}</td><td class="num">${esc(fmtTel(l.telefone))}</td>
     <td><span class="st"><span class="dot" style="background:${s.c}"></span>${s.l}</span></td><td><span class="pg ${prog(l).cls}">${esc(prog(l).txt)}</span></td><td>${esc(l.turno_call||"—")}</td><td><span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}</span></td>
-    <td>${esc(l.objetivo)}</td><td>${esc(l.investimento)}</td><td>${esc(l.disponibilidade)}</td><td>${esc(l.idade)}</td><td>${esc(l.profissao)}</td>
+    <td>${esc(l.objetivo)}</td><td>${esc(l.investimento)}</td><td>${esc(l.disponibilidade)}</td><td>${esc(idadeTxt(l))}</td><td>${esc(l.profissao)}</td>
     <td class="num">${fmtDate(l.criado_em)}</td><td class="num">${fmtDate(l.ultimo_contato)}</td></tr>`; }).join("")}
   </tbody></table></div>${rows.length?"":`<div class="empty" style="margin-top:10px">Nenhum lead com esses filtros.</div>`}`;
   $("view").querySelectorAll("tbody tr").forEach(r=>r.addEventListener("click",()=>openLead(r.dataset.id)));
@@ -627,13 +667,23 @@ function openLead(id){ openId=id; $("scrim").hidden=false; $("drawer").hidden=fa
 function closeLead(){ openId=null; $("scrim").hidden=true; $("drawer").hidden=true; }
 function renderDrawer(){
   const l=leads.find(x=>x.id===openId); if(!l) return closeLead();
-  const notasFocused = document.activeElement && ["dNotas","dMsg","dDia","dHora","dVend"].includes(document.activeElement.id);
+  const notasFocused = document.activeElement && ["dNotas","dMsg","dDia","dHora","dVend","dPrazoMsg"].includes(document.activeElement.id);
   if(notasFocused && $("drawer").dataset.id===l.id) return; // não apaga o que está sendo digitado
   $("drawer").dataset.id=l.id;
   $("drawer").innerHTML=`
     <div class="dh"><div><h2>${esc(l.nome)}</h2><div class="sub">${isBRtel(l.telefone)?"":`🌍 ${esc(l.pais||"Exterior")} · `}${esc(fmtTel(l.telefone))} · <span class="temp ${esc(tempOf(l))}">${esc(tempOf(l))}${l.temperatura?` · ${l.score}/10`:""}</span></div></div>
       <button class="x" id="dClose" aria-label="Fechar">×</button></div>
     <div class="db">
+      ${l.status==="ligacao"?`<div class="sec"><h4>Prazo para decidir</h4><div class="prazobox${prazoDue(l)?" due":""}" id="dPrazoBox">
+        ${prazoDue(l)?`<p class="duemsg">⏰ ${l.prazo<todayStr()?`O prazo venceu ${esc(prazoQuando(l))}`:`O prazo é ${esc(prazoQuando(l))}`}: mande a mensagem lembrando.</p>`
+          :prazoVenceu(l)?`<p class="duemsg">O prazo passou. Registre a decisão: Fechou, Perdido ou um prazo novo.</p>`
+          :l.prazo&&l.prazo_lembrete===l.prazo?`<p class="hintline" style="margin-top:0">✓ Lembrete enviado.</p>`:""}
+        <div class="row slotrow"><label>Decide até<input type="date" id="dPrazo" value="${esc(l.prazo||"")}"></label>
+          <span class="quick"><button class="btn sm" data-pz="3">+3 dias</button><button class="btn sm" data-pz="7">+7 dias</button><button class="btn sm" data-pz="15">+15 dias</button></span></div>
+        <p class="hintline">Um dia antes do prazo aparece um aviso no topo do CRM para você mandar a mensagem.</p>
+        ${prazoDue(l)?`<textarea id="dPrazoMsg" class="msgbox" aria-label="Mensagem de lembrete"></textarea>
+        <div class="actions" style="margin-top:8px"><a class="btn wa" id="dPrazoWa" href="#" target="_blank" rel="noopener">Enviar lembrete no WhatsApp</a><button class="btn" id="dPrazoDone">Já mandei</button></div>`:""}
+      </div></div>`:""}
       <div class="sec"><h4>Marcar a ligação pelo WhatsApp</h4>
         ${l.status==="call_agendada"&&l.proximo_contato?`<div class="booked">📞 Ligação marcada: <b>${esc(slotText(l.proximo_contato,l.horario_call))}</b></div>`:""}
         <div class="row slotrow">${AG.vend.length?`<label>Com quem<select id="dVend">${AG.vend.map(v=>`<option value="${esc(v.id)}"${v.id===agLeadVend(l)?" selected":""}>${esc(v.nome)}</option>`).join("")}</select></label>`:""}<label>Dia<input type="date" id="dDia" value="${esc(l.proximo_contato)}"></label><label>Hora<input type="time" id="dHora" step="900" value="${esc(l.horario_call||"")}"></label>
@@ -658,7 +708,7 @@ function renderDrawer(){
       <div class="sec"><h4>Para a call de vendas</h4><div class="callbox"><div><span>Melhor turno p/ ligar</span><b>${esc(l.turno_call||"—")}${l.turno_call&&!isBRtel(l.telefone)?" (horário local)":""}</b></div><div><span>Disposto a investir</span><b>${esc(l.investimento||"—")}</b></div><div><span>Nível de inglês</span>${prog(l).k==="direto"&&!l.nivel?`<b>Nunca estudou</b>`:`<select id="dNivel" aria-label="Nível do teste" style="background:transparent;border:0;padding:0;font-weight:700;font-size:14px;color:var(--fg)"><option value="">${l.nivel?"—":"Registrar nível…"}</option>${["Iniciante","A1","A2","B1","B2","C1","C2"].map(n=>`<option${l.nivel===n?" selected":""}>${n}</option>`).join("")}</select>`}</div><div><span>Tempo por dia</span><b>${esc(l.disponibilidade||"—")}</b></div><div><span>Perfil</span><b>${esc(l.perfil||"—")}</b></div></div></div>
       <div class="sec"><h4>Respostas do diagnóstico</h4><dl class="ans">
         <dt>Objetivo</dt><dd>${esc(l.objetivo)}</dd><dt>Já estudou</dt><dd>${esc(l.ja_estudou)}</dd>
-        <dt>Idade</dt><dd>${esc(l.idade)}</dd><dt>Profissão</dt><dd>${esc(l.profissao)}</dd>
+        <dt>Idade</dt><dd>${esc(idadeTxt(l))}</dd><dt>Profissão</dt><dd>${esc(l.profissao)}</dd>
         <dt>Tempo por dia</dt><dd>${esc(l.disponibilidade)}</dd><dt>Investimento</dt><dd>${esc(l.investimento)}</dd><dt>Turno da ligação</dt><dd>${esc(l.turno_call||"—")}</dd>
         <dt>País</dt><dd>${esc(l.pais||(isBRtel(l.telefone)?"Brasil":"—"))}</dd><dt>Origem</dt><dd>${esc(l.origem||"bio")}</dd><dt>Entrou em</dt><dd>${fmtDate(l.criado_em)}</dd>
       </dl></div>
@@ -667,6 +717,17 @@ function renderDrawer(){
       <div class="sec"><h4>Histórico</h4><ul class="tl">${(l.historico||[]).slice().reverse().map(h=>`<li><time>${fmtDate(h.t)}</time><span>${esc(h.txt)}</span></li>`).join("")}</ul></div>
     </div>`;
   $("dClose").onclick=closeLead;
+  const dPrazo=$("dPrazo");
+  if(dPrazo){
+    const setPrazo=v=>{ if(v===(l.prazo||"")) return; update(l.id,{prazo:v,log:v?"Prazo para decidir: "+slotShort(v,""):"Prazo removido"}); toast(v?"Prazo: "+slotShort(v,""):"Prazo removido"); };
+    dPrazo.onchange=()=>{ dPrazo.blur(); setPrazo(dPrazo.value); };
+    $("drawer").querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>setPrazo(addDays(todayStr(),+b.dataset.pz)));
+    const pm=$("dPrazoMsg");
+    if(pm){ pm.value=prazoMsg(l); const sync=()=>{ $("dPrazoWa").href=waHref(l,pm.value); }; pm.oninput=sync; sync();
+      const done=()=>setTimeout(()=>update(l.id,{prazo_lembrete:l.prazo,log:"Lembrete do prazo enviado no WhatsApp"}),0);
+      $("dPrazoWa").addEventListener("click",()=>{ sync(); done(); });
+      $("dPrazoDone").onclick=()=>{ done(); toast("Lembrete registrado"); }; }
+  }
   const dDia=$("dDia"), dHora=$("dHora"), dMsg=$("dMsg"), dWa=$("dWa");
   const draft=msgDraft[l.id];
   dMsg.value = draft ? draft.text : buildMsg(l,dDia.value,dHora.value);
@@ -697,7 +758,7 @@ function renderDrawer(){
   });
   $("dCopyMsg").onclick=()=>{ navigator.clipboard?.writeText(dMsg.value).then(()=>toast("Mensagem copiada"),()=>{ dMsg.select(); toast("Selecione e copie"); }); };
   $("dCopy").onclick=()=>{ navigator.clipboard?.writeText("+"+telFull(l.telefone)).then(()=>toast("Número copiado"),()=>toast(fmtTel(l.telefone))); };
-  $("dCall").onclick=()=>{ update(l.id, ["fechou","contrato"].includes(l.status)?{log:"Ligação feita"}:{status:"ligacao",log:"Ligação feita"}); toast("Ligação registrada: lead em “Está pensando”"); };
+  $("dCall").onclick=()=>{ update(l.id, ["fechou","contrato"].includes(l.status)?{log:"Ligação feita"}:{status:"ligacao",log:"Ligação feita"}); toast("Ligação registrada: coloque o prazo para ele decidir"); setTimeout(()=>$("dPrazoBox")?.scrollIntoView({block:"center",behavior:"smooth"}),60); };
   $("drawer").querySelectorAll(".stbtn").forEach(b=>b.onclick=()=>update(l.id,{status:b.dataset.st}));
   const dn=$("dNivel"); if(dn) dn.onchange=e=>{ update(l.id,{nivel:e.target.value}); if(e.target.value) toast("Nível "+e.target.value+" registrado"); };
   $("dSched").onclick=()=>{ const v=dDia.value, h=dHora.value; if(!v||!h){ (v?dHora:dDia).focus(); toast("Escolha o dia e a hora combinados"); return; }
@@ -735,14 +796,14 @@ $("seed").onclick=()=>{
   const mk=(n,tel,obj,est,id,prof,disp,inv,sc,temp,perf,st,h,extra={})=>({id:"EX"+tel.slice(-4),criado_em:iso(h),nome:n+" (exemplo)",telefone:tel,objetivo:obj,ja_estudou:est,idade:id,profissao:prof,disponibilidade:disp,investimento:inv,score:sc,temperatura:temp,perfil:perf,status:st,proximo_contato:"",ultimo_contato:st==="novo"?"":iso(h-2),notas:"",origem:"landing",turno_call:["Manhã","Tarde","Noite"][+tel.slice(-1)%3],progresso:"quiz",precisa_teste:/^Nunca/.test(est)?"nao":"sim",nivel:"",historico:[{t:iso(h),txt:"Deixou nome e WhatsApp"},{t:iso(h),txt:"Completou o diagnóstico"}],...extra});
   const T=(nv)=>({progresso:"teste",nivel:nv});
   const ex=[
-    {id:"EX0008",criado_em:iso(5),nome:"Lucas Ferreira (exemplo)",telefone:"351912345678",pais:"Portugal",status:"novo",progresso:"quiz",precisa_teste:"sim",objetivo:"Crescer no trabalho",ja_estudou:"Fiz curso, mas parei",investimento:"De R$ 500 a R$ 800 por mês",disponibilidade:"De 15 a 30 minutos",turno_call:"Noite",perfil:"Carreira",score:5,temperatura:"Morno",origem:"site",proximo_contato:"",ultimo_contato:"",notas:"",historico:[{t:iso(5),txt:"Deixou nome e WhatsApp"},{t:iso(5),txt:"Completou o diagnóstico"}]},
+    {id:"EX0008",criado_em:iso(5),nome:"Lucas Ferreira (exemplo)",telefone:"351912345678",pais:"Portugal",status:"novo",progresso:"quiz",precisa_teste:"sim",objetivo:"Crescer no trabalho",ja_estudou:"Fiz curso, mas parei",investimento:"De R$ 500 a R$ 800 por mês (individual)",disponibilidade:"De 15 a 30 minutos",turno_call:"Noite",perfil:"Carreira",score:5,temperatura:"Morno",origem:"site",proximo_contato:"",ultimo_contato:"",notas:"",historico:[{t:iso(5),txt:"Deixou nome e WhatsApp"},{t:iso(5),txt:"Completou o diagnóstico"}]},
     {id:"EX0007",criado_em:iso(2),nome:"Fernanda Melo (exemplo)",telefone:"5511955550007",status:"novo",progresso:"contato",origem:"landing",score:0,temperatura:"",proximo_contato:"",ultimo_contato:"",notas:"",historico:[{t:iso(2),txt:"Deixou nome e WhatsApp"}]},
-    mk("Mariana Costa","11987650001","Crescer no trabalho","Estudei bastante, mas travo pra falar","25 a 34","Analista de marketing","De 30 minutos a 1 hora","Quanto for preciso",9,"Quente","Carreira","novo",3,T("B1")),
-    mk("Rafael Lima","21998760002","Viajar sem depender de ninguém","Nunca estudei","35 a 44","Dentista","De 15 a 30 minutos","De R$ 500 a R$ 800 por mês",5,"Morno","Viajante","contatado",60),
-    mk("Juliana Alves","31991230003","Fazer intercâmbio ou morar fora","Só por conta própria ou por apps","18 a 24","Estudante","Mais de 1 hora","De R$ 300 a R$ 500 por mês",6,"Morno","Intercambista","respondeu",30,{progresso:"teste_aberto"}),
-    mk("Carlos Souza","41988880004","Ter esse diferencial","Fiz curso, mas parei","45 ou mais","Empresário","Até 15 minutos","De R$ 300 a R$ 500 por mês",2,"Frio","Diferencial","sem_resposta",100,T("A2")),
-    mk("Bianca Rocha","51997770005","Crescer no trabalho","Estou estudando agora","25 a 34","Desenvolvedora","De 30 minutos a 1 hora","De R$ 500 a R$ 800 por mês",7,"Quente","Carreira","call_agendada",50,{...T("B2"),notas:"Quer aula 2x por semana à noite.",proximo_contato:todayStr()}),
-    mk("Pedro Martins","11976540006","Crescer no trabalho","Estudei bastante, mas travo pra falar","35 a 44","Gerente comercial","De 15 a 30 minutos","Quanto for preciso",8,"Quente","Carreira","fechou",120,T("B1"))
+    mk("Mariana Costa","11987650001","Crescer no trabalho","Estudei bastante, mas travo pra falar","29","Analista de marketing","De 30 minutos a 1 hora","De R$ 500 a R$ 800 por mês (individual)",9,"Quente","Carreira","novo",3,T("B1")),
+    mk("Rafael Lima","21998760002","Viajar sem depender de ninguém","Nunca estudei","38","Dentista","De 15 a 30 minutos","De R$ 500 a R$ 800 por mês (individual)",5,"Morno","Viajante","contatado",60),
+    mk("Juliana Alves","31991230003","Fazer intercâmbio ou morar fora","Só por conta própria ou por apps","21","Estudante","Mais de 1 hora","De R$ 300 a R$ 500 por mês (em grupos reduzidos)",6,"Morno","Intercambista","respondeu",30,{progresso:"teste_aberto"}),
+    mk("Carlos Souza","41988880004","Ter esse diferencial","Fiz curso, mas parei","47","Empresário","Até 15 minutos","De R$ 300 a R$ 500 por mês (em grupos reduzidos)",2,"Frio","Diferencial","sem_resposta",100,T("A2")),
+    mk("Bianca Rocha","51997770005","Crescer no trabalho","Estou estudando agora","29","Desenvolvedora","De 30 minutos a 1 hora","De R$ 500 a R$ 800 por mês (individual)",7,"Quente","Carreira","call_agendada",50,{...T("B2"),notas:"Quer aula 2x por semana à noite.",proximo_contato:todayStr()}),
+    mk("Pedro Martins","11976540006","Crescer no trabalho","Estudei bastante, mas travo pra falar","38","Gerente comercial","De 15 a 30 minutos","De R$ 500 a R$ 800 por mês (individual)",8,"Quente","Carreira","fechou",120,T("B1"))
   ];
   const list=demoLoad().filter(l=>!String(l.id).startsWith("EX")); demoSave([...list,...ex]); leads=demoLoad(); render(); toast("Exemplos carregados");
 };
